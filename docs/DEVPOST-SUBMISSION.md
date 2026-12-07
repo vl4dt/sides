@@ -1,8 +1,8 @@
 # Devpost submission draft — SIDES
 
 > Working draft for the Reddit "Game of the Day" Hackathon submission.
-> Deadline: **Dec 8 2026, 6PM PST**. Paste-ready sections below; the video
-> storyboard + script is the last section.
+> Deadline: **Dec 8 2026, 6PM PST**. Paste-ready sections below; the demo
+> video script (with narration) is the last section.
 
 ---
 
@@ -21,31 +21,35 @@ Most daily games ask you to show up. SIDES makes the subreddit itself the
 game board: **polling is the draft, and the war is the game.**
 
 **How a day works.** Every day a poll post asks one binary question — "Fire
-or Flood?", "Cats or Dogs?", something your community actually cares about.
-Every vote is an enlistment: option A mints you **Ember** (crimson), option
-B mints you **Tide** (teal). Your camp is permanent and visible everywhere —
-on your cards, your battle posts, your war meter.
+or Flood?", "Should clouds have speed limits?", something your community
+actually cares about. Every vote is an enlistment: option A mints you **Ember**
+(crimson), option B mints you **Tide** (teal). While the poll is open the
+field shows hooded sentinels on the night desert — camp sizes are secret
+until The Count. Your camp is permanent and visible everywhere — on your
+cards, your battle posts, your war meter.
 
-**The next day is war.** At 09:00 UTC The Count lands: vote tallies reveal,
-matchups seed, and every voter is matched into a **turn-based card duel
-against a human survivor of the opposing camp** — a real person who voted the
-other way, not a bot. Only when a side runs short does the Wildling AI step
-in as the neutral green zombie that fills the lane. Duels are async with
-2-hour turn timers, so they fit inside normal Reddit browsing: play a card,
-go about your day, come back to watch your HP trade.
+**The next day is war.** At 09:00 UTC The Count lands: vote tallies reveal
+as chunky soldier ranks, matchups seed, and every voter is matched into a
+**turn-based card duel against a human survivor of the opposing camp** — a
+real person who voted the other way, not a bot. Only when a side runs short
+does the Wildling AI step in as the neutral green zombie that fills the lane.
+Duels are async with 2-hour turn timers, so they fit inside normal Reddit
+browsing: play a card, go about your day, come back to watch your HP trade.
 
 **Everything is visible.** The war meter is a live, shared bar that lurches
 with every duel result — the whole subreddit watches Ember and Tide pull
 ahead. Battle posts show both fighters in a Toy Arena scene with card
 reactions, battle logs, streak flames, and a turn-timer rim light. When the
-day settles, an aftermath scene shows the battlefield: the winning camp's
-trophy raised, the loser's banner toppled, and your personal duel result —
-explicitly captioned "YOUR PERSONAL DUEL" so your loss never reads as your
+day settles, a **night-desert aftermath** shows the battlefield: two camp
+territories divided by an ink crack, the winning camp celebrating in rows,
+the loser's field frozen mid-stagger — and your personal duel result,
+explicitly captioned ("YOUR DUEL: YOU WON") so your loss never reads as your
 camp's defeat.
 
-**The loop closes daily.** At 21:00 the settlement runs, trophies lock in,
-and tomorrow's poll post publishes automatically. Every battle ends by
-funnelling you back into the next vote; every vote arms tomorrow's war.
+**The loop closes daily.** At 21:00 the settlement runs, the war meter
+locks in, and tomorrow's poll post publishes automatically. Every battle
+ends by funnelling you back into the next vote; every vote arms tomorrow's
+war.
 
 ### Why it's different
 
@@ -70,50 +74,108 @@ funnelling you back into the next vote; every vote arms tomorrow's war.
 - **Deterministic seeding** (`daySeed(date, subredditId)`) makes matchups
   fair and replays reproducible; settlement is guarded by a
   `settled:{date}` hash so a retried cron tick can never double-count.
-- **All art is CC0 Kenney** (Animated Characters, Mini Arena, Board Game
-  Icons, UI Pack, Ranks, Medals) — the 3D fighter poses, banners, and
-  backdrop are Kenney models posed and rendered through Blender. No
-  AI-generated art. License text ships in the repo.
-- **Sound is procedural** — an Atari-2600-flavored Web Audio synth with no
-  audio assets at all. SFX on by default, music opt-in.
+- **One art pipeline, one world.** The entire cast (99 sprites: champions,
+  rivals, crowd citizens, the Wildling) comes from a single base mesh —
+  identity is painted skin, posed and rendered headlessly in Blender
+  through a Freestyle **ink-outline** pass, then the same rig renders the
+  night-desert scenery (saguaro cacti, stacked-rock formations, dry brush).
+  Poll, count, battle and aftermath all share one desert night, so the
+  day's four posts read as one continuous world. The whole pipeline lives
+  in the repo (`pipeline/`) — anyone can re-render every sprite from source.
+  No AI-generated art.
+- **Sound is procedural** — an Atari-2600-flavored Web Audio synth (pulse
+  blips, triangle bass, noise channel) with **zero audio assets**. Card
+  blips, turn ticks, victory/defeat stings, tally coin-ups, and an opt-in
+  140-BPM chiptune loop that sits ~6 dB under the SFX.
 
 ## Assets & attribution
 
-All visual assets: **[Kenney](https://kenney.nl)** — CC0 (public domain),
-commercial use permitted. Packs used: Animated Characters, Mini Arena,
-Board Game Icons, UI Pack, Ranks, Medals. 3D renders (fighters, banners,
-backdrop row, Wildling) produced in Blender from Kenney models. Water drop
-icon custom-rendered from Kenney geometry. Logo typeface: **Luckiest Guy**
-by Astigmatic — Apache 2.0, bundled in-app with its license text.
+All character and UI art: **[Kenney](https://kenney.nl)** — CC0 (public
+domain), commercial use permitted. Packs used: **Animated Characters
+(Protagonists + Survivors)** for the 3D character models, Board Game Icons,
+Medals, Ranks, UI Pack, Monster Builder (parts). The models are posed,
+painted, and re-rendered through our own headless-Blender Freestyle-ink
+pipeline; the night-desert scenery is primitive-built in the same rig.
+License texts ship in the repo. Logo typeface: **Luckiest Guy** by
+Astigmatic — Apache 2.0, bundled in-app with its license text. No
+AI-generated art anywhere.
 
 ---
 
-## Demo video (<60s) — storyboard + script
+## Demo video (<60s) — shot-by-shot script + narration
 
-> Record in one sitting from the playtest sub. Captions matter: many judges
-> watch muted. Keep the voiceover short and let the UI carry it.
+> **Division of labour:** you record the screen (OBS is installed); I
+> synthesize the narration (edge-tts neural voice), and assemble the final
+> cut with ffmpeg (trims, narration, game-audio mix, end card, captions).
+>
+> **Recording setup:** OBS → Display Capture (or Window Capture of the
+> browser), 1920×1080, 30fps, **record desktop audio** (the game's synth
+> SFX are what sell the hits). Keep the r/SIDESTest post list scrolled so
+> the shots below are reachable. Do the shots in order, one take each —
+> I'll trim.
 
-| Time | Shot | On-screen text / VO |
-| --- | --- | --- |
-| 0:00–0:08 | The Dec-14 aftermath post at feed size (two camps, trophy, toppled banner, war meter) | "Every day, a poll mints two camps." |
-| 0:08–0:18 | Open today's poll post, click a vote, chip flips to your camp; THE COUNT banner | "Your vote is enlistment. Pick a side." |
-| 0:18–0:42 | Battle post expanded: YOUR TURN rim light, play STRIKE → HP drains → battle log line; play GUARD; opponent (or Wildling) answers | "The next day, you fight the side that voted the other way. Async turns — play a card, come back later." |
-| 0:42–0:52 | KO / resolve → aftermath: trophy raises, loser banner falls, gold YOU marker over your camp, captioned personal-duel sticker | "Wins move the war. Everyone watches the meter." |
-| 0:52–1:00 | War meter lurch + streak flame + tomorrow's poll post appearing | "Polling is the draft. The war is the game. SIDES." |
+### The script (record top to bottom)
 
-Shot list (capture with browser at ~2x, or Obsidian window-capture):
+| # | Time | Shot (what to do) | Narration line (I synthesize) | Sound you'll capture |
+|---|------|-------------------|-------------------------------|----------------------|
+| 1 | 0:00–0:07 | **Feed wide shot.** r/SIDESTest feed: tonight's aftermath post at feed size — night desert, two camp halves, VICTORY banner. Scroll slowly. | "Every day, this subreddit votes on one question. Every vote picks your side." | — (quiet bed) |
+| 2 | 0:07–0:17 | **The poll.** Open the open poll post inline. Click a camp option → chip flips to JOINED, coin blip. Open FULL VIEW → the hooded sentinels on the night desert, "SIZES SECRET UNTIL THE COUNT". | "Tomorrow, The Count mints you into a camp — and your ballot becomes a soldier." | `vote` coin-up on the click |
+| 3 | 0:17–0:24 | **The Count.** (Mod menu → Run The Count, or `!sides advance`.) The sentinel ranks resolve into ×N soldier ranks with count stickers. | "When the votes land, the ranks reveal." | tally coin-ups |
+| 4 | 0:24–0:44 | **The duel.** Open the battle post expanded. YOUR TURN rim light. Play STRIKE → HP drains, strike blip, battle-log line. Wait/advance for the opponent's reply. Play GUARD → guard blip. | "Then you fight — card by card — against a real player from the other side. Async turns: play a card, go about your day, come back to watch the HP trade." | `strike`, `guard`, `tick` |
+| 5 | 0:44–0:54 | **The aftermath.** Resolve the duel (`!sides advance`): victory sting, then the night-desert aftermath — winner celebrating, loser frozen mid-stagger, the personal-duel caption, the war meter lurching. | "When the dust settles, your camp's war meter moves — for everyone to see." | `victory` sting (+ music if MUS is on) |
+| 6 | 0:54–1:02 | **End card.** Tomorrow's poll post appearing under the settled battle (the loop closing), freeze on the SIDES wordmark. | "Polling is the draft. The war is the game. This is SIDES." | — |
 
-1. r/SIDESTest feed — aftermath post card (already live).
-2. The open poll post — click Ember, watch the chip; run `!sides advance`
-   (mod comment) or the mod-menu "Run The Count" to jump the lifecycle.
-3. Battle post — click through to expanded view (the only place cards are
-   playable), play a strike, screenshot the reaction.
-4. `!sides advance` again to settle → aftermath scene.
-5. Mod-menu "Open tomorrow's poll" for the loop-closing shot.
+Total narration ≈ 90 words / ~55s at a brisk fun pace — leaves room to
+breathe and let the SFX land.
 
-Tips:
+### After you record
 
-- Use `?v=N` cache-bust when re-recording after a deploy.
-- SFX are on by default — leave volume up for the strike/guard hits; they're
-  cheap and characterful.
-- End card: the tagline on the aftermath scene.
+Hand me the raw capture (any path). I will:
+
+1. Trim each shot to the table's timings (ffmpeg).
+2. Concatenate, lay the narration track over it, duck the game audio under
+   the VO, and master to -14 LUFS (Devpost-friendly).
+3. Burn captions (many judges watch muted) + add a 2s end card with the
+   tagline over the aftermath still.
+4. Export 1080p MP4 (<60s cut) — plus a silent-captioned variant if you
+   want one.
+
+### Tips
+
+- SFX are on by default; **turn MUS on** before shot 5 so the chiptune bed
+  is in the recording.
+- Use a hard-reload (`?v=N` or cache-bypass) after any deploy so the
+  recording shows current art.
+- The Wildling can't be forced easily with one account — if your duel
+  opponent is human and idle, use the mod-menu advance to skip turns; the
+  video reads the same.
+- Shoot at browser zoom 100%, window ~1280×900 — the expanded views are
+  built for it.
+
+---
+
+## Where the sounds live (for the video + curious judges)
+
+There are **no audio files** — every sound is synthesized live in the
+browser at runtime:
+
+- **`src/client/lib/audio.ts`** — the synth itself: an Atari-2600 (TIA)
+  emulation with pulse/square blips, triangle-ish bass, a white-noise
+  channel, fast envelopes, and the 140-BPM music loop
+  (`MUSIC_LEVEL = 0.42`, ~6 dB under the SFX, opt-in via the MUS toggle).
+- **`src/client/lib/sound.ts`** — the event map (what triggers what):
+  - `vote` — coin-up when either poll tally grows (also the sound-check
+    blip when you unmute)
+  - `strike` / `guard` / `trick` — one blip per card type as the duel log
+    grows
+  - `tick` — when the turn comes back to you
+  - `victory` / `defeat` / `flip` — the duel outcome sting (draw gets the
+    flip tick)
+  - music loop — while the MUS toggle is on and the board has content
+- Audio is created lazily on the first user gesture (browser autoplay
+  policy) and every entry point no-ops safely without Web Audio.
+
+For the video: just record with desktop audio on — the SFX fire from your
+clicks. If you ever want the sounds as standalone files (e.g. for the
+Devpost embed or a trailer), I can render each SFX to WAV offline in a
+headless browser — say the word.

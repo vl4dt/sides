@@ -115,12 +115,8 @@ citizens (`*-b`/`*-c`/`*-d`) get idle/victory/flex/trick/defeat/guard.
   ink crack; Freestyle-inked **desert props** (saguaro cacti, a stacked-rock
   desert formation, dry brush — `pipeline/render/render-props.py`, committed
   under `assets/kenney/desert/`, bottom-anchored) stand on the horizon at the
-  scene's outer margins, clear of the champions' head zones. Kenney
-  Mini Arena **scenery props** (see §3.8) stage the
-  story: the winner's 3D banner stands at its outer edge, the trophy marks the
-  winner's inner edge, the loser's banner lies **toppled** inside its field
-  (both do on a tie), and ruins (snapped column + rubble) flank the loser's
-  margin. The winner's roster celebrates [rival flex, champion victory,
+  scene's outer margins, clear of the champions' head zones. The winner's
+  roster celebrates [rival flex, champion victory,
   sidekick trick] on the front line, with a back row of crowd citizens
   (roster slots 3–5, the d/e/f variants at 19% width, set higher up the
   slope) flexing/posing/doing tricks behind them; losers' crowds guard,
@@ -172,40 +168,31 @@ Only the newest entry can trigger (Wildling chains collapse to the final
 play); the first log seen is never replayed. Side 0 = camp A = left fighter.
 Wired in `BattleBoard` (expanded) and `battle.tsx` (inline).
 
-### 3.8 Scenery props — Mini Arena pack (shipped)
+### 3.8 Desert scenery props (shipped)
 
-Kenney **Mini Arena** (CC0 3D: banners, trophy, damaged column, bricks,
-stairs, walls, statue, tree, weapons) is rendered through the *same*
-headless-Blender Freestyle pipeline as the cast (§3.5), so props share the
-toy-arena ink language. Bundled under `src/client/assets/kenney/props/`
-(~200KB for 5 props):
+The night-desert scenery — **saguaro cacti (tall/mid/baby), a stacked-rock
+formation, and dry brush** — is built from primitives (cylinders, spheres,
+displaced icospheres, flat-shaded) in `pipeline/render/render-props.py` and
+run through the *same* headless-Blender Freestyle-ink rig as the cast, so the
+props share the toy-arena ink language. Output lives under
+`src/client/assets/kenney/desert/` (240×240).
 
-- `banner.png` / `banner-tide.png` — the camp banner; the Tide variant is a
-  red→teal hue shift. Blender's HSV hue-rotate node behaved unpredictably,
-  so the shift is done **pixel-level in numpy** on the rendered PNG (mask:
-  saturation > 0.45 and hue < 0.09 or > 0.94; rotate +0.45).
-- `trophy.png`, `column-damaged.png`, `bricks.png` — aftermath staging.
-- `arena-backdrop.png` — a composited backdrop row (tree, wall, column,
-  wall-gate with its wooden portcullis, column, wall, tree) rendered as one
-  strip; replaces the old SVG spires/crowd/mist in `ArenaScene` and anchors
-  the dimmed night backdrop of `AftermathScene`. Blender gotcha: the gate
-  mesh is **parented** to the wall-gate — placement shifts must move root
-  objects only (`matrix_world`), or the child double-shifts across the scene.
-- `arena-floor.png` — the tiled arena floor strip the duellists stand on
-  (replaces the old SVG ground gradient + mounds).
+- Renders are **bottom-anchored**: the camera frames the bbox so the object's
+  feet sit ~3% above the canvas bottom — CSS `bottom` placement then grounds
+  the prop instead of leaving it floating in a centered transparent canvas.
+- Base colors are tuned dark (deep desert green, purple-grey rock) to
+  compensate for the bright sun rig at night-scene scale.
 - `icons/drop.png` — the Tide water glyph, rendered in the same pipeline
   (sphere + cone) because no Kenney pack ships a water icon.
 
 Usage rules:
 
-- Props size by **height** (`height: 'N%', width: 'auto'`), never width —
-  width-based sizing overflows vertically in short scenes.
-- Standing banners (`ArenaScene`) get a gentle CSS sway (`bannerSway`
-  keyframes) on a **nested wrapper** so the animation transform never
-  clobbers the positioning transform; camp B's banner mirrors with
-  `scaleX(-1)`.
-- Toppled aftermath banners: CSS `rotate(±78°)` + desaturate, planted
-  inside the loser's field.
+- Props are square-canvas images; size by **width** with `aspectRatio: '1'`.
+- Placement rules learned the hard way: keep props **out of the figures' head
+  zones** (a bush behind a champion's head reads as horns) and on open ground
+  — never behind banners or nameplates.
+- ArmyScene margins carry tiny cactus + rock formations between banner and
+  ranks; the aftermath stages the bigger set on the horizon.
 
 ## 4. Kenney 2D pack integration (shipped)
 

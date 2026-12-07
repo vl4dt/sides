@@ -2,14 +2,20 @@ All assets in this directory are from Kenney game asset packs.
 https://kenney.nl
 
 Packs used (all CC0 1.0 Universal / Public Domain):
+- Animated Characters: Protagonists + Survivors (Kenney "Animated
+  Characters" packs) — the 3D character models
+  behind the whole cast, posed and re-rendered through our own
+  headless-Blender Freestyle-ink pipeline (see pipeline/README.md)
 - UI Pack (kenney.nl/assets/ui-pack)
 - Ranks Pack (kenney.nl/assets/ranks-pack)
 - Board Game Icons (kenney.nl/assets/board-game-icons)
 - Medals (kenney.nl/assets/medals)
-- Monster Builder Pack (kenney.nl/assets/monster-builder-pack)
-- Mini Arena (kenney.nl/assets/mini-arena) — 3D scenery props
-  (camp banners, trophy, ruins), rendered through our own headless-Blender
-  Freestyle-ink pipeline so they match the cast's toy-arena look
+- Monster Builder Pack (kenney.nl/assets/monster-builder-pack) — parts kept
+  in-repo, currently unused
+
+The desert scenery (cacti, rocks, brush) and the water-drop icon are our own
+primitive-built Blender renders through the same ink pipeline — not Kenney
+files — but share the CC0 spirit of everything around them.
 
 CC0 = free for personal, educational, and commercial projects.
 No permission required; crediting Kenney (kenney.nl) is appreciated
