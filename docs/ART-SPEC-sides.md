@@ -112,8 +112,10 @@ citizens (`*-b`/`*-c`/`*-d`) get idle/victory/flex/trick/defeat/guard.
   winner's inner edge, the loser's banner lies **toppled** inside its field
   (both do on a tie), and ruins (snapped column + rubble) flank the loser's
   margin. The winner's roster celebrates [rival flex, champion victory,
-  sidekick trick] — three characters, three poses, equal scale, facing the
-  scene centre, bobbing. The loser's field is frozen (no bob): fallen
+  sidekick trick] on the front line, with a back row of crowd citizens
+  (roster slots 3–5, the d/e/f variants at 19% width, set higher up the
+  slope) flexing/posing/doing tricks behind them; losers' crowds guard,
+  with one fallen figure. The loser's field is frozen (no bob): fallen
   survivor (defeat) + cowering rival (guard) + camp champion mid-stagger.
 
 ### 3.5 Render recipe (the parts that bit)
