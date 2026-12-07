@@ -1,12 +1,12 @@
-# SIDES ⚔️
+# SIDES
 
 **A daily binary poll on Reddit that turns tomorrow into a card duel.**
 
 Every day, a poll asks one question. Voters are minted into two permanent
 camps — **Ember** (crimson) and **Tide** (teal). The next day, every voter is
-matched into a turn-based card duel against a random opponent from their camp.
-Wins move the subreddit's **war meter**. Streaks burn bright. Lose too many
-days and your streak goes to zero.
+matched into a turn-based card duel — against a survivor of the opposing camp
+if one's around, otherwise the Wildling AI. Wins move the subreddit's **war
+meter**. Streaks burn bright. Lose too many days and your streak goes to zero.
 
 Built for the Reddit "Game of the Day" Hackathon (deadline Dec 8 2026).
 
@@ -24,14 +24,31 @@ Two scheduler crons (`0 9 * * *` and `0 21 * * *`) drive the whole loop.
 Settlement is idempotent via a `settled:{date}` hash guard, so a retried
 scheduler tick never double-counts.
 
-## The duel (v2.0 rules, locked)
+## The duel (v2.1 rules, locked)
 
 - **20 HP** each, block cap **15**
 - Hand of **5 cards**, refilled each turn, drawn from a seeded card pool
 - **STRIKE / GUARD / TRICK** — tricks carry Drain, Mend, or Feint effects
-- **Wildling AI** plays the human-less sides; turns resolve synchronously
+- **Cross-camp challenges**: when a human survivor of the opposing camp is
+  available, you challenge *them*, not a bot (Wildling only fills empty lanes)
 - Turn timers enforced **lazily** (on every state read + play), never wedging
 - Matchups seeded by `daySeed(date, subredditId)` — deterministic, fair
+- Playtest shortcut: comment `!sides advance` on the open poll to force the
+  next lifecycle step immediately
+
+## Presentation
+
+- **Toy Arena** art direction: chunky cards, thick ink outlines, saturated
+  flat colors, solid offset shadows, no glows.
+- All icons and scenery are **Kenney assets (CC0)** — 3D character poses
+  rendered through Blender, a Mini Arena backdrop row, and a custom water
+  drop icon. Credit + license in `src/client/assets/kenney/LICENSE.txt`.
+- **Procedural Web Audio** (no audio assets): Atari-flavored SFX on by
+  default, opt-in synth music, toggles persisted per user.
+- **Aftermath scene** on battle resolution: two camp territories, winner's
+  trophy and banner, toppled loser banner, gold YOU marker over your camp,
+  and a personal-duel result sticker explicitly captioned so it never reads
+  as the camp war result.
 
 ## Architecture
 
@@ -42,7 +59,7 @@ src/
     postdata.ts  # asPollPostData / asBattlePostData — no TS casts anywhere
   server/
     game/        # PURE engine: cards, rng, matchmaking, turnResolver,
-                 # wildlingAI, scoring, stalemateResolve — 66 unit tests
+                 # wildlingAI, scoring, stalemateResolve — 80 unit tests
     core/        # keys.ts (Redis map), time, content (14 authored entries),
                  # store (typed Redis layer), flow (lifecycle orchestrator),
                  # views (server-built view models)
@@ -58,7 +75,7 @@ Design notes:
 - **Never trust post data** — every boundary goes through runtime validators;
   the codebase contains zero `as` type casts (enforced by review).
 - **The engine is pure** — no I/O, no Devvit imports; fully testable with
-  `node:test` (66/66 passing).
+  `node:test` (80/80 passing).
 
 ## Commands
 
@@ -66,7 +83,7 @@ Design notes:
 npm run build        # vite build → dist/client + dist/server
 npm run test:types   # tsc --build (strict, no emit errors allowed)
 npm run lint         # eslint
-npm run test:unit    # node --test (66 tests)
+npm run test:unit    # node --test (80 tests)
 npm run dev          # watch build; pair with `devvit playtest <subreddit>`
 ```
 
@@ -83,8 +100,13 @@ npm run dev          # watch build; pair with `devvit playtest <subreddit>`
   UTC-only; a per-subreddit `utcOffset` setting is a planned follow-up.
 - `turnMinutes` reads from app settings (default 120).
 
-## Art
+## Art & licensing
 
-Placeholder SVGs + `art-bible-preview.html` live in `assets-demo/refs/`;
-drop-in swaps follow `ART-SPEC-sides.md` (filename + viewBox contract,
-palette tokens locked: ink `#241E1B`, paper `#F2E8D5`, wood `#C89B5A`, etc.).
+All shipped art is **Kenney** (kenney.nl), licensed **CC0 — free for
+commercial use, no attribution required** (credited here anyway, out of
+habit): Animated Characters, Mini Arena, Board Game Icons, UI Pack, Ranks,
+Medals. The 3D poses (fighters, banners, Wildling, backdrop row) are Kenney
+models rendered and posed in Blender. Full per-pack license text:
+`src/client/assets/kenney/LICENSE.txt`. No AI-generated art anywhere.
+Art direction and asset contracts: `ART-SPEC-sides.md` (repo root, companion
+to `SPEC-sides-v1.md`).
