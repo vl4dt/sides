@@ -1,13 +1,11 @@
-// The battlefield-aftermath scene, shown once the day's battle resolves.
-// The camp that won the vote stands tall with raised spears and its banner
-// still flying; the losing camp is littered with fallen soldiers — plus one
-// kneeling survivor, because some of your lot always make it home. A tie
-// reads as a mutual bloodbath: nobody stands. A gold VICTORY / red DEFEAT
-// sticker reflects the viewer's personal duel result. Placeholder art for
-// the hand-drawn swap.
+// The battlefield-aftermath scene, shown once the day's battle resolves. The
+// ground splits into two camp territories (ember-tinted left, tide-tinted
+// right) divided by an ink crack; the winner stands tall and celebrates while
+// the loser's banner lies broken. Camp chips label each half. A gold VICTORY /
+// red DEFEAT sticker reflects the viewer's personal duel result.
 
 import type { CampId } from '../../../shared/game';
-import { CAMP_COLORS, PALETTE } from '../../lib/view';
+import { CAMP_COLORS, CAMP_LABEL, PALETTE, campGradient } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
 import { CAMP_ROSTER, type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
@@ -31,6 +29,54 @@ const Banner = ({ camp }: { camp: CampId }) => {
     </svg>
   );
 };
+
+/** The losing camp's banner: snapped pole and crumpled cloth on the ground. */
+const FallenBanner = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => {
+  const c = CAMP_COLORS[camp];
+  return (
+    <div
+      className="absolute"
+      style={
+        side === 'left'
+          ? { left: '1%', bottom: '5%', width: '12%' }
+          : { right: '1%', bottom: '5%', width: '12%', transform: 'scaleX(-1)' }
+      }
+      aria-hidden
+    >
+      <svg viewBox="0 0 130 40" className="w-full" style={{ overflow: 'visible' }}>
+        {/* crumpled cloth */}
+        <path
+          d="M 16 38 L 27 22 L 46 33 L 64 21 L 76 37 L 46 40 Z"
+          fill={c.deep}
+          stroke={PALETTE.outline}
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        {/* snapped pole lying across it */}
+        <g transform="rotate(-8 34 34)">
+          <rect x="34" y="31" width="90" height="5" rx="2.5" fill="#3A3155" stroke={PALETTE.outline} strokeWidth="2" />
+          <circle cx="126" cy="33.5" r="4" fill={PALETTE.gold} stroke={PALETTE.outline} strokeWidth="2" />
+        </g>
+      </svg>
+    </div>
+  );
+};
+
+/** Territory label chip — makes each half of the field instantly readable. */
+const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
+  <div
+    className="absolute bottom-[2.5%] flex items-center gap-1 rounded-md px-2 py-px text-[10px] font-black tracking-widest"
+    style={{
+      ...(side === 'left' ? { left: '17%' } : { right: '17%' }),
+      background: campGradient(camp),
+      color: PALETTE.onBright,
+      border: `2px solid ${PALETTE.outline}`,
+      boxShadow: `2px 2px 0 ${PALETTE.outline}`,
+    }}
+  >
+    {side === 'left' ? '🔥' : '🌊'} {CAMP_LABEL[camp]}
+  </div>
+);
 
 /**
  * Victory field — the camp roster celebrating: three different characters in
@@ -133,10 +179,20 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
         <ellipse cx="700" cy="42" rx="260" ry="46" fill="#4A3B6E" opacity="0.3">
           <animate attributeName="cx" values="700;650;700" dur="11s" repeatCount="indefinite" />
         </ellipse>
-        {/* scarred ground */}
+        {/* scarred ground, split into two camp territories by the crack */}
         <rect x="0" y="94" width="880" height="56" fill="#241C40" />
+        <rect x="0" y="94" width="440" height="56" fill={CAMP_COLORS.A.deep} opacity="0.20" />
+        <rect x="440" y="94" width="440" height="56" fill={CAMP_COLORS.B.deep} opacity="0.20" />
         <ellipse cx="440" cy="97" rx="480" ry="9" fill="#3A3163" opacity="0.35" />
-        <path d="M 300 108 L 340 116 M 420 120 L 470 112 M 560 106 L 600 114" stroke="#171034" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+        {/* the crack: the camp line, drawn in ink */}
+        <path
+          d="M 440 94 L 431 106 L 449 118 L 435 132 L 446 150"
+          fill="none"
+          stroke={PALETTE.outline}
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path d="M 300 108 L 340 116 M 560 106 L 600 114" stroke="#171034" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
       </svg>
 
       {/* banner of the winning camp still flies; a tie loses both */}
@@ -153,6 +209,19 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
           <Banner camp="B" />
         </div>
       )}
+      {/* the losing camp's banner lies broken; on a tie, both do */}
+      {aWon && <FallenBanner camp="B" side="right" />}
+      {bWon && <FallenBanner camp="A" side="left" />}
+      {winnerCamp === null && (
+        <>
+          <FallenBanner camp="A" side="left" />
+          <FallenBanner camp="B" side="right" />
+        </>
+      )}
+
+      {/* territory labels */}
+      <CampChip camp="A" side="left" />
+      <CampChip camp="B" side="right" />
 
       {/* the field */}
       <div className="absolute" style={{ left: '13%', width: '31%', bottom: '8%', height: '64%' }}>
