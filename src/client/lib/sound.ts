@@ -95,11 +95,13 @@ export const useDuelSfx = (state: DuelSfxState): void => {
   }, [state]);
 };
 
-/** Runs the music loop only while a battle is live and music is switched on.
- *  Music defaults OFF — a synth loop should be opt-in. */
+/** Runs the music loop while music is switched on and the board has content
+ *  (battle, aftermath — anywhere the MUS toggle is shown). Music defaults
+ *  OFF — a synth loop should be opt-in — but once opted in, pressing MUS
+ *  always answers with sound. */
 export const useBattleMusic = (musicOn: boolean, phase: DuelSfxState['phase']): void => {
   useEffect(() => {
-    if (musicOn === true && phase === 'BATTLE') {
+    if (musicOn === true && phase !== 'EMPTY') {
       startMusic();
       return () => {
         stopMusic();
@@ -150,7 +152,15 @@ export const useSoundPrefs = (): SoundPrefs => {
     sfxOn: !muted,
     musicOn,
     toggleSfx: () => {
-      setMutedState((m) => !m);
+      const next = !muted;
+      setMutedState(next);
+      if (next === false) {
+        // Unmuting doubles as a sound check: apply the flag synchronously
+        // (the persistence effect would land a tick later) and fire a UI
+        // blip so the player instantly confirms the audio chain is alive.
+        setMuted(false);
+        playSfx('tap');
+      }
     },
     toggleMusic: () => {
       setMusicOn((m) => !m);

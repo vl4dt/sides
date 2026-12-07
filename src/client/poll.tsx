@@ -111,13 +111,21 @@ export const PollInline = () => {
       </div>
       <button
         type="button"
-        className="self-center text-[11px] font-black tracking-widest cursor-pointer hover:underline"
-        style={{ color: PALETTE.gold }}
+        className="self-stretch flex flex-col items-center rounded-2xl px-4 py-2.5 cursor-pointer transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+        style={{
+          background: PALETTE.gold,
+          color: PALETTE.onBright,
+          border: `3px solid ${PALETTE.outline}`,
+          boxShadow: `3px 4px 0 ${PALETTE.outline}`,
+        }}
         onClick={(e) => {
           void requestExpandedMode(e.nativeEvent, 'pollExpanded');
         }}
       >
-        OPEN FULL VIEW ▲
+        <span className="text-sm font-black tracking-widest">OPEN FULL VIEW ▲</span>
+        <span className="text-[10px] font-bold tracking-wide opacity-80">
+          vote, tally, and tomorrow's war
+        </span>
       </button>
     </div>
   );
