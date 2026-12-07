@@ -11,7 +11,9 @@ import { ArenaScene } from './scene/ArenaScene';
 import { AftermathScene } from './scene/AftermathScene';
 import { CardView } from './CardView';
 import { WarMeter } from './WarMeter';
+import { SoundToggles } from './SoundToggles';
 import { useCardReaction } from '../lib/reaction';
+import { useBattleMusic, useDuelSfx, useSoundPrefs } from '../lib/sound';
 
 const PIP_MAX = 20;
 
@@ -166,6 +168,9 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
   const yourTurn = view.turn === 'YOU';
   const remaining = view.turnDueAt === null ? null : view.turnDueAt - now;
   const reaction = useCardReaction(view.log);
+  const prefs = useSoundPrefs();
+  useDuelSfx(view);
+  useBattleMusic(prefs.musicOn, view.phase);
 
   const play = (index: number) => {
     if (onPlay === undefined) {
@@ -208,9 +213,12 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
             ? 'SIDELINED'
             : (view.myCamp === 'A' ? nameA : nameB)}
         </span>
-        <span className="text-xs font-bold" style={{ color: PALETTE.muted }}>
-          {view.enemyName === null ? '' : `vs ${view.enemyName}`}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-bold" style={{ color: PALETTE.muted }}>
+            {view.enemyName === null ? '' : `vs ${view.enemyName}`}
+          </span>
+          <SoundToggles prefs={prefs} showMusic />
+        </div>
       </div>
 
       <WarMeter warA={view.warA} warB={view.warB} nameA={nameA} nameB={nameB} />

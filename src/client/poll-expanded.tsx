@@ -6,8 +6,10 @@ import { createRoot } from 'react-dom/client';
 import type { PollPostData, PollView } from '../shared/game';
 import { asPollPostData } from '../shared/postdata';
 import { PollCard } from './components/PollCard';
+import { SoundToggles } from './components/SoundToggles';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
+import { useSoundPrefs, useTallySfx } from './lib/sound';
 import { ARENA_BG, PALETTE, dateLabel } from './lib/view';
 
 /** Expanded poll: full question, vote, and the "how tomorrow works" teaser. */
@@ -45,6 +47,9 @@ export const PollExpanded = () => {
       window.clearInterval(t);
     };
   }, []);
+
+  const prefs = useSoundPrefs();
+  useTallySfx(view?.tallyA ?? null, view?.tallyB ?? null);
 
   if (data === null) {
     return (
@@ -112,20 +117,23 @@ export const PollExpanded = () => {
           <li>3 · 21:00 UTC — wins move the war meter. Streaks burn bright.</li>
         </ol>
       </div>
-      <button
-        type="button"
-        className="self-center text-[11px] font-black tracking-widest cursor-pointer"
-        style={{ color: PALETTE.gold }}
-        onClick={(e) => {
-          try {
-            exitExpandedMode(e.nativeEvent);
-          } catch {
-            // Already inline — nothing to do.
-          }
-        }}
-      >
-        ▼ CLOSE
-      </button>
+      <div className="flex items-center justify-center gap-3">
+        <button
+          type="button"
+          className="text-[11px] font-black tracking-widest cursor-pointer"
+          style={{ color: PALETTE.gold }}
+          onClick={(e) => {
+            try {
+              exitExpandedMode(e.nativeEvent);
+            } catch {
+              // Already inline — nothing to do.
+            }
+          }}
+        >
+          ▼ CLOSE
+        </button>
+        <SoundToggles prefs={prefs} />
+      </div>
     </div>
   );
 };

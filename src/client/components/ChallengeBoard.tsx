@@ -6,6 +6,7 @@ import type { ChallengeView } from '../../shared/game';
 import { CAMP_HEX, PALETTE, TYPE_COLORS } from '../lib/view';
 import { CardView } from './CardView';
 import { HudPanel } from './BattleBoard';
+import { useDuelSfx } from '../lib/sound';
 
 const CHALLENGE_PURPLE = TYPE_COLORS.TRICK.base;
 
@@ -15,6 +16,7 @@ type ChallengeBoardProps = {
 };
 
 export const ChallengeBoard = ({ view, onPlay }: ChallengeBoardProps) => {
+  useDuelSfx(view);
   const myTint = view.myCamp === null ? PALETTE.gold : CAMP_HEX[view.myCamp];
   const enemyTint =
     view.myCamp === null

@@ -8,6 +8,7 @@ import { asPollPostData } from '../shared/postdata';
 import { PollCard } from './components/PollCard';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
+import { useTallySfx } from './lib/sound';
 import { ARENA_BG, PALETTE, dateLabel } from './lib/view';
 
 /** Inline poll view: shared bits from post data + one light state fetch. */
@@ -50,6 +51,7 @@ export const PollInline = () => {
   }, []);
 
   const data = asPollPostData(postData);
+  useTallySfx(view?.tallyA ?? null, view?.tallyB ?? null);
   if (data === null) {
     return null;
   }
