@@ -116,17 +116,23 @@ AI-generated art anywhere.
 
 ### The script (record top to bottom)
 
-| # | Time | Shot (what to do) | Narration line (I synthesize) | Sound you'll capture |
-|---|------|-------------------|-------------------------------|----------------------|
-| 1 | 0:00–0:07 | **Feed wide shot.** r/SIDESTest feed: tonight's aftermath post at feed size — night desert, two camp halves, VICTORY banner. Scroll slowly. | "Every day, this subreddit votes on one question. Every vote picks your side." | — (quiet bed) |
-| 2 | 0:07–0:17 | **The poll.** Open the open poll post inline. Click a camp option → chip flips to JOINED, coin blip. Open FULL VIEW → the hooded sentinels on the night desert, "SIZES SECRET UNTIL THE COUNT". | "Tomorrow, The Count mints you into a camp — and your ballot becomes a soldier." | `vote` coin-up on the click |
-| 3 | 0:17–0:24 | **The Count.** (Mod menu → Run The Count, or `!sides advance`.) The sentinel ranks resolve into ×N soldier ranks with count stickers. | "When the votes land, the ranks reveal." | tally coin-ups |
-| 4 | 0:24–0:44 | **The duel.** Open the battle post expanded. YOUR TURN rim light. Play STRIKE → HP drains, strike blip, battle-log line. Wait/advance for the opponent's reply. Play GUARD → guard blip. | "Then you fight — card by card — against a real player from the other side. Async turns: play a card, go about your day, come back to watch the HP trade." | `strike`, `guard`, `tick` |
-| 5 | 0:44–0:54 | **The aftermath.** Resolve the duel (`!sides advance`): victory sting, then the night-desert aftermath — winner celebrating, loser frozen mid-stagger, the personal-duel caption, the war meter lurching. | "When the dust settles, your camp's war meter moves — for everyone to see." | `victory` sting (+ music if MUS is on) |
-| 6 | 0:54–1:02 | **End card.** Tomorrow's poll post appearing under the settled battle (the loop closing), freeze on the SIDES wordmark. | "Polling is the draft. The war is the game. This is SIDES." | — |
+> Narration is **already synthesized** (Ava, `en-US-AvaMultilingualNeural`)
+> under `docs/video/narration/` — one file per shot plus a continuous read.
+> Record **six separate takes**, one per shot; the VO files set each shot's
+> minimum length (narration + ~1.5s of breathing room). Durations measured:
 
-Total narration ≈ 90 words / ~55s at a brisk fun pace — leaves room to
-breathe and let the SFX land.
+| # | File | VO len | Shot length | What to do | Narration line |
+|---|------|--------|-------------|------------|----------------|
+| 1 | `shot1-feed.mp3` | 5.3s | **7s** | **Feed wide shot.** r/SIDESTest feed: tonight's aftermath post at feed size — night desert, two camp halves, VICTORY banner. Scroll slowly. | "Every day, this subreddit votes on one question. Every vote picks your side." |
+| 2 | `shot2-poll.mp3` | 5.1s | **8s** | **The poll.** Open the open poll post inline. Click a camp option → chip flips to JOINED, coin blip. Open FULL VIEW → the hooded sentinels on the night desert, "SIZES SECRET UNTIL THE COUNT". | "Tomorrow, The Count mints you into a camp — and your ballot becomes a soldier." |
+| 3 | `shot3-count.mp3` | 3.0s | **6s** | **The Count.** (Mod menu → Run The Count, or `!sides advance`.) The sentinel ranks resolve into ×N soldier ranks with count stickers. | "When the votes land, the ranks reveal." |
+| 4 | `shot4-duel.mp3` | 10.9s | **17s** | **The duel.** Open the battle post expanded. YOUR TURN rim light. Play STRIKE → HP drains, strike blip, battle-log line. Opponent replies. Play GUARD → guard blip. | "Then you fight — card by card — against a real player from the other side. Async turns: play a card, go about your day, come back to watch the HP trade." |
+| 5 | `shot5-aftermath.mp3` | 5.1s | **10s** | **The aftermath.** Resolve the duel (`!sides advance`): victory sting, then the night-desert aftermath — winner celebrating, loser frozen mid-stagger, the personal-duel caption, the war meter lurching. | "When the dust settles, your camp's war meter moves — for everyone to see." |
+| 6 | `shot6-endcard.mp3` | 5.0s | **8s** | **End card.** Tomorrow's poll post appearing under the settled battle (the loop closing), hold on the SIDES wordmark. | "Polling is the draft. The war is the game. This is SIDES." |
+
+**Total cut ≈ 56s** — narration is 34s of it; the rest is SFX and breathing
+room. `full-take.mp3` (33s) is the continuous read if you'd rather record
+one pass and eyeball the pacing.
 
 ### After you record
 
