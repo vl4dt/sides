@@ -73,58 +73,66 @@ export const PollExpanded = () => {
 
   return (
     <div
-      className="fixed inset-0 arena-scroll flex flex-col gap-4 p-4 overflow-y-auto overflow-x-hidden"
+      className="fixed inset-0 flex flex-col overflow-hidden"
       style={{ background: ARENA_BG }}
     >
-      <div className="flex items-start justify-between">
-        <div className="flex flex-col items-center gap-1 self-center">
-          <span
-            className="text-sm font-black tracking-[0.35em]"
-            style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
-          >
-            S I D E S
-          </span>
-          <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
-            daily poll · {dateLabel(data.date)}
-          </span>
+      <div className="arena-scroll flex flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden p-4">
+        <div className="flex items-start justify-between">
+          <div className="flex flex-col items-center gap-1 self-center">
+            <span
+              className="text-sm font-black tracking-[0.35em]"
+              style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
+            >
+              S I D E S
+            </span>
+            <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
+              daily poll · {dateLabel(data.date)}
+            </span>
+          </div>
+          <SoundToggles prefs={prefs} />
         </div>
-        <SoundToggles prefs={prefs} />
-      </div>
-      <h1
-        className="text-2xl font-black text-center leading-snug"
-        style={{ color: PALETTE.paper, textShadow: `2px 3px 0 ${PALETTE.outline}` }}
-      >
-        {data.question}
-      </h1>
-      <PollCard
-        view={effective}
-        optA={data.optA}
-        optB={data.optB}
-        nameA={data.nameA}
-        nameB={data.nameB}
-        sceneHeight={vh < 640 ? 110 : 160}
-      />
-      <div
-        className="rounded-2xl p-3 flex flex-col gap-2"
-        style={{ background: PALETTE.panelDeep, border: `2px solid ${PALETTE.outline}` }}
-      >
-        <p
-          className="text-[11px] font-black tracking-widest"
-          style={{ color: PALETTE.gold }}
+        <h1
+          className="text-2xl font-black text-center leading-snug"
+          style={{ color: PALETTE.paper, textShadow: `2px 3px 0 ${PALETTE.outline}` }}
         >
-          HOW TOMORROW WORKS
-        </p>
-        <ol className="flex flex-col gap-1.5 text-sm font-medium" style={{ color: PALETTE.paperDim }}>
-          <li>1 · 09:00 UTC — The Count mints you into a camp.</li>
-          <li>2 · You duel a random opponent, card by card, all day.</li>
-          <li>3 · 21:00 UTC — wins move the war meter. Streaks burn bright.</li>
-        </ol>
+          {data.question}
+        </h1>
+        <PollCard
+          view={effective}
+          optA={data.optA}
+          optB={data.optB}
+          nameA={data.nameA}
+          nameB={data.nameB}
+          sceneHeight={vh < 640 ? 110 : 160}
+        />
+        <div
+          className="rounded-2xl p-3 flex flex-col gap-2"
+          style={{ background: PALETTE.panelDeep, border: `2px solid ${PALETTE.outline}` }}
+        >
+          <p
+            className="text-[11px] font-black tracking-widest"
+            style={{ color: PALETTE.gold }}
+          >
+            HOW TOMORROW WORKS
+          </p>
+          <ol className="flex flex-col gap-1.5 text-sm font-medium" style={{ color: PALETTE.paperDim }}>
+            <li>1 · 09:00 UTC — The Count mints you into a camp.</li>
+            <li>2 · You duel a random opponent, card by card, all day.</li>
+            <li>3 · 21:00 UTC — wins move the war meter. Streaks burn bright.</li>
+          </ol>
+        </div>
       </div>
-      <div className="flex items-center justify-center gap-3">
+      {/* Pinned bar: CLOSE can never fall below the fold, how it used to. */}
+      <div className="flex justify-center px-4 pb-4">
         <button
           type="button"
-          className="text-[11px] font-black tracking-widest cursor-pointer"
-          style={{ color: PALETTE.gold }}
+          className="rounded-2xl px-6 py-2.5 text-sm font-black tracking-widest cursor-pointer transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+          style={{
+            background: PALETTE.panel,
+            color: PALETTE.gold,
+            border: `3px solid ${PALETTE.outline}`,
+            boxShadow: `3px 4px 0 ${PALETTE.outline}`,
+          }}
           onClick={(e) => {
             try {
               exitExpandedMode(e.nativeEvent);
