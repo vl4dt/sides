@@ -349,7 +349,9 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         className="absolute bottom-[7%] flex items-end"
         style={{
           [side]: '2%',
-          width: '46%',
+          // 40% per half leaves a wide midfield: the crack stays visible and
+          // the innermost figures of the two halves never crowd each other.
+          width: '40%',
           height: '62%',
           gap: '3%',
           justifyContent: side === 'left' ? 'flex-start' : 'flex-end',
