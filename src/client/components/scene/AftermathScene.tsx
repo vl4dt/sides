@@ -1,96 +1,114 @@
-// The battlefield-aftermath scene, shown once the day's battle resolves. The
-// ground splits into two camp territories (ember-tinted left, tide-tinted
-// right) divided by an ink crack; the winner stands tall and celebrates while
-// the loser's banner lies broken. Camp chips label each half, and a gold YOU
-// marker sits over the viewer's own camp. The gold VICTORY / red DEFEAT
-// sticker is a fight card: the viewer's champion and their actual opponent,
-// loser lying down — captioned "YOUR PERSONAL DUEL" so it can never be
-// misread as the camp war the field depicts.
+// The battlefield-aftermath scene, shown once the day's battle resolves.
+// One clean night field, two camp halves divided by an ink crack. Each half
+// tells TWO stories at once:
+//   - the camp war: the group champion celebrates (winner) or lies broken
+//     (loser), with varied citizens around them;
+//   - your personal duel: YOUR fighter stands on your half under a gold YOU
+//     badge, in the pose YOU won or lost in — so a personal victory on a
+//     losing camp (or vice versa) is never a contradiction on screen.
+// The gold/red fight-card sticker up top repeats your duel against your
+// actual opponent, captioned "YOUR PERSONAL DUEL".
 
+import type { CSSProperties, ReactNode } from 'react';
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, CAMP_LABEL, PALETTE, campGradient } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
-import { CAMP_ROSTER, type SpriteChar, type SpritePose } from './cast';
+import { type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
 import fireUrl from '../../assets/kenney/icons/fire.png';
 import dropUrl from '../../assets/kenney/icons/drop.png';
-import bannerAUrl from '../../assets/kenney/props/banner.png';
-import bannerBUrl from '../../assets/kenney/props/banner-tide.png';
-import trophyUrl from '../../assets/kenney/props/trophy.png';
-import ruinsUrl from '../../assets/kenney/props/column-damaged.png';
-import bricksUrl from '../../assets/kenney/props/bricks.png';
-import backdropUrl from '../../assets/kenney/props/arena-backdrop.png';
 
 type AftermathSceneProps = {
   winnerCamp: CampId | null;
   /** The viewer's personal duel result. */
   personal: 'YOU' | 'ENEMY' | 'DRAW' | null;
-  /** The camp the viewer belongs to — marks their half of the field with a
-   *  YOU chip so the personal sticker can never be misread as the camp war. */
+  /** The camp the viewer belongs to — their fighter stands on their half
+   *  under a gold YOU badge, in their personal-duel pose. */
   myCamp?: CampId | null | undefined;
   /** The viewer's enemy slot was held by the Wildling AI (bot), not a human. */
   enemyIsBot?: boolean | undefined;
   height?: number | string;
 };
 
-/** Camp banner sprite (Kenney Mini Arena, ink-outlined; Tide hue-swapped). */
-const bannerUrl = (camp: CampId): string => (camp === 'A' ? bannerAUrl : bannerBUrl);
-
-/** The winner's banner, standing tall at the field's outer edge. */
-const Banner = ({ camp }: { camp: CampId }) => (
-  <img src={bannerUrl(camp)} alt="" aria-hidden style={{ height: '100%', width: 'auto', display: 'block' }} />
-);
-
-/** The losing camp's banner: toppled onto the ground inside its field. */
-const FallenBanner = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
-  <div
-    className="absolute bottom-[2%]"
-    style={
-      side === 'left'
-        ? { left: '26%', height: '46%', transformOrigin: '15% 95%', transform: 'rotate(78deg)', filter: 'saturate(0.85) brightness(0.92)' }
-        : { right: '26%', height: '46%', transformOrigin: '85% 95%', transform: 'rotate(-78deg) scaleX(-1)', filter: 'saturate(0.85) brightness(0.92)' }
-    }
+/** Fixed star field for the night sky (deterministic, no randomness). */
+const StarsArt = () => (
+  <svg
+    viewBox="0 0 400 160"
+    preserveAspectRatio="none"
+    className="absolute inset-x-0 top-0"
+    style={{ height: '52%' }}
     aria-hidden
   >
-    <Banner camp={camp} />
-  </div>
+    {[
+      [18, 22, 1.4], [52, 60, 1], [86, 14, 1.1], [120, 88, 0.9], [150, 38, 1.3],
+      [188, 70, 0.9], [216, 18, 1.2], [250, 52, 1], [286, 96, 0.9], [312, 30, 1.3],
+      [344, 64, 1], [376, 20, 1.2], [66, 110, 0.8], [232, 120, 0.8], [358, 108, 0.8],
+    ].map(([x, y, r], i) => (
+      <circle key={i} cx={x} cy={y} r={r} fill="#F5EFD8" opacity={0.35 + (i % 3) * 0.18} />
+    ))}
+  </svg>
 );
 
-/** Winner's spoils: the gold trophy at the field's inner edge. */
-const Trophy = ({ side }: { side: 'left' | 'right' }) => (
-  <img
-    src={trophyUrl}
-    alt=""
+/** Soft ink shadow pooling under a figure on the ground plane. */
+const Shadow = ({ width }: { width: string }) => (
+  <div
+    className="absolute bottom-0 left-1/2 -translate-x-1/2"
+    style={{
+      width,
+      height: '14%',
+      borderRadius: '50%',
+      background: 'radial-gradient(ellipse at 50% 50%, rgba(10, 6, 26, 0.5) 0%, transparent 70%)',
+    }}
     aria-hidden
-    className="absolute bottom-[9%]"
-    style={
-      side === 'left'
-        ? { left: '29%', height: '34%', width: 'auto' }
-        : { right: '29%', height: '34%', width: 'auto' }
-    }
   />
 );
 
-/** Loser's ruins: a snapped column with a rubble pile at its base. */
-const Ruins = ({ side }: { side: 'left' | 'right' }) => (
-  <>
-    <img
-      src={ruinsUrl}
-      alt=""
-      aria-hidden
-      className="absolute bottom-[10%]"
-      style={side === 'left' ? { left: '1.5%', height: '42%', width: 'auto' } : { right: '1.5%', height: '42%', width: 'auto' }}
+/** A posed figure planted on the ground plane, sized by height. */
+const Figure = ({
+  height,
+  char,
+  pose,
+  facing,
+  bobDelay,
+  badge,
+  z = 2,
+}: {
+  height: string;
+  char: SpriteChar;
+  pose: SpritePose;
+  facing: 1 | -1;
+  bobDelay?: string | undefined;
+  badge?: boolean | undefined;
+  z?: number | undefined;
+}) => (
+  <div
+    style={{ height, aspectRatio: '1', zIndex: z, position: 'relative', flexShrink: 0 }}
+  >
+    <Shadow width="86%" />
+    <SpriteFigure
+      char={char}
+      pose={pose}
+      facing={facing}
+      bobDelay={bobDelay}
+      still={pose !== 'victory' && pose !== 'flex'}
     />
-    <img
-      src={bricksUrl}
-      alt=""
-      aria-hidden
-      className="absolute bottom-[2.5%]"
-      style={side === 'left' ? { left: '1%', height: '16%', width: 'auto' } : { right: '1%', height: '16%', width: 'auto' }}
-    />
-  </>
+    {badge === true && (
+      <span
+        className="absolute left-1/2 -translate-x-1/2 rounded-md px-1.5 text-[9px] font-black tracking-widest whitespace-nowrap"
+        style={{
+          top: '-26%',
+          background: PALETTE.gold,
+          color: PALETTE.onBright,
+          border: `2px solid ${PALETTE.outline}`,
+          boxShadow: `2px 2px 0 ${PALETTE.outline}`,
+        }}
+      >
+        YOU
+      </span>
+    )}
+  </div>
 );
 
 /** Territory label chip — makes each half of the field instantly readable. */
@@ -98,7 +116,7 @@ const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
   <div
     className="absolute bottom-[2.5%] flex items-center gap-1 rounded-md px-2 py-px text-[10px] font-black tracking-widest"
     style={{
-      ...(side === 'left' ? { left: '17%' } : { right: '17%' }),
+      ...(side === 'left' ? { left: '4%' } : { right: '4%' }),
       background: campGradient(camp),
       color: PALETTE.onBright,
       border: `2px solid ${PALETTE.outline}`,
@@ -114,66 +132,6 @@ const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
   </div>
 );
 
-/**
- * Victory field — the camp roster celebrating: three different characters in
- * three different poses, all at the same scale, all facing the scene centre.
- * Figures are sized by WIDTH (a share of the field box) so they can never
- * overflow the field horizontally, whatever the scene's aspect ratio.
- */
-const Winners = ({ camp }: { camp: CampId }) => {
-  const roster = CAMP_ROSTER[camp];
-  const lineup: Array<{ char: SpriteChar; pose: SpritePose }> = [
-    { char: roster[1], pose: 'flex' },
-    { char: roster[0], pose: 'victory' },
-    { char: roster[2], pose: 'trick' },
-  ];
-  const facing = camp === 'A' ? 1 : -1;
-  return (
-    <div className="absolute inset-0 flex items-end justify-center gap-[2%]">
-      {lineup.map((f, i) => (
-        <div key={i} className="aspect-square" style={{ width: '31%' }}>
-          <SpriteFigure
-            char={f.char}
-            pose={f.pose}
-            facing={facing}
-            bobDelay={`${String(i * 0.4)}s`}
-          />
-        </div>
-      ))}
-    </div>
-  );
-};
-
-/**
- * The lost camp: a fallen rank, a cowering citizen, and the camp's own
- * champion caught mid-stagger — three different characters, three different
- * poses, none repeated. Width-sized like the winners so nothing clips.
- */
-const Losers = ({ camp }: { camp: CampId }) => {
-  const roster = CAMP_ROSTER[camp];
-  const loser: SpriteChar = camp === 'A' ? 'loser-a' : 'loser-b';
-  const facing = camp === 'A' ? 1 : -1;
-  return (
-    <div className="absolute inset-0">
-      {/* fallen rank, head toward the center line */}
-      <div className="absolute bottom-0 left-0 aspect-square" style={{ width: '34%' }}>
-        <SpriteFigure char={loser} pose="defeat" facing={facing} still />
-      </div>
-      {/* one cowering citizen, hunched low in the middle */}
-      <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 aspect-square"
-        style={{ width: '44%', opacity: 0.92 }}
-      >
-        <SpriteFigure char={roster[1]} pose="guard" facing={facing} still />
-      </div>
-      {/* the camp's own champion, going down */}
-      <div className="absolute bottom-0 right-0 aspect-square" style={{ width: '32%' }}>
-        <SpriteFigure char={roster[0]} pose="stagger" facing={facing} still />
-      </div>
-    </div>
-  );
-};
-
 type Duelist = { char: SpriteChar; pose: SpritePose };
 
 const ResultSticker = ({
@@ -187,185 +145,225 @@ const ResultSticker = ({
   fill: string;
   icon?: 'medal' | 'heart';
   /** The two actual duelists — loser lies down, winner strikes a pose. This
-   *  is the visual answer to "where is MY guy beaten?": they're right here. */
+   *  is the visual answer to "where is MY guy beaten?": they're right here,
+   *  and identical to the badged YOU figure standing on the field. */
   me?: Duelist | undefined;
   foe?: Duelist | undefined;
 }) => (
   <div
-    className="absolute left-1/2 top-[4%] flex -translate-x-1/2 -rotate-6 items-center gap-1.5 rounded-xl px-3 py-1"
+    className="absolute left-1/2 top-[2.5%] flex -translate-x-1/2 -rotate-3 items-center gap-1 rounded-lg px-2.5 py-0.5 sm:gap-1.5 sm:px-3 sm:py-1"
     style={{
       background: fill,
       color: PALETTE.onBright,
-      border: `3.5px solid ${PALETTE.outline}`,
-      boxShadow: `4px 4px 0 ${PALETTE.outline}`,
+      border: `3px solid ${PALETTE.outline}`,
+      boxShadow: `3px 3px 0 ${PALETTE.outline}`,
+      zIndex: 3,
     }}
   >
     {me !== undefined && (
-      <div className="h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+      <div className="h-9 w-9 shrink-0 sm:h-12 sm:w-12">
         <SpriteFigure char={me.char} pose={me.pose} facing={1} still />
       </div>
     )}
     <div className="flex flex-col items-center">
-      <span className="flex items-center gap-2 text-2xl font-black tracking-wider">
+      <span className="flex items-center gap-1.5 text-lg font-black tracking-wider sm:gap-2 sm:text-2xl">
         {icon === 'medal' && (
-          <img src={medalUrl} alt="" aria-hidden style={{ height: 26, width: 'auto' }} />
+          <img src={medalUrl} alt="" aria-hidden style={{ height: '1.1em', width: 'auto' }} />
         )}
         {icon === 'heart' && (
-          <KenneyIcon src={heartBrokenUrl} size={22} color={PALETTE.outline} />
+          <KenneyIcon src={heartBrokenUrl} size={18} color={PALETTE.outline} />
         )}
         {text}
       </span>
       {/* the caption is the disambiguator: this sticker is about the viewer's
           own duel, never the camp's war result (the field below shows that) */}
-      <span className="-mt-0.5 text-[9px] font-black tracking-[0.2em]">
+      <span className="-mt-0.5 text-[7px] font-black tracking-[0.18em] whitespace-nowrap sm:text-[9px]">
         YOUR PERSONAL DUEL
       </span>
     </div>
     {foe !== undefined && (
-      <div className="h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+      <div className="h-9 w-9 shrink-0 sm:h-12 sm:w-12">
         <SpriteFigure char={foe.char} pose={foe.pose} facing={-1} still />
       </div>
     )}
   </div>
 );
 
+/** The viewer's personal-duel pose, shared by the badged field figure and
+ *  the fight-card sticker so they can never disagree. */
+const personalPose = (
+  personal: 'YOU' | 'ENEMY' | 'DRAW' | null,
+  citizen: boolean
+): SpritePose | null => {
+  if (personal === 'YOU') return 'victory';
+  if (personal === 'ENEMY') return 'defeat';
+  if (personal === 'DRAW') return citizen ? 'guard' : 'stagger';
+  return null;
+};
+
 export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, height = 150 }: AftermathSceneProps) => {
   const aWon = winnerCamp === 'A';
   const bWon = winnerCamp === 'B';
+  const tie = winnerCamp === null;
 
-  // The personal-duel fight card: the viewer's camp champion vs whoever held
-  // the enemy slot (opposing champion, or the Wildling when it was a bot).
-  // Poses follow the personal result, never the camp war — the loser of the
-  // DUEL is the one lying down, even if their camp won the day.
-  const meChar: SpriteChar | null = myCamp === 'A' ? 'ember' : myCamp === 'B' ? 'tide' : null;
+  // The personal-duel fight card: the viewer's fighter vs whoever held the
+  // enemy slot (opposing champion, or the Wildling when it was a bot).
+  const meChar: SpriteChar | null = myCamp === 'A' ? 'ember-b' : myCamp === 'B' ? 'tide-b' : null;
   const foeChar: SpriteChar | null =
     enemyIsBot === true ? 'wildling' : myCamp === 'A' ? 'tide' : myCamp === 'B' ? 'ember' : null;
-  const duelists =
-    personal === null || meChar === null || foeChar === null
-      ? { me: undefined, foe: undefined }
-      : personal === 'YOU'
-        ? { me: { char: meChar, pose: 'victory' as SpritePose }, foe: { char: foeChar, pose: 'defeat' as SpritePose } }
-        : personal === 'ENEMY'
-          ? { me: { char: meChar, pose: 'defeat' as SpritePose }, foe: { char: foeChar, pose: 'victory' as SpritePose } }
-          : { me: { char: meChar, pose: 'stagger' as SpritePose }, foe: { char: foeChar, pose: 'stagger' as SpritePose } };
+  const mePose = personalPose(personal, true);
+  const foePose = personalPose(personal, false);
+  const duelists: { me?: Duelist; foe?: Duelist } =
+    meChar === null || foeChar === null || mePose === null || foePose === null
+      ? {}
+      : { me: { char: meChar, pose: mePose }, foe: { char: foeChar, pose: foePose } };
+
+  /** Poses for a camp's two supporting citizens, varied by the war result. */
+  const citizenPoses = (won: boolean): [SpritePose, SpritePose] =>
+    won ? ['flex', 'trick'] : ['defeat', 'guard'];
+
+  const half = (camp: CampId, side: 'left' | 'right') => {
+    const won = camp === 'A' ? aWon : bWon;
+    const mine = myCamp === camp;
+    const champion: SpriteChar = camp === 'A' ? 'ember' : 'tide';
+    const rival: SpriteChar = camp === 'A' ? 'ember-b' : 'tide-b';
+    const sidekick: SpriteChar = camp === 'A' ? 'ember-c' : 'tide-c';
+    const facing: 1 | -1 = side === 'left' ? 1 : -1;
+    const [poseRival, poseSidekick] = citizenPoses(won);
+    const myPose = mine ? mePose : null;
+    // Outer-to-inner lineup; the right half reverses the order so the
+    // champion always stands nearest the crack and "outer" stays outer.
+    type FigureSpec = {
+      key: string;
+      height: string;
+      char: SpriteChar;
+      pose: SpritePose;
+      bobDelay?: string | undefined;
+      badge?: boolean | undefined;
+      z?: number | undefined;
+    };
+    const youFigure: FigureSpec | null =
+      mine && myPose !== null ? { key: 'you', height: '56%', char: meChar ?? champion, pose: myPose, badge: true, z: 4 } : null;
+    const championFigure: FigureSpec = {
+      key: 'c',
+      height: '74%',
+      char: champion,
+      pose: won ? 'victory' : 'defeat',
+      z: 3,
+    };
+    const rivalFigure: FigureSpec = { key: 'r', height: '42%', char: rival, pose: poseRival, bobDelay: '0.6s' };
+    const sidekickFigure: FigureSpec = { key: 's', height: '42%', char: sidekick, pose: poseSidekick, bobDelay: '1.4s' };
+    const specs: FigureSpec[] = mine
+      ? [rivalFigure, ...(youFigure === null ? [] : [youFigure]), championFigure]
+      : [rivalFigure, championFigure, sidekickFigure];
+    if (side === 'right') specs.reverse();
+    const lineup: ReactNode[] = specs.map((spec) => (
+      <Figure
+        key={spec.key}
+        height={spec.height}
+        char={spec.char}
+        pose={spec.pose}
+        facing={facing}
+        bobDelay={spec.bobDelay}
+        badge={spec.badge}
+        z={spec.z}
+      />
+    ));
+    return (
+      <div
+        className="absolute bottom-[7%] flex items-end"
+        style={{
+          [side]: '2%',
+          width: '46%',
+          height: '62%',
+          gap: '3%',
+          justifyContent: side === 'left' ? 'flex-start' : 'flex-end',
+        } as CSSProperties}
+      >
+        {lineup}
+      </div>
+    );
+  };
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* night sky + the Kenney Mini Arena backdrop row, dimmed to a ruined
-          battlefield at night */}
+      {/* night sky: deep indigo gradient, fixed stars, a high moon */}
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #33254F 0%, #1A142E 100%)' }}
+        style={{ background: 'linear-gradient(180deg, #2C2160 0%, #1E1745 48%, #171132 100%)' }}
       />
-      <div className="absolute inset-x-0 flex justify-center" style={{ bottom: '30%', height: '58%' }}>
-        <img
-          src={backdropUrl}
-          alt=""
-          aria-hidden
-          style={{
-            height: '100%',
-            width: 'auto',
-            maxWidth: 'none',
-            display: 'block',
-            filter: 'brightness(0.55) saturate(0.7)',
-            opacity: 0.85,
-          }}
-        />
-      </div>
-      {/* scarred ground, split into two camp territories by the crack */}
-      <svg viewBox="0 0 880 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <rect x="0" y="94" width="880" height="56" fill="#241C40" />
-        <rect x="0" y="94" width="440" height="56" fill={CAMP_COLORS.A.deep} opacity="0.20" />
-        <rect x="440" y="94" width="440" height="56" fill={CAMP_COLORS.B.deep} opacity="0.20" />
-        <ellipse cx="440" cy="97" rx="480" ry="9" fill="#3A3163" opacity="0.35" />
-        {/* the crack: the camp line, drawn in ink */}
+      <StarsArt />
+      <div
+        className="absolute rounded-full"
+        style={{
+          right: '7%',
+          top: '8%',
+          height: '16%',
+          aspectRatio: '1',
+          background: 'radial-gradient(circle at 42% 38%, #FFFDF4 0%, #F7F2E7 55%, #E3DCCB 100%)',
+          boxShadow: '0 0 40px 14px rgba(247, 242, 231, 0.16)',
+        }}
+      />
+
+      {/* the ground: one clean painted plane, camp-tinted on each half */}
+      <div
+        className="absolute inset-x-0 bottom-0"
+        style={{
+          height: '38%',
+          background: 'linear-gradient(180deg, #4A3E77 0%, #2A2150 36%, #171132 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0"
+        style={{
+          height: '38%',
+          background: `linear-gradient(90deg, ${CAMP_COLORS.A.deep} 0%, transparent 44%, transparent 56%, ${CAMP_COLORS.B.deep} 100%)`,
+          opacity: 0.35,
+        }}
+      />
+      {/* horizon ink line */}
+      <div
+        className="absolute inset-x-0"
+        style={{ bottom: '38%', height: '2px', background: PALETTE.outline, opacity: 0.55 }}
+      />
+
+      {/* the crack: the camp line, drawn in ink down the middle of the ground */}
+      <svg
+        viewBox="0 0 40 100"
+        preserveAspectRatio="none"
+        className="absolute bottom-0"
+        style={{ left: '50%', height: '38%', width: '22px', transform: 'translateX(-50%)' }}
+        aria-hidden
+      >
         <path
-          d="M 440 94 L 431 106 L 449 118 L 435 132 L 446 150"
+          d="M 20 0 L 14 24 L 26 48 L 16 74 L 24 100"
           fill="none"
           stroke={PALETTE.outline}
-          strokeWidth="3"
+          strokeWidth="2.5"
           strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
         />
       </svg>
 
-      {/* banner of the winning camp still flies at its outer edge */}
-      {aWon && (
-        <div className="absolute" style={{ left: '2%', bottom: '8%', height: '46%' }}>
-          <Banner camp="A" />
-        </div>
-      )}
-      {bWon && (
-        <div className="absolute" style={{ right: '2%', bottom: '8%', height: '46%', transform: 'scaleX(-1)' }}>
-          <Banner camp="B" />
-        </div>
-      )}
-      {/* the losing camp's banner lies broken; on a tie, both do */}
-      {aWon && <FallenBanner camp="B" side="right" />}
-      {bWon && <FallenBanner camp="A" side="left" />}
-      {winnerCamp === null && (
-        <>
-          <FallenBanner camp="A" side="left" />
-          <FallenBanner camp="B" side="right" />
-        </>
-      )}
-
-      {/* winner's trophy at the field's inner edge; loser's ruins at the margin */}
-      {aWon && <Trophy side="left" />}
-      {bWon && <Trophy side="right" />}
-      {aWon && <Ruins side="right" />}
-      {bWon && <Ruins side="left" />}
+      {/* the two halves of the field */}
+      {half('A', 'left')}
+      {half('B', 'right')}
 
       {/* territory labels */}
       <CampChip camp="A" side="left" />
       <CampChip camp="B" side="right" />
 
-      {/* the viewer's own half of the field — a gold marker in the outer sky
-          corner (clear of the centred result sticker at every width), above
-          the viewer's camp chip, so the personal-duel sticker can never be
-          misread as the camp's war result */}
-      {(myCamp === 'A' || myCamp === 'B') && (
+      {/* tie marker — sits at the foot of the crack, clear of the sticker */}
+      {tie && (
         <div
-          className="absolute"
-          style={
-            myCamp === 'A'
-              ? { left: '4%', bottom: '72%' }
-              : { right: '4%', bottom: '72%' }
-          }
-        >
-          <span
-            className="rounded-md px-2 py-px text-[10px] font-black tracking-widest whitespace-nowrap"
-            style={{
-              background: PALETTE.gold,
-              color: PALETTE.onBright,
-              border: `2px solid ${PALETTE.outline}`,
-              boxShadow: `2px 2px 0 ${PALETTE.outline}`,
-            }}
-          >
-            YOU ▼
-          </span>
-        </div>
-      )}
-
-      {/* the field */}
-      <div className="absolute" style={{ left: '13%', width: '31%', bottom: '8%', height: '64%' }}>
-        {aWon ? <Winners camp="A" /> : <Losers camp="A" />}
-      </div>
-      <div className="absolute" style={{ right: '13%', width: '31%', bottom: '8%', height: '64%' }}>
-        {bWon ? <Winners camp="B" /> : <Losers camp="B" />}
-      </div>
-
-      {/* tie marker — floats in the gap between the two fields, below the
-          result sticker, so narrow inline cards never collide */}
-      {winnerCamp === null && (
-        <div
-          className="absolute top-[52%] left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-widest"
-          style={{ background: PALETTE.panel, color: PALETTE.muted, border: `2px solid ${PALETTE.outline}` }}
+          className="absolute bottom-[1%] left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-widest whitespace-nowrap"
+          style={{ background: PALETTE.panel, color: PALETTE.muted, border: `2px solid ${PALETTE.outline}`, zIndex: 5 }}
         >
           MUTUAL BLOODLETTING
         </div>
       )}
 
-      {/* personal result sticker — now a fight card showing both duelists */}
+      {/* personal result sticker — a fight card showing both duelists */}
       {personal === 'YOU' && (
         <ResultSticker text="VICTORY!" fill={PALETTE.gold} icon="medal" me={duelists.me} foe={duelists.foe} />
       )}

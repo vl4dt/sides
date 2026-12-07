@@ -92,10 +92,11 @@ const Fighter = ({
     className="absolute"
     style={{
       left: leftPct,
-      bottom: '3.5%',
-      height: '58%',
+      bottom: '4%',
+      height: '72%',
       aspectRatio: '1',
       transform: 'translateX(-50%)',
+      zIndex: 2,
     }}
   >
     <SpriteFigure
