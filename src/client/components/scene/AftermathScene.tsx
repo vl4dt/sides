@@ -68,9 +68,12 @@ const Shadow = ({ width }: { width: string }) => (
   />
 );
 
-/** A posed figure planted on the ground plane, sized by height. */
+/** A posed figure planted on the ground plane, sized by width. Width-based
+ *  sizing (not height) is deliberate: the half-panels are much wider than
+ *  tall relative to the figures, so height-sized squares overflowed their
+ *  panel and the two innermost figures collided across the crack. */
 const Figure = ({
-  height,
+  width,
   char,
   pose,
   facing,
@@ -78,7 +81,7 @@ const Figure = ({
   badge,
   z = 2,
 }: {
-  height: string;
+  width: string;
   char: SpriteChar;
   pose: SpritePose;
   facing: 1 | -1;
@@ -87,7 +90,7 @@ const Figure = ({
   z?: number | undefined;
 }) => (
   <div
-    style={{ height, aspectRatio: '1', zIndex: z, position: 'relative', flexShrink: 0 }}
+    style={{ width, aspectRatio: '1', zIndex: z, position: 'relative' }}
   >
     <Shadow width="86%" />
     <SpriteFigure
@@ -306,11 +309,14 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
     const facing: 1 | -1 = side === 'left' ? 1 : -1;
     const [poseRival, poseSidekick] = citizenPoses(won);
     const myPose = mine ? mePose : null;
-    // Outer-to-inner lineup; the right half reverses the order so the
-    // champion always stands nearest the crack and "outer" stays outer.
+    // Figures are absolutely placed by width (percent of the half-panel's
+    // width), innermost first. Offsets are cumulative widths + small gaps,
+    // so the lineup can never grow past the panel edge: the crack between
+    // the halves stays clear no matter how wide the scene gets.
     type FigureSpec = {
       key: string;
-      height: string;
+      width: string;
+      offset: string;
       char: SpriteChar;
       pose: SpritePose;
       bobDelay?: string | undefined;
@@ -318,43 +324,44 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
       z?: number | undefined;
     };
     const youFigure: FigureSpec | null =
-      mine && myPose !== null ? { key: 'you', height: '58%', char: meChar ?? champion, pose: myPose, badge: true, z: 4 } : null;
-    const championFigure: FigureSpec = {
-      key: 'c',
-      height: '72%',
-      char: champion,
-      pose: won ? 'victory' : 'defeat',
-      z: 3,
-    };
-    const rivalFigure: FigureSpec = { key: 'r', height: '50%', char: rival, pose: poseRival, bobDelay: '0.6s' };
-    const sidekickFigure: FigureSpec = { key: 's', height: '50%', char: sidekick, pose: poseSidekick, bobDelay: '1.4s' };
+      mine && myPose !== null
+        ? { key: 'you', width: '28%', offset: '47%', char: meChar ?? champion, pose: myPose, badge: true, z: 4 }
+        : null;
+    const championFigure: FigureSpec = { key: 'c', width: '46%', offset: '0%', char: champion, pose: won ? 'victory' : 'defeat', z: 3 };
+    const rivalFigure: FigureSpec = { key: 'r', width: '26%', offset: '74%', char: rival, pose: poseRival, bobDelay: '0.6s' };
+    const sidekickFigure: FigureSpec = { key: 's', width: '26%', offset: '47%', char: sidekick, pose: poseSidekick, bobDelay: '1.4s' };
+    // Innermost (champion) first; the middle slot swaps between the viewer
+    // and a sidekick so "your" figure always gets the ground slot.
     const specs: FigureSpec[] = mine
-      ? [rivalFigure, ...(youFigure === null ? [] : [youFigure]), championFigure]
-      : [rivalFigure, championFigure, sidekickFigure];
-    if (side === 'right') specs.reverse();
+      ? [championFigure, ...(youFigure === null ? [] : [youFigure]), rivalFigure]
+      : [championFigure, sidekickFigure, rivalFigure];
     const lineup: ReactNode[] = specs.map((spec) => (
-      <Figure
+      <div
         key={spec.key}
-        height={spec.height}
-        char={spec.char}
-        pose={spec.pose}
-        facing={facing}
-        bobDelay={spec.bobDelay}
-        badge={spec.badge}
-        z={spec.z}
-      />
+        className="absolute bottom-0"
+        style={{ [side === 'left' ? 'right' : 'left']: spec.offset, width: spec.width } as CSSProperties}
+      >
+        <Figure
+          width="100%"
+          char={spec.char}
+          pose={spec.pose}
+          facing={facing}
+          bobDelay={spec.bobDelay}
+          badge={spec.badge}
+          z={spec.z}
+        />
+      </div>
     ));
     return (
       <div
-        className="absolute bottom-[7%] flex items-end"
+        className="absolute bottom-[7%]"
         style={{
           [side]: '2%',
-          // 40% per half leaves a wide midfield: the crack stays visible and
-          // the innermost figures of the two halves never crowd each other.
-          width: '40%',
+          // 44% per half leaves the middle 12% of the scene as midfield:
+          // the crack stays visible and the innermost figures of the two
+          // halves can never touch, whatever the scene's aspect ratio.
+          width: '44%',
           height: '62%',
-          gap: '3%',
-          justifyContent: side === 'left' ? 'flex-start' : 'flex-end',
         } as CSSProperties}
       >
         {lineup}
