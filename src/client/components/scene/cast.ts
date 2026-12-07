@@ -8,10 +8,7 @@ export type SpriteChar =
   | 'tide'
   | 'tide-b'
   | 'tide-c'
-  | 'wildling'
-  | 'loser-a'
-  | 'loser-b'
-  | 'loser-c';
+  | 'wildling';
 export type SpritePose =
   | 'idle'
   | 'strike'

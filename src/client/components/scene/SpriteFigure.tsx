@@ -4,14 +4,15 @@
 //
 // Camp champions: ember (A) / tide (B). Rosters: ember-b/c and tide-b/c are
 // the camp's supporting citizens (army ranks, victory fields). Wildling is
-// the green zombie bot; loser-a/b/c are battled survivors for the aftermath.
+// the green zombie bot. Every character shares one base mesh (character-
+// large) so head-to-body proportions stay consistent across the cast; they
+// are told apart by painted skins, not body types.
 // Sprites render facing screen-left; `facing={1}` mirrors a figure to face
 // screen-right — use it for everyone standing on the left half of a scene.
 //
 // Pose sets differ per character to keep the bundle lean:
 //   champions + wildling: all 9 poses
 //   roster citizens:      idle, victory, flex, trick, defeat, guard
-//   loser survivors:      idle, defeat, stagger, flee, guard
 
 import { type SpriteChar, type SpritePose } from './cast';
 
@@ -66,21 +67,6 @@ import wildlingStagger from '../../assets/kenney/characters/wildling-stagger.png
 import wildlingStrike from '../../assets/kenney/characters/wildling-strike.png';
 import wildlingTrick from '../../assets/kenney/characters/wildling-trick.png';
 import wildlingVictory from '../../assets/kenney/characters/wildling-victory.png';
-import loserAIdle from '../../assets/kenney/characters/loser-a-idle.png';
-import loserADefeat from '../../assets/kenney/characters/loser-a-defeat.png';
-import loserAGuard from '../../assets/kenney/characters/loser-a-guard.png';
-import loserAFlee from '../../assets/kenney/characters/loser-a-flee.png';
-import loserAStagger from '../../assets/kenney/characters/loser-a-stagger.png';
-import loserBIdle from '../../assets/kenney/characters/loser-b-idle.png';
-import loserBDefeat from '../../assets/kenney/characters/loser-b-defeat.png';
-import loserBGuard from '../../assets/kenney/characters/loser-b-guard.png';
-import loserBFlee from '../../assets/kenney/characters/loser-b-flee.png';
-import loserBStagger from '../../assets/kenney/characters/loser-b-stagger.png';
-import loserCIdle from '../../assets/kenney/characters/loser-c-idle.png';
-import loserCDefeat from '../../assets/kenney/characters/loser-c-defeat.png';
-import loserCGuard from '../../assets/kenney/characters/loser-c-guard.png';
-import loserCFlee from '../../assets/kenney/characters/loser-c-flee.png';
-import loserCStagger from '../../assets/kenney/characters/loser-c-stagger.png';
 
 const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
   ember: {
@@ -147,27 +133,6 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     flex: wildlingFlex,
     flee: wildlingFlee,
     stagger: wildlingStagger,
-  },
-  'loser-a': {
-    idle: loserAIdle,
-    defeat: loserADefeat,
-    guard: loserAGuard,
-    flee: loserAFlee,
-    stagger: loserAStagger,
-  },
-  'loser-b': {
-    idle: loserBIdle,
-    defeat: loserBDefeat,
-    guard: loserBGuard,
-    flee: loserBFlee,
-    stagger: loserBStagger,
-  },
-  'loser-c': {
-    idle: loserCIdle,
-    defeat: loserCDefeat,
-    guard: loserCGuard,
-    flee: loserCFlee,
-    stagger: loserCStagger,
   },
 };
 
