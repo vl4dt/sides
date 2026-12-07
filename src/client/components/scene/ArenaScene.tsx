@@ -1,17 +1,13 @@
-// The battleground: a night arena — moon, a Kenney Mini Arena backdrop row
-// (walls, columns, a gate, pines), the tiled arena floor, camp banners,
-// flickering torches and drifting sparks — with the two duellists standing on
-// the tiles. Everything is absolutely positioned and sized in container-%,
-// so the composition never crops, whatever the card's aspect ratio.
+// The battleground: a clean night field — the same stretchy backdrop as the
+// muster scene (hill silhouettes, flat ground, dashed center line) plus the
+// moon and the two duellists standing on the field. Everything is absolutely
+// positioned and sized in container-%, so the composition never crops,
+// whatever the card's aspect ratio.
 
 import type { CampId } from '../../../shared/game';
-import { CAMP_COLORS, PALETTE } from '../../lib/view';
+import { CAMP_COLORS } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
 import { type SpriteChar, type SpritePose } from './cast';
-import bannerAUrl from '../../assets/kenney/props/banner.png';
-import bannerBUrl from '../../assets/kenney/props/banner-tide.png';
-import backdropUrl from '../../assets/kenney/props/arena-backdrop.png';
-import floorUrl from '../../assets/kenney/props/arena-floor.png';
 
 type ArenaSceneProps = {
   myCamp: CampId | null;
@@ -23,54 +19,6 @@ type ArenaSceneProps = {
   leftPose?: SpritePose | undefined;
   rightPose?: SpritePose | undefined;
 };
-
-/** Standing torch: bowl, flickering two-layer flame, warm glow. viewBox 28x100. */
-const TorchArt = () => (
-  <svg viewBox="0 0 28 100" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-    <rect x="11.5" y="28" width="5" height="72" rx="2" fill="#3A3155" />
-    <path d="M 4 22 L 24 22 L 19 32 L 9 32 Z" fill="#57496F" />
-    <g transform="translate(14 22)">
-      <circle cx="0" cy="-8" r="15" fill="#FF8A3D" opacity="0.14">
-        <animate attributeName="opacity" values="0.08;0.2;0.08" dur="1.3s" repeatCount="indefinite" />
-      </circle>
-      <path d="M 0 -22 Q 8 -10 4 -2 Q 0 -8 -4 -2 Q -8 -10 0 -22" fill="#FF8A3D">
-        <animateTransform
-          attributeName="transform"
-          type="scale"
-          values="1 1;1.15 0.85;0.9 1.1;1 1"
-          dur="0.9s"
-          repeatCount="indefinite"
-        />
-      </path>
-      <path d="M 0 -13 Q 5 -5 2 -1 Q 0 -4 -2 -1 Q -5 -5 0 -13" fill="#FFC94D">
-        <animateTransform
-          attributeName="transform"
-          type="scale"
-          values="1 1;0.85 1.2;1.1 0.9;1 1"
-          dur="0.7s"
-          repeatCount="indefinite"
-        />
-      </path>
-    </g>
-  </svg>
-);
-
-/** Gold sparks drifting up over the middle of the arena. */
-const SparksArt = () => (
-  <svg
-    viewBox="0 0 100 100"
-    preserveAspectRatio="none"
-    className="h-full w-full"
-    aria-hidden
-  >
-    {[8, 28, 50, 72, 92].map((x, i) => (
-      <circle key={i} cx={x} cy="90" r="2.4" fill={PALETTE.gold} opacity="0">
-        <animate attributeName="cy" values="95;10" dur="4s" begin={`${i * 0.8}s`} repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0;0.7;0" dur="4s" begin={`${i * 0.8}s`} repeatCount="indefinite" />
-      </circle>
-    ))}
-  </svg>
-);
 
 /** A duelist placed at `leftPct`, standing on the ground line. */
 const Fighter = ({
@@ -92,8 +40,8 @@ const Fighter = ({
     className="absolute"
     style={{
       left: leftPct,
-      bottom: '4%',
-      height: '72%',
+      bottom: '6%',
+      height: '70%',
       aspectRatio: '1',
       transform: 'translateX(-50%)',
       zIndex: 2,
@@ -123,25 +71,31 @@ export const ArenaScene = ({
   // and the Wildling bot holds whichever side the enemy camp occupies.
   const enemyCamp: CampId | null = myCamp === null ? null : myCamp === 'A' ? 'B' : 'A';
 
-  const leftPct = '27%';
-  const rightPct = '73%';
+  const leftPct = '32%';
+  const rightPct = '68%';
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* sky */}
-      <div
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #241B48 0%, #141026 100%)' }}
-      />
-      {/* camp washes — a faint home tint on each half */}
-      <div
-        className="absolute inset-y-0 left-0"
-        style={{ width: '50%', background: `radial-gradient(ellipse at 0% 0%, ${CAMP_COLORS.A.base} 0%, transparent 70%)`, opacity: 0.14 }}
-      />
-      <div
-        className="absolute inset-y-0 right-0"
-        style={{ width: '50%', background: `radial-gradient(ellipse at 100% 0%, ${CAMP_COLORS.B.base} 0%, transparent 70%)`, opacity: 0.14 }}
-      />
+      {/* stretchy backdrop — the same clean field as the muster scene */}
+      <svg viewBox="0 0 880 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+        <defs>
+          <linearGradient id="arena-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#241B48" />
+            <stop offset="100%" stopColor="#141026" />
+          </linearGradient>
+        </defs>
+        <rect width="880" height="150" fill="url(#arena-sky)" />
+        <ellipse cx="20" cy="4" rx="360" ry="85" fill={CAMP_COLORS.A.base} opacity="0.12" />
+        <ellipse cx="860" cy="4" rx="360" ry="85" fill={CAMP_COLORS.B.base} opacity="0.12" />
+        <path
+          d="M 0 96 L 44 58 L 68 96 L 180 96 L 205 72 L 224 96 L 360 96 L 388 68 L 408 96 L 560 96 L 588 62 L 610 96 L 720 96 L 745 74 L 762 96 L 880 96 L 880 150 L 0 150 Z"
+          fill="#1C1638"
+        />
+        <rect x="0" y="94" width="880" height="56" fill="#1E1839" />
+        <ellipse cx="440" cy="97" rx="480" ry="9" fill="#3A3163" opacity="0.4" />
+        {/* contested center line */}
+        <path d="M 440 98 L 440 150" stroke="#3A3155" strokeWidth="3" strokeDasharray="6 8" />
+      </svg>
 
       {/* moon */}
       <div
@@ -156,62 +110,6 @@ export const ArenaScene = ({
           boxShadow: '0 0 55px 22px rgba(247, 242, 231, 0.22)',
         }}
       />
-
-      {/* Kenney Mini Arena backdrop row — walls, columns, gate and pines,
-          standing behind the arena floor */}
-      <div className="absolute inset-x-0 flex justify-center" style={{ bottom: '8%', height: '58%' }}>
-        <img
-          src={backdropUrl}
-          alt=""
-          aria-hidden
-          style={{ height: '100%', width: 'auto', maxWidth: 'none', display: 'block', opacity: 0.9 }}
-        />
-      </div>
-
-      {/* tiled arena floor over a solid ground base — the strip PNG is
-          transparent between tiles, so the base keeps the sky from showing
-          through the gaps */}
-      <div
-        className="absolute inset-x-0 bottom-0"
-        style={{ height: '26%', background: 'linear-gradient(180deg, #2E2650 0%, #191331 100%)' }}
-      />
-      <div className="absolute inset-x-0 bottom-0 flex justify-center">
-        <img
-          src={floorUrl}
-          alt=""
-          aria-hidden
-          style={{ width: '100%', height: 'auto', display: 'block' }}
-        />
-      </div>
-
-      {/* banners behind the fighters — the same Kenney Mini Arena sprites as
-          the aftermath, swaying gently; camp A left, camp B right */}
-      <div className="absolute" style={{ left: '13%', bottom: '10%', height: '52%', transform: 'translateX(-50%)' }}>
-        <div style={{ height: '100%', transformOrigin: '50% 95%', animation: 'bannerSway 3.4s ease-in-out infinite' }}>
-          <img src={bannerAUrl} alt="" aria-hidden style={{ height: '100%', width: 'auto', display: 'block' }} />
-        </div>
-      </div>
-      <div
-        className="absolute"
-        style={{ right: '13%', bottom: '10%', height: '52%', transform: 'translateX(50%) scaleX(-1)' }}
-      >
-        <div style={{ height: '100%', transformOrigin: '50% 95%', animation: 'bannerSway 3.8s ease-in-out infinite reverse' }}>
-          <img src={bannerBUrl} alt="" aria-hidden style={{ height: '100%', width: 'auto', display: 'block' }} />
-        </div>
-      </div>
-
-      {/* torches flanking the arena */}
-      <div className="absolute" style={{ left: '3%', bottom: '8%', height: '58%', aspectRatio: '28 / 100' }}>
-        <TorchArt />
-      </div>
-      <div className="absolute" style={{ right: '3%', bottom: '8%', height: '58%', aspectRatio: '28 / 100' }}>
-        <TorchArt />
-      </div>
-
-      {/* sparks over the middle */}
-      <div className="absolute" style={{ left: '34%', width: '32%', bottom: '5%', height: '55%' }}>
-        <SparksArt />
-      </div>
 
       {/* fighters — A-side left, B-side right; the bot plays the enemy side.
           facing: sprites render facing screen-left, so the left fighter is
