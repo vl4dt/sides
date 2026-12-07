@@ -24,6 +24,7 @@ export const BattleInline = () => {
   const postData = asBattlePostData(context.postData);
   const [myTurn, setMyTurn] = useState(false);
   const [myCamp, setMyCamp] = useState<'A' | 'B' | null>(null);
+  const [mySide, setMySide] = useState<0 | 1 | null>(null);
   const [enemyIsBot, setEnemyIsBot] = useState(true);
   const [trophies, setTrophies] = useState(0);
   const [streak, setStreak] = useState(0);
@@ -32,7 +33,7 @@ export const BattleInline = () => {
    *  refreshed (lazy settlement), so trust it once it says so. */
   const [settledLive, setSettledLive] = useState(false);
   const [log, setLog] = useState<LogEntry[] | null>(null);
-  const reaction = useCardReaction(log);
+  const reaction = useCardReaction(log, mySide, myCamp);
 
   useEffect(() => {
     if (postData === null) {
@@ -44,6 +45,7 @@ export const BattleInline = () => {
       if (alive && res.ok && res.view.kind === 'battle') {
         setMyTurn(res.view.turn === 'YOU');
         setMyCamp(res.view.myCamp);
+        setMySide(res.view.mySide);
         setEnemyIsBot(res.view.enemyIsBot);
         setTrophies(res.view.trophies);
         setStreak(res.view.streak);

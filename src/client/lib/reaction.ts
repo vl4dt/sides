@@ -2,9 +2,13 @@
 // gains a card entry, the acting side's champion briefly strikes a pose that
 // matches the card type, then settles back to idle. Pure client-side juice —
 // no server state involved.
+//
+// The log's `actor` is a DUEL SIDE index (0/1), but the arena always renders
+// camp A left / camp B right — so the acting side must be translated through
+// the viewer's own side→camp mapping before it can pick a screen side.
 
 import { useEffect, useState } from 'react';
-import type { CardType, LogEntry } from '../../shared/game';
+import type { CampId, CardType, LogEntry } from '../../shared/game';
 import type { SpritePose } from '../components/scene/cast';
 
 /** How long a reaction pose holds before returning to idle. */
@@ -45,8 +49,16 @@ type ReactionState = {
  * Wildling chains collapse to the final play). State transitions are derived
  * during render (the adjust-state-on-props-change pattern); only the
  * revert-to-idle timer lives in an effect.
+ *
+ * `mySide`/`myCamp` translate the log's duel-side actor index into the
+ * arena's canonical screen sides (camp A left, camp B right). Without them
+ * (spectator with no camp) the actor index is used as the screen side.
  */
-export const useCardReaction = (log: LogEntry[] | null): CardReaction => {
+export const useCardReaction = (
+  log: LogEntry[] | null,
+  mySide: 0 | 1 | null,
+  myCamp: CampId | null
+): CardReaction => {
   const [state, setState] = useState<ReactionState>({
     seenN: -1,
     initialized: false,
@@ -59,10 +71,24 @@ export const useCardReaction = (log: LogEntry[] | null): CardReaction => {
 
   if (last !== null && (state.initialized === false || lastN > state.seenN)) {
     const entry = last;
+    // Duel side index → arena screen side: the actor's camp is mine when the
+    // sides match (otherwise the enemy's), and camp A always stands left.
+    const screenSide = (actor: 0 | 1): 0 | 1 => {
+      if (mySide === null || myCamp === null) {
+        return actor;
+      }
+      const camp: CampId =
+        actor === mySide ? myCamp : myCamp === 'A' ? 'B' : 'A';
+      return camp === 'A' ? 0 : 1;
+    };
     const next =
       entry.actor === 'sys' || entry.cardType === undefined
         ? null
-        : { side: entry.actor, pose: POSE_BY_CARD[entry.cardType], nonce: entry.n };
+        : {
+            side: screenSide(entry.actor),
+            pose: POSE_BY_CARD[entry.cardType],
+            nonce: entry.n,
+          };
     setState({ seenN: lastN, initialized: true, current: next });
   }
 

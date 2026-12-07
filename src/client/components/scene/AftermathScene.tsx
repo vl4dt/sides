@@ -280,33 +280,41 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
   const citizenPoses = (won: boolean): [SpritePose, SpritePose] =>
     won ? ['flex', 'trick'] : ['defeat', 'guard'];
 
-  // The big banner is the CAMP WAR result from the viewer's point of view.
-  // With a known camp: VICTORY!/DEFEAT. Without one (spectator): the day's
-  // winning camp by name, medal icon doing the "won" talking.
+  // The big banner tells the WHOLE story from the viewer's point of view:
+  // camp war outcome first, and when the two layers disagree (you won your
+  // duel on a losing camp) the banner says so instead of shouting VICTORY.
+  const campWon = myCamp != null && !tie && myCamp === (aWon ? 'A' : 'B');
+  const campLost = myCamp != null && !tie && !campWon;
   const banner: { text: string; fill: string; color: string; small?: boolean; icon?: 'medal' | 'heart' } =
     tie
       ? { text: 'MUTUAL BLOODLETTING', fill: PALETTE.paper, color: PALETTE.outline, small: true }
-      : myCamp != null && myCamp === (aWon ? 'A' : 'B')
+      : campWon && personal === 'YOU'
         ? { text: 'VICTORY!', fill: campGradient(myCamp), color: PALETTE.onBright, icon: 'medal' }
-        : myCamp != null
-          ? { text: 'DEFEAT', fill: '#8A1A3A', color: PALETTE.paper, icon: 'heart' }
-          : aWon
-            ? { text: (nameA ?? 'EMBER').toUpperCase(), fill: campGradient('A'), color: PALETTE.onBright, small: true, icon: 'medal' }
-            : { text: (nameB ?? 'TIDE').toUpperCase(), fill: campGradient('B'), color: PALETTE.onBright, small: true, icon: 'medal' };
+        : campWon
+          ? { text: 'THE CAMP HOLDS', fill: campGradient(myCamp), color: PALETTE.onBright, icon: 'medal', small: true }
+          : campLost && personal === 'YOU'
+            ? { text: 'YOU SURVIVED', fill: PALETTE.gold, color: PALETTE.onBright, icon: 'medal' }
+            : campLost
+              ? { text: 'DEFEAT', fill: '#8A1A3A', color: PALETTE.paper, icon: 'heart' }
+              : aWon
+                ? { text: (nameA ?? 'EMBER').toUpperCase(), fill: campGradient('A'), color: PALETTE.onBright, small: true, icon: 'medal' }
+                : { text: (nameB ?? 'TIDE').toUpperCase(), fill: campGradient('B'), color: PALETTE.onBright, small: true, icon: 'medal' };
 
-  // The personal duel lives in the caption line + the badged field figure.
-  // No camp at all (never voted / voted after the count)? Say so — the
-  // viewer then owns no figure, chip, or result on the field.
+  // The caption disambiguates the two layers: the big word is the camp war,
+  // this line is only about the viewer's own duel — except in the split
+  // verdict (camp fell, you stood) where the caption carries the story.
   const caption =
-    personal === 'YOU'
-      ? 'YOUR DUEL: YOU WON'
-      : personal === 'ENEMY'
-        ? 'YOUR DUEL: YOU LOST'
-        : personal === 'DRAW'
-          ? 'YOUR DUEL: DRAW'
-          : myCamp === null
-            ? 'YOU DIDN’T VOTE — SPECTATING'
-            : undefined;
+    campLost && personal === 'YOU'
+      ? 'YOUR CAMP FELL — BUT YOU’RE STILL STANDING'
+      : personal === 'YOU'
+        ? 'YOUR DUEL: YOU WON'
+        : personal === 'ENEMY'
+          ? 'YOUR DUEL: YOU LOST'
+          : personal === 'DRAW'
+            ? 'YOUR DUEL: DRAW'
+            : myCamp === null
+              ? 'YOU DIDN’T VOTE — SPECTATING'
+              : undefined;
 
   const half = (camp: CampId, side: 'left' | 'right') => {
     const won = camp === 'A' ? aWon : bWon;

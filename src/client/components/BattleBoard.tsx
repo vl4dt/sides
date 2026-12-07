@@ -184,7 +184,7 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
       : CAMP_HEX[view.myCamp === 'A' ? 'B' : 'A'];
   const yourTurn = view.turn === 'YOU';
   const remaining = view.turnDueAt === null ? null : view.turnDueAt - now;
-  const reaction = useCardReaction(view.log);
+  const reaction = useCardReaction(view.log, view.mySide, view.myCamp);
   const prefs = useSoundPrefs();
   useDuelSfx(view);
   useBattleMusic(prefs.musicOn, view.phase);
