@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CardType, LogEntry } from '../../shared/game';
-import { type SfxName, isMuted, playSfx, setMuted, startMusic, stopMusic } from './audio';
+import { type SfxName, isMuted, playSfx, primeAudioOnGesture, setMuted, startMusic, stopMusic } from './audio';
 
 const SFX_PREF_KEY = 'sides.sfx.muted';
 const MUSIC_PREF_KEY = 'sides.music.on';
@@ -34,9 +34,12 @@ const writeBoolPref = (key: string, value: boolean): void => {
 
 // Apply the stored mute preference the moment this module loads, so every
 // entrypoint (battle, poll, expanded or inline) starts in sync. No engine
-// exists yet — this only sets the flag that createEngine will honour.
+// exists yet — this only sets the flag that createEngine will honour. The
+// gesture arming below then builds the graph on the first real input, where
+// browsers always allow sound.
 if (typeof window !== 'undefined') {
   setMuted(readBoolPref(SFX_PREF_KEY) ?? false);
+  primeAudioOnGesture();
 }
 
 /** One blip family per card type. */
@@ -156,10 +159,10 @@ export const useSoundPrefs = (): SoundPrefs => {
       setMutedState(next);
       if (next === false) {
         // Unmuting doubles as a sound check: apply the flag synchronously
-        // (the persistence effect would land a tick later) and fire a UI
-        // blip so the player instantly confirms the audio chain is alive.
+        // (the persistence effect would land a tick later) and fire the
+        // coin-up so the player instantly confirms the audio chain is alive.
         setMuted(false);
-        playSfx('tap');
+        playSfx('vote');
       }
     },
     toggleMusic: () => {

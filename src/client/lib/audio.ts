@@ -439,6 +439,30 @@ const ensureEngine = (): AudioEngine | null => {
   return created;
 };
 
+// One-shot gesture arming: creating the AudioContext inside a user gesture
+// starts it in the running state, which sidesteps suspended-context resumption
+// being refused inside cross-origin iframes without the `autoplay` feature
+// policy (the Devvit webview's iframe ships without it).
+let gesturePrimed = false;
+
+const primeHandler = (): void => {
+  gesturePrimed = true;
+  ensureEngine();
+  window.removeEventListener('pointerdown', primeHandler);
+  window.removeEventListener('keydown', primeHandler);
+  window.removeEventListener('touchstart', primeHandler);
+};
+
+/** Register the one-shot gesture listeners. Idempotent and Node-safe. */
+export const primeAudioOnGesture = (): void => {
+  if (typeof window === 'undefined' || gesturePrimed) {
+    return;
+  }
+  window.addEventListener('pointerdown', primeHandler);
+  window.addEventListener('keydown', primeHandler);
+  window.addEventListener('touchstart', primeHandler);
+};
+
 /** Fire-and-forget sound effect. No-ops when Web Audio is unavailable. */
 export const playSfx = (name: SfxName): void => {
   const audio = ensureEngine();
