@@ -167,7 +167,13 @@ export const SpriteFigure = ({
       style={
         still
           ? undefined
-          : { animation: 'spriteBob 2.6s ease-in-out infinite', animationDelay: bobDelay }
+          : {
+              // motion-graphics breathing: a slow chest-rise squash/stretch
+              // anchored at the feet, not a floating bob
+              animation: 'spriteBreathe 3.2s ease-in-out infinite',
+              animationDelay: bobDelay,
+              transformOrigin: '50% 100%',
+            }
       }
     >
       <img
@@ -177,8 +183,16 @@ export const SpriteFigure = ({
         draggable={false}
         className="h-full w-full object-contain"
         style={{
-          // sprites render facing screen-left; mirror them to face right
-          transform: facing === 1 ? 'scaleX(-1)' : undefined,
+          // sprites render facing screen-left; mirror them to face right.
+          // the fallen pose sits high in its canvas — drop it onto the ground
+          transform:
+            pose === 'defeat'
+              ? facing === 1
+                ? 'scaleX(-1) translateY(10%)'
+                : 'translateY(10%)'
+              : facing === 1
+                ? 'scaleX(-1)'
+                : undefined,
           animation: glow ? 'spriteGlow 1.8s ease-in-out infinite' : undefined,
         }}
       />

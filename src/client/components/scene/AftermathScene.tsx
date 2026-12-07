@@ -55,12 +55,14 @@ const StarsArt = () => (
 );
 
 /** Soft ink shadow pooling under a figure on the ground plane. */
-const Shadow = ({ width }: { width: string }) => (
+const Shadow = ({ width, height, center }: { width: string; height: string; center: string }) => (
   <div
-    className="absolute bottom-0 left-1/2 -translate-x-1/2"
+    className="absolute bottom-0"
     style={{
       width,
-      height: '14%',
+      height,
+      left: center,
+      transform: 'translateX(-50%)',
       borderRadius: '50%',
       background: 'radial-gradient(ellipse at 50% 50%, rgba(10, 6, 26, 0.5) 0%, transparent 70%)',
     }}
@@ -92,7 +94,13 @@ const Figure = ({
   <div
     style={{ width, aspectRatio: '1', zIndex: z, position: 'relative' }}
   >
-    <Shadow width="86%" />
+    {/* Shadow matches the pose's footprint: a fallen body is wide, low and
+        off-centre in its sprite canvas; standing bodies are slim. */}
+    {pose === 'defeat' ? (
+      <Shadow width="52%" height="9%" center={facing === 1 ? '31%' : '69%'} />
+    ) : (
+      <Shadow width="40%" height="11%" center="48%" />
+    )}
     <SpriteFigure
       char={char}
       pose={pose}
