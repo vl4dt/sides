@@ -17,6 +17,8 @@ pipeline/
                             #   champions, 6 for citizens) — ALL characters
     render-crowd.py         # renders the crowd citizens (*-e/*-f) with
                             #   per-character camera azimuths (18/30/35/40°)
+    render-props.py         # desert scenery (saguaro cacti, boulders, dry
+                            #   brush) — same ink/light rig, primitive-built
     recolor-final.py        # HSV hue-family skin recolors (numpy + Pillow)
     recolor-extras.sh       # provenance for the 5 ad-hoc magick recolors
     resize.sh               # 400px render -> 240×240 ship size (NEVER trim)

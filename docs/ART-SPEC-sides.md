@@ -105,9 +105,13 @@ citizens (`*-b`/`*-c`/`*-d`) get idle/victory/flex/trick/defeat/guard.
 - `ArenaScene`: champions (or Wildling bot) idle + bob + turn-glow, with
   transient **card-play reaction poses** (see §3.7).
 - `ArmyScene`: ranks cycle `CAMP_ROSTER` (`rosterAt`) for model variety.
-- `AftermathScene`: the ground splits into two **camp territories** (ember-
-  tinted left / tide-tinted right) divided by an ink crack; each half gets a
-  camp label chip. Kenney Mini Arena **scenery props** (see §3.8) stage the
+- `AftermathScene`: **night desert** — indigo sky with stars, moon and distant
+  mesa silhouettes over a sand-colored ground plane that splits into two
+  **camp territories** (ember-tinted left / tide-tinted right) divided by an
+  ink crack; Freestyle-inked **desert props** (saguaro cacti, boulders, dry
+  brush — `pipeline/render/render-props.py`, committed under
+  `assets/kenney/desert/`) stand on the horizon behind the crowd. Kenney
+  Mini Arena **scenery props** (see §3.8) stage the
   story: the winner's 3D banner stands at its outer edge, the trophy marks the
   winner's inner edge, the loser's banner lies **toppled** inside its field
   (both do on a tie), and ruins (snapped column + rubble) flank the loser's

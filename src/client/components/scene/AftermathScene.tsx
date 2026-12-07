@@ -19,6 +19,12 @@ import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
 import fireUrl from '../../assets/kenney/icons/fire.png';
 import dropUrl from '../../assets/kenney/icons/drop.png';
+import cactusTallUrl from '../../assets/kenney/desert/desert-cactus-tall.png';
+import cactusMidUrl from '../../assets/kenney/desert/desert-cactus-mid.png';
+import cactusBabyUrl from '../../assets/kenney/desert/desert-cactus-baby.png';
+import rockAUrl from '../../assets/kenney/desert/desert-rock-a.png';
+import rockBUrl from '../../assets/kenney/desert/desert-rock-b.png';
+import bushUrl from '../../assets/kenney/desert/desert-bush.png';
 
 type AftermathSceneProps = {
   winnerCamp: CampId | null;
@@ -53,6 +59,55 @@ const StarsArt = () => (
     ))}
   </svg>
 );
+
+/** Distant mesa silhouettes on the horizon — the night desert's skyline. */
+const MesasArt = () => (
+  <svg
+    viewBox="0 0 400 40"
+    preserveAspectRatio="none"
+    className="absolute inset-x-0"
+    style={{ bottom: '38%', height: '11%' }}
+    aria-hidden
+  >
+    <path
+      d="M 0 40 L 0 30 L 14 30 L 22 14 L 54 14 L 60 30 L 96 30 L 104 22 L 128 22 L 134 34 L 176 34 L 182 40 Z M 400 40 L 400 28 L 388 28 L 380 10 L 342 10 L 336 26 L 300 26 L 292 34 L 262 34 L 256 40 Z"
+      fill="#262052"
+      opacity="0.85"
+    />
+  </svg>
+);
+
+/** Desert scenery standing on the horizon behind the crowd — rendered in the
+ *  same Freestyle-ink pipeline as the characters (pipeline/render/render-props.py). */
+const DesertProps = () => {
+  const props: { src: string; side: 'left' | 'right'; pos: string; bottom: string; width: string }[] = [
+    { src: cactusTallUrl, side: 'left', pos: '2%', bottom: '33%', width: '14%' },
+    { src: cactusBabyUrl, side: 'left', pos: '20%', bottom: '34%', width: '6.5%' },
+    { src: rockAUrl, side: 'left', pos: '32%', bottom: '35%', width: '9.5%' },
+    { src: cactusMidUrl, side: 'right', pos: '3%', bottom: '33%', width: '11.5%' },
+    { src: rockBUrl, side: 'right', pos: '19%', bottom: '35%', width: '7.5%' },
+    { src: bushUrl, side: 'right', pos: '33%', bottom: '36%', width: '8%' },
+  ];
+  return (
+    <>
+      {props.map((p, i) => (
+        <div
+          key={i}
+          className="absolute"
+          style={{
+            [p.side]: p.pos,
+            bottom: p.bottom,
+            width: p.width,
+            aspectRatio: '1',
+            zIndex: 0,
+          } as CSSProperties}
+        >
+          <img src={p.src} alt="" aria-hidden draggable={false} className="h-full w-full object-contain" />
+        </div>
+      ))}
+    </>
+  );
+};
 
 /** Soft ink shadow pooling under a figure on the ground plane. */
 const Shadow = ({ width, height, center }: { width: string; height: string; center: string }) => (
@@ -422,6 +477,7 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         style={{ background: 'linear-gradient(180deg, #2C2160 0%, #1E1745 48%, #171132 100%)' }}
       />
       <StarsArt />
+      <MesasArt />
       <div
         className="absolute rounded-full"
         style={{
@@ -434,12 +490,12 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         }}
       />
 
-      {/* the ground: one clean painted plane, camp-tinted on each half */}
+      {/* the ground: night-desert sand, camp-tinted on each half */}
       <div
         className="absolute inset-x-0 bottom-0"
         style={{
           height: '38%',
-          background: 'linear-gradient(180deg, #4A3E77 0%, #2A2150 36%, #171132 100%)',
+          background: 'linear-gradient(180deg, #63506B 0%, #443860 40%, #1E1740 100%)',
         }}
       />
       <div
@@ -455,6 +511,7 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         className="absolute inset-x-0"
         style={{ bottom: '38%', height: '2px', background: PALETTE.outline, opacity: 0.55 }}
       />
+      <DesertProps />
 
       {/* the crack: the camp line, drawn in ink down the middle of the ground */}
       <svg
