@@ -11,6 +11,11 @@ import { CAMP_ROSTER, type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
+import bannerAUrl from '../../assets/kenney/props/banner.png';
+import bannerBUrl from '../../assets/kenney/props/banner-tide.png';
+import trophyUrl from '../../assets/kenney/props/trophy.png';
+import ruinsUrl from '../../assets/kenney/props/column-damaged.png';
+import bricksUrl from '../../assets/kenney/props/bricks.png';
 
 type AftermathSceneProps = {
   winnerCamp: CampId | null;
@@ -19,48 +24,63 @@ type AftermathSceneProps = {
   height?: number | string;
 };
 
-const Banner = ({ camp }: { camp: CampId }) => {
-  const c = CAMP_COLORS[camp];
-  return (
-    <svg viewBox="0 0 44 100" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-      <rect x="0" y="8" width="4" height="92" rx="2" fill="#3A3155" />
-      <circle cx="2" cy="6" r="3.5" fill={PALETTE.gold} />
-      <path d="M 4 12 L 40 17 L 35 32 L 40 47 L 4 42 Z" fill={c.base} />
-    </svg>
-  );
-};
+/** Camp banner sprite (Kenney Mini Arena, ink-outlined; Tide hue-swapped). */
+const bannerUrl = (camp: CampId): string => (camp === 'A' ? bannerAUrl : bannerBUrl);
 
-/** The losing camp's banner: snapped pole and crumpled cloth on the ground. */
-const FallenBanner = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => {
-  const c = CAMP_COLORS[camp];
-  return (
-    <div
-      className="absolute"
-      style={
-        side === 'left'
-          ? { left: '1%', bottom: '5%', width: '12%' }
-          : { right: '1%', bottom: '5%', width: '12%', transform: 'scaleX(-1)' }
-      }
+/** The winner's banner, standing tall at the field's outer edge. */
+const Banner = ({ camp }: { camp: CampId }) => (
+  <img src={bannerUrl(camp)} alt="" aria-hidden style={{ height: '100%', width: 'auto', display: 'block' }} />
+);
+
+/** The losing camp's banner: toppled onto the ground inside its field. */
+const FallenBanner = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
+  <div
+    className="absolute bottom-[2%]"
+    style={
+      side === 'left'
+        ? { left: '26%', height: '46%', transformOrigin: '15% 95%', transform: 'rotate(78deg)', filter: 'saturate(0.85) brightness(0.92)' }
+        : { right: '26%', height: '46%', transformOrigin: '85% 95%', transform: 'rotate(-78deg) scaleX(-1)', filter: 'saturate(0.85) brightness(0.92)' }
+    }
+    aria-hidden
+  >
+    <Banner camp={camp} />
+  </div>
+);
+
+/** Winner's spoils: the gold trophy at the field's inner edge. */
+const Trophy = ({ side }: { side: 'left' | 'right' }) => (
+  <img
+    src={trophyUrl}
+    alt=""
+    aria-hidden
+    className="absolute bottom-[9%]"
+    style={
+      side === 'left'
+        ? { left: '29%', height: '34%', width: 'auto' }
+        : { right: '29%', height: '34%', width: 'auto' }
+    }
+  />
+);
+
+/** Loser's ruins: a snapped column with a rubble pile at its base. */
+const Ruins = ({ side }: { side: 'left' | 'right' }) => (
+  <>
+    <img
+      src={ruinsUrl}
+      alt=""
       aria-hidden
-    >
-      <svg viewBox="0 0 130 40" className="w-full" style={{ overflow: 'visible' }}>
-        {/* crumpled cloth */}
-        <path
-          d="M 16 38 L 27 22 L 46 33 L 64 21 L 76 37 L 46 40 Z"
-          fill={c.deep}
-          stroke={PALETTE.outline}
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        {/* snapped pole lying across it */}
-        <g transform="rotate(-8 34 34)">
-          <rect x="34" y="31" width="90" height="5" rx="2.5" fill="#3A3155" stroke={PALETTE.outline} strokeWidth="2" />
-          <circle cx="126" cy="33.5" r="4" fill={PALETTE.gold} stroke={PALETTE.outline} strokeWidth="2" />
-        </g>
-      </svg>
-    </div>
-  );
-};
+      className="absolute bottom-[10%]"
+      style={side === 'left' ? { left: '1.5%', height: '42%', width: 'auto' } : { right: '1.5%', height: '42%', width: 'auto' }}
+    />
+    <img
+      src={bricksUrl}
+      alt=""
+      aria-hidden
+      className="absolute bottom-[2.5%]"
+      style={side === 'left' ? { left: '1%', height: '16%', width: 'auto' } : { right: '1%', height: '16%', width: 'auto' }}
+    />
+  </>
+);
 
 /** Territory label chip — makes each half of the field instantly readable. */
 const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
@@ -195,17 +215,14 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
         <path d="M 300 108 L 340 116 M 560 106 L 600 114" stroke="#171034" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
       </svg>
 
-      {/* banner of the winning camp still flies; a tie loses both */}
+      {/* banner of the winning camp still flies at its outer edge */}
       {aWon && (
-        <div className="absolute" style={{ left: '10%', bottom: '10%', height: '60%', aspectRatio: '44 / 100', transform: 'translateX(-50%)' }}>
+        <div className="absolute" style={{ left: '2%', bottom: '8%', height: '46%' }}>
           <Banner camp="A" />
         </div>
       )}
       {bWon && (
-        <div
-          className="absolute"
-          style={{ right: '10%', bottom: '10%', height: '60%', aspectRatio: '44 / 100', transform: 'translateX(50%) scaleX(-1)' }}
-        >
+        <div className="absolute" style={{ right: '2%', bottom: '8%', height: '46%', transform: 'scaleX(-1)' }}>
           <Banner camp="B" />
         </div>
       )}
@@ -218,6 +235,12 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
           <FallenBanner camp="B" side="right" />
         </>
       )}
+
+      {/* winner's trophy at the field's inner edge; loser's ruins at the margin */}
+      {aWon && <Trophy side="left" />}
+      {bWon && <Trophy side="right" />}
+      {aWon && <Ruins side="right" />}
+      {bWon && <Ruins side="left" />}
 
       {/* territory labels */}
       <CampChip camp="A" side="left" />
