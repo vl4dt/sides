@@ -230,9 +230,12 @@ export const MUSIC_LOOP: readonly MusicStep[] = MUSIC_BARS_DATA.flatMap((bar) =>
 export const MUSIC_STEP_SECONDS = 60 / MUSIC_BPM / 2;
 export const MUSIC_LOOP_SECONDS = MUSIC_STEPS * MUSIC_STEP_SECONDS;
 
-// Mixer levels: music sits well under the effects.
-export const MASTER_LEVEL = 0.5;
-export const MUSIC_LEVEL = 0.35;
+// Mixer levels, tuned against real-world playback: the whole chain
+// (note gain × bus × master) peaks near 0.4 for music and 0.25 for SFX so
+// the app sits in the same loudness bracket as video, not under it. Worst-case
+// overlap (bass+lead+strike) stays below 1.0, so no limiter needed.
+export const MASTER_LEVEL = 0.9;
+export const MUSIC_LEVEL = 0.85;
 export const SFX_LEVEL = 0.9;
 
 const ENVELOPE_FLOOR = 0.0001;
@@ -242,8 +245,8 @@ const SFX_START_DELAY_SECONDS = 0.005;
 const NOISE_SECONDS = 1;
 const MUSIC_ATTACK_SECONDS = 0.004;
 const MUSIC_NOTE_GATE = 0.9;
-const MUSIC_BASS_LEVEL = 0.18;
-const MUSIC_LEAD_LEVEL = 0.09;
+const MUSIC_BASS_LEVEL = 0.45;
+const MUSIC_LEAD_LEVEL = 0.3;
 const MUSIC_LOOKAHEAD_SECONDS = 0.1;
 const MUSIC_SCHEDULER_INTERVAL_MS = 25;
 const MUSIC_START_DELAY_SECONDS = 0.05;

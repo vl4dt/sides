@@ -144,7 +144,7 @@ void test('music loop notes are sane MIDI pitches in A minor', () => {
 });
 
 void test('mixer keeps music quieter than SFX', () => {
-  assert.equal(MASTER_LEVEL, 0.5);
+  assert.equal(MASTER_LEVEL, 0.9);
   assert.ok(MUSIC_LEVEL > 0 && MUSIC_LEVEL < 1);
   assert.ok(SFX_LEVEL > MUSIC_LEVEL);
   assert.ok(SFX_LEVEL <= 1);
