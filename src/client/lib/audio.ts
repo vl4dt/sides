@@ -230,12 +230,13 @@ export const MUSIC_LOOP: readonly MusicStep[] = MUSIC_BARS_DATA.flatMap((bar) =>
 export const MUSIC_STEP_SECONDS = 60 / MUSIC_BPM / 2;
 export const MUSIC_LOOP_SECONDS = MUSIC_STEPS * MUSIC_STEP_SECONDS;
 
-// Mixer levels, tuned against real-world playback: the whole chain
-// (note gain × bus × master) peaks near 0.4 for music and 0.25 for SFX so
-// the app sits in the same loudness bracket as video, not under it. Worst-case
-// overlap (bass+lead+strike) stays below 1.0, so no limiter needed.
+// Mixer levels, tuned against real-world playback: SFX are the loudness
+// reference (peaks ~0.25 through the chain); the music bus sits ~6 dB under
+// them, the standard game-audio relationship, so the loop beds under the
+// action instead of competing with it. Worst-case overlap (bass+lead+strike)
+// stays below 1.0, so no limiter needed.
 export const MASTER_LEVEL = 0.9;
-export const MUSIC_LEVEL = 0.85;
+export const MUSIC_LEVEL = 0.42;
 export const SFX_LEVEL = 0.9;
 
 const ENVELOPE_FLOOR = 0.0001;

@@ -148,6 +148,10 @@ void test('mixer keeps music quieter than SFX', () => {
   assert.ok(MUSIC_LEVEL > 0 && MUSIC_LEVEL < 1);
   assert.ok(SFX_LEVEL > MUSIC_LEVEL);
   assert.ok(SFX_LEVEL <= 1);
+  // Music beds ~6 dB under the SFX reference, the standard game-audio
+  // relationship: a continuous loop must not compete with moment-to-moment
+  // action sounds.
+  assert.ok(SFX_LEVEL / MUSIC_LEVEL >= 1.8);
 });
 
 void test('engine entry points no-op safely without a DOM', () => {
