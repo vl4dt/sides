@@ -1,8 +1,10 @@
 // The battlefield-aftermath scene, shown once the day's battle resolves. The
 // ground splits into two camp territories (ember-tinted left, tide-tinted
 // right) divided by an ink crack; the winner stands tall and celebrates while
-// the loser's banner lies broken. Camp chips label each half. A gold VICTORY /
-// red DEFEAT sticker reflects the viewer's personal duel result.
+// the loser's banner lies broken. Camp chips label each half, and a gold YOU
+// marker sits over the viewer's own camp. A gold VICTORY / red DEFEAT sticker
+// — captioned "YOUR PERSONAL DUEL" — reflects only the viewer's duel result,
+// never the camp war the field depicts.
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, CAMP_LABEL, PALETTE, campGradient } from '../../lib/view';
@@ -24,6 +26,9 @@ type AftermathSceneProps = {
   winnerCamp: CampId | null;
   /** The viewer's personal duel result. */
   personal: 'YOU' | 'ENEMY' | 'DRAW' | null;
+  /** The camp the viewer belongs to — marks their half of the field with a
+   *  YOU chip so the personal sticker can never be misread as the camp war. */
+  myCamp?: CampId | null | undefined;
   height?: number | string;
 };
 
@@ -168,7 +173,7 @@ const Losers = ({ camp }: { camp: CampId }) => {
 
 const ResultSticker = ({ text, fill, icon }: { text: string; fill: string; icon?: 'medal' | 'heart' }) => (
   <div
-    className="absolute left-1/2 top-[8%] flex -translate-x-1/2 -rotate-6 items-center gap-2 rounded-xl px-4 py-1 text-2xl font-black tracking-wider"
+    className="absolute left-1/2 top-[5%] flex -translate-x-1/2 -rotate-6 flex-col items-center rounded-xl px-4 py-1"
     style={{
       background: fill,
       color: PALETTE.onBright,
@@ -176,17 +181,24 @@ const ResultSticker = ({ text, fill, icon }: { text: string; fill: string; icon?
       boxShadow: `4px 4px 0 ${PALETTE.outline}`,
     }}
   >
-    {icon === 'medal' && (
-      <img src={medalUrl} alt="" aria-hidden style={{ height: 26, width: 'auto' }} />
-    )}
-    {icon === 'heart' && (
-      <KenneyIcon src={heartBrokenUrl} size={22} color={PALETTE.outline} />
-    )}
-    {text}
+    <span className="flex items-center gap-2 text-2xl font-black tracking-wider">
+      {icon === 'medal' && (
+        <img src={medalUrl} alt="" aria-hidden style={{ height: 26, width: 'auto' }} />
+      )}
+      {icon === 'heart' && (
+        <KenneyIcon src={heartBrokenUrl} size={22} color={PALETTE.outline} />
+      )}
+      {text}
+    </span>
+    {/* the caption is the disambiguator: this sticker is about the viewer's
+        own duel, never the camp's war result (the field below shows that) */}
+    <span className="-mt-0.5 text-[9px] font-black tracking-[0.2em]">
+      YOUR PERSONAL DUEL
+    </span>
   </div>
 );
 
-export const AftermathScene = ({ winnerCamp, personal, height = 150 }: AftermathSceneProps) => {
+export const AftermathScene = ({ winnerCamp, personal, myCamp, height = 150 }: AftermathSceneProps) => {
   const aWon = winnerCamp === 'A';
   const bWon = winnerCamp === 'B';
 
@@ -259,6 +271,33 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
       {/* territory labels */}
       <CampChip camp="A" side="left" />
       <CampChip camp="B" side="right" />
+
+      {/* the viewer's own half of the field — a gold marker in the outer sky
+          corner (clear of the centred result sticker at every width), above
+          the viewer's camp chip, so the personal-duel sticker can never be
+          misread as the camp's war result */}
+      {(myCamp === 'A' || myCamp === 'B') && (
+        <div
+          className="absolute"
+          style={
+            myCamp === 'A'
+              ? { left: '4%', bottom: '72%' }
+              : { right: '4%', bottom: '72%' }
+          }
+        >
+          <span
+            className="rounded-md px-2 py-px text-[10px] font-black tracking-widest whitespace-nowrap"
+            style={{
+              background: PALETTE.gold,
+              color: PALETTE.onBright,
+              border: `2px solid ${PALETTE.outline}`,
+              boxShadow: `2px 2px 0 ${PALETTE.outline}`,
+            }}
+          >
+            YOU ▼
+          </span>
+        </div>
+      )}
 
       {/* the field */}
       <div className="absolute" style={{ left: '13%', width: '31%', bottom: '8%', height: '64%' }}>
