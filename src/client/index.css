@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+/* Logo display face: cartoon balloon caps for the wordmark. Bundled
+   locally (webviews can block remote font hosts); Apache 2.0, Astigmatic —
+   license kept next to the file at assets/fonts/LICENSE-LuckiestGuy.txt. */
+@font-face {
+  font-family: 'Luckiest Guy';
+  src: url('./assets/fonts/luckiest-guy-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Devvit inline webviews can be sized taller than their content, so the
    default white page would show through. Fill the viewport with the arena. */
 html,

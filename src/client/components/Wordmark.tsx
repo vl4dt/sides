@@ -9,7 +9,11 @@
 
 import { PALETTE } from '../lib/view';
 
-const FONT_STACK = '"Arial Black", "Archivo Black", "Helvetica Neue", system-ui, sans-serif';
+// Luckiest Guy first: hand-drawn balloon caps give the sticker wordmark its
+// toy-arena personality; the chunky fallbacks keep it bold if the webfont
+// hasn't swapped in yet.
+const FONT_STACK =
+  '"Luckiest Guy", "Arial Black", "Archivo Black", "Helvetica Neue", system-ui, sans-serif';
 
 type GradName = 'ember' | 'gold' | 'tide';
 
