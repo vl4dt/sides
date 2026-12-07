@@ -1,10 +1,8 @@
-// The battleground: a night arena — moon, distant spires, flickering torches,
-// camp banners, a watching crowd, drifting sparks — with the two duellists
-// standing on their mounds. The sky/ground backdrop stretches to fill any
-// container (gradients and silhouettes tolerate distortion), while every
-// "thing" (fighters, torches, banners, mounds, moon) is an absolutely
-// positioned piece sized in container-% so the composition never crops,
-// no matter the card's aspect ratio. Placeholder art for the hand-drawn swap.
+// The battleground: a night arena — moon, a Kenney Mini Arena backdrop row
+// (walls, columns, a gate, pines), the tiled arena floor, camp banners,
+// flickering torches and drifting sparks — with the two duellists standing on
+// the tiles. Everything is absolutely positioned and sized in container-%,
+// so the composition never crops, whatever the card's aspect ratio.
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
@@ -12,6 +10,8 @@ import { SpriteFigure } from './SpriteFigure';
 import { type SpriteChar, type SpritePose } from './cast';
 import bannerAUrl from '../../assets/kenney/props/banner.png';
 import bannerBUrl from '../../assets/kenney/props/banner-tide.png';
+import backdropUrl from '../../assets/kenney/props/arena-backdrop.png';
+import floorUrl from '../../assets/kenney/props/arena-floor.png';
 
 type ArenaSceneProps = {
   myCamp: CampId | null;
@@ -52,43 +52,6 @@ const TorchArt = () => (
         />
       </path>
     </g>
-  </svg>
-);
-
-/** Silhouetted crowd heads peeking over the ridge; a few pump their fists. */
-const CrowdArt = () => (
-  <svg
-    viewBox="0 0 880 24"
-    preserveAspectRatio="none"
-    className="h-full w-full"
-    aria-hidden
-  >
-    {Array.from({ length: 33 }, (_, i) => {
-      const x = 14 + i * 26;
-      const tall = i % 3 === 0;
-      return (
-        <g key={i}>
-          <circle cx={x} cy={tall ? 10 : 12} r="6" fill={i % 2 === 0 ? '#171232' : '#1B1536'} />
-          {i % 5 === 2 && (
-            <path
-              d={`M ${x + 4} 10 L ${x + 9} 0`}
-              stroke="#171232"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            >
-              <animateTransform
-                attributeName="transform"
-                type="rotate"
-                values={`0 ${x + 4} 10;20 ${x + 4} 10;0 ${x + 4} 10`}
-                dur="1.4s"
-                begin={`${(i % 4) * 0.3}s`}
-                repeatCount="indefinite"
-              />
-            </path>
-          )}
-        </g>
-      );
-    })}
   </svg>
 );
 
@@ -164,39 +127,20 @@ export const ArenaScene = ({
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* stretchy backdrop: sky, washes, spires, ground, mist */}
-      <svg
-        viewBox="0 0 880 160"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
-      >
-        <defs>
-          <linearGradient id="as-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#241B48" />
-            <stop offset="100%" stopColor="#141026" />
-          </linearGradient>
-          <linearGradient id="as-ground" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2E2650" />
-            <stop offset="100%" stopColor="#191331" />
-          </linearGradient>
-        </defs>
-        <rect width="880" height="160" fill="url(#as-sky)" />
-        {/* camp washes */}
-        <ellipse cx="20" cy="6" rx="360" ry="95" fill={CAMP_COLORS.A.base} opacity="0.12" />
-        <ellipse cx="860" cy="6" rx="360" ry="95" fill={CAMP_COLORS.B.base} opacity="0.12" />
-        {/* distant spires */}
-        <path
-          d="M 0 100 L 40 62 L 62 100 L 140 100 L 165 74 L 186 100 L 330 100 L 355 80 L 372 100 L 500 100 L 530 66 L 552 100 L 660 100 L 685 78 L 702 100 L 800 100 L 824 60 L 846 100 L 880 100 L 880 160 L 0 160 Z"
-          fill="#1C1638"
-        />
-        {/* ground */}
-        <rect x="0" y="100" width="880" height="60" fill="url(#as-ground)" />
-        <ellipse cx="440" cy="103" rx="480" ry="10" fill="#3A3163" opacity="0.5" />
-        {/* ground mist */}
-        <ellipse cx="440" cy="152" rx="460" ry="14" fill="#4A3F78" opacity="0.25">
-          <animate attributeName="opacity" values="0.18;0.3;0.18" dur="5s" repeatCount="indefinite" />
-        </ellipse>
-      </svg>
+      {/* sky */}
+      <div
+        className="absolute inset-0"
+        style={{ background: 'linear-gradient(180deg, #241B48 0%, #141026 100%)' }}
+      />
+      {/* camp washes — a faint home tint on each half */}
+      <div
+        className="absolute inset-y-0 left-0"
+        style={{ width: '50%', background: `radial-gradient(ellipse at 0% 0%, ${CAMP_COLORS.A.base} 0%, transparent 70%)`, opacity: 0.14 }}
+      />
+      <div
+        className="absolute inset-y-0 right-0"
+        style={{ width: '50%', background: `radial-gradient(ellipse at 100% 0%, ${CAMP_COLORS.B.base} 0%, transparent 70%)`, opacity: 0.14 }}
+      />
 
       {/* moon */}
       <div
@@ -212,9 +156,25 @@ export const ArenaScene = ({
         }}
       />
 
-      {/* crowd on the ridge */}
-      <div className="absolute inset-x-0" style={{ top: '53.5%', height: '9%' }}>
-        <CrowdArt />
+      {/* Kenney Mini Arena backdrop row — walls, columns, gate and pines,
+          standing behind the arena floor */}
+      <div className="absolute inset-x-0 flex justify-center" style={{ bottom: '8%', height: '58%' }}>
+        <img
+          src={backdropUrl}
+          alt=""
+          aria-hidden
+          style={{ height: '100%', width: 'auto', maxWidth: 'none', display: 'block', opacity: 0.9 }}
+        />
+      </div>
+
+      {/* tiled arena floor */}
+      <div className="absolute inset-x-0 bottom-0 flex justify-center">
+        <img
+          src={floorUrl}
+          alt=""
+          aria-hidden
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+        />
       </div>
 
       {/* banners behind the fighters — the same Kenney Mini Arena sprites as
@@ -240,30 +200,6 @@ export const ArenaScene = ({
       <div className="absolute" style={{ right: '3%', bottom: '8%', height: '58%', aspectRatio: '28 / 100' }}>
         <TorchArt />
       </div>
-
-      {/* mounds */}
-      <div
-        className="absolute rounded-[50%]"
-        style={{
-          left: leftPct,
-          bottom: '1%',
-          width: '26%',
-          height: '10%',
-          transform: 'translateX(-50%)',
-          background: 'radial-gradient(ellipse at 50% 30%, #2E2658 0%, #241C46 70%)',
-        }}
-      />
-      <div
-        className="absolute rounded-[50%]"
-        style={{
-          left: rightPct,
-          bottom: '1%',
-          width: '26%',
-          height: '10%',
-          transform: 'translateX(-50%)',
-          background: 'radial-gradient(ellipse at 50% 30%, #2E2658 0%, #241C46 70%)',
-        }}
-      />
 
       {/* sparks over the middle */}
       <div className="absolute" style={{ left: '34%', width: '32%', bottom: '5%', height: '55%' }}>

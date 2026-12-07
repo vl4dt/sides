@@ -6,6 +6,9 @@
 // with colored caps; gold marks anything exciting.
 
 import type { CampId, CardType } from '../../shared/game';
+import swordIconUrl from '../assets/kenney/icons/sword.png';
+import shieldIconUrl from '../assets/kenney/icons/shield.png';
+import questionIconUrl from '../assets/kenney/icons/question.png';
 
 /** Core surface palette. */
 export const PALETTE = {
@@ -69,10 +72,11 @@ export const campGradient = (camp: CampId): string => {
   return `linear-gradient(180deg, ${c.bright} 0%, ${c.base} 60%, ${c.deep} 100%)`;
 };
 
-export const TYPE_GLYPH: Record<CardType, string> = {
-  STRIKE: '⚔️',
-  GUARD: '🛡️',
-  TRICK: '🎭',
+/** Card-type sigils — Kenney white glyphs, tinted through the mask. */
+export const TYPE_ICON: Record<CardType, string> = {
+  STRIKE: swordIconUrl,
+  GUARD: shieldIconUrl,
+  TRICK: questionIconUrl,
 };
 
 export const TYPE_LABEL: Record<CardType, string> = {

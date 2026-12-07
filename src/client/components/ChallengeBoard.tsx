@@ -6,7 +6,14 @@ import type { ChallengeView } from '../../shared/game';
 import { CAMP_HEX, PALETTE, TYPE_COLORS } from '../lib/view';
 import { CardView } from './CardView';
 import { HudPanel } from './BattleBoard';
+import { KenneyIcon } from './KenneyIcon';
 import { useDuelSfx } from '../lib/sound';
+import swordUrl from '../assets/kenney/icons/sword.png';
+import skullUrl from '../assets/kenney/icons/skull.png';
+import characterUrl from '../assets/kenney/icons/character.png';
+import handUrl from '../assets/kenney/icons/hand.png';
+import awardUrl from '../assets/kenney/icons/award.png';
+import starUrl from '../assets/kenney/ui/star.png';
 
 const CHALLENGE_PURPLE = TYPE_COLORS.TRICK.base;
 
@@ -36,14 +43,15 @@ export const ChallengeBoard = ({ view, onPlay }: ChallengeBoardProps) => {
     >
       <div className="flex items-center justify-between">
         <span
-          className="rounded-lg px-2 py-0.5 text-[11px] font-black tracking-widest"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[11px] font-black tracking-widest"
           style={{
             background: CHALLENGE_PURPLE,
             color: '#FFFFFF',
             border: `2px solid ${PALETTE.outline}`,
           }}
         >
-          ⚔ CROSS-CAMP CHALLENGE
+          <KenneyIcon src={swordUrl} size={12} color="#FFFFFF" />
+          CROSS-CAMP CHALLENGE
         </span>
         <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
           you fought as {view.role === 'CHALLENGER' ? 'the challenger' : 'the target'}
@@ -52,7 +60,12 @@ export const ChallengeBoard = ({ view, onPlay }: ChallengeBoardProps) => {
 
       <div className="flex items-stretch gap-2">
         <HudPanel
-          chip="⭐ YOU"
+          chip={
+            <>
+              <KenneyIcon src={starUrl} size={11} color={PALETTE.onBright} />
+              YOU
+            </>
+          }
           chipBg={myTint}
           chipColor={PALETTE.onBright}
           name="You"
@@ -68,7 +81,12 @@ export const ChallengeBoard = ({ view, onPlay }: ChallengeBoardProps) => {
           VS
         </span>
         <HudPanel
-          chip="👤 HUMAN"
+          chip={
+            <>
+              <KenneyIcon src={characterUrl} size={11} color={enemyTint} />
+              HUMAN
+            </>
+          }
           chipBg={PALETTE.panel}
           chipColor={enemyTint}
           name={view.opponentName}
@@ -97,10 +115,12 @@ export const ChallengeBoard = ({ view, onPlay }: ChallengeBoardProps) => {
         >
           {yourTurn ? (
             <span
-              className="juice-bounce text-base font-black tracking-widest"
+              className="juice-bounce inline-flex items-center gap-2 text-base font-black tracking-widest"
               style={{ color: PALETTE.onBright }}
             >
-              ⚔ YOUR CHALLENGE TURN ⚔
+              <KenneyIcon src={swordUrl} size={15} color={PALETTE.onBright} />
+              YOUR CHALLENGE TURN
+              <KenneyIcon src={swordUrl} size={15} color={PALETTE.onBright} />
             </span>
           ) : (
             <span className="text-sm font-bold" style={{ color: PALETTE.muted }}>
@@ -120,16 +140,27 @@ export const ChallengeBoard = ({ view, onPlay }: ChallengeBoardProps) => {
           }}
         >
           <p
-            className="font-black tracking-widest text-base"
+            className="flex items-center justify-center gap-2 font-black tracking-widest text-base"
             style={{
               color: view.winner === 'YOU' ? PALETTE.onBright : PALETTE.paper,
             }}
           >
-            {view.winner === 'YOU'
-              ? '🏆 CHALLENGE WON — your camp marches!'
-              : view.winner === 'ENEMY'
-                ? '💀 CHALLENGE LOST'
-                : '🤝 THE CHALLENGE ENDS IN A DRAW'}
+            {view.winner === 'YOU' ? (
+              <>
+                <KenneyIcon src={awardUrl} size={15} color={PALETTE.onBright} />
+                CHALLENGE WON — your camp marches!
+              </>
+            ) : view.winner === 'ENEMY' ? (
+              <>
+                <KenneyIcon src={skullUrl} size={15} color={PALETTE.paper} />
+                CHALLENGE LOST
+              </>
+            ) : (
+              <>
+                <KenneyIcon src={handUrl} size={15} color={PALETTE.paper} />
+                THE CHALLENGE ENDS IN A DRAW
+              </>
+            )}
           </p>
         </div>
       )}

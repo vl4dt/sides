@@ -3,6 +3,10 @@
 
 import type { CSSProperties } from 'react';
 import { CAMP_COLORS, PALETTE } from '../lib/view';
+import { KenneyIcon } from './KenneyIcon';
+import fireUrl from '../assets/kenney/icons/fire.png';
+import dropUrl from '../assets/kenney/icons/drop.png';
+import swordUrl from '../assets/kenney/icons/sword.png';
 
 type WarMeterProps = {
   warA: number;
@@ -31,11 +35,13 @@ export const WarMeter = ({ warA, warB, nameA, nameB, compact }: WarMeterProps) =
     <div className="w-full">
       {!compact && (
         <div className="flex justify-between text-sm font-black tracking-wide mb-1.5">
-          <span style={chip(a.base)}>
-            🔥 {nameA ?? 'EMBER'} · {String(warA)}
+          <span style={chip(a.base)} className="inline-flex items-center gap-1.5">
+            <KenneyIcon src={fireUrl} size={13} color={PALETTE.onBright} />
+            {nameA ?? 'EMBER'} · {String(warA)}
           </span>
-          <span style={chip(b.base)}>
-            🌊 {nameB ?? 'TIDE'} · {String(warB)}
+          <span style={chip(b.base)} className="inline-flex items-center gap-1.5">
+            <KenneyIcon src={dropUrl} size={13} color={PALETTE.onBright} />
+            {nameB ?? 'TIDE'} · {String(warB)}
           </span>
         </div>
       )}
@@ -71,7 +77,7 @@ export const WarMeter = ({ warA, warB, nameA, nameB, compact }: WarMeterProps) =
               border: `2px solid ${PALETTE.outline}`,
             }}
           >
-            ⚔
+            <KenneyIcon src={swordUrl} size={12} color={PALETTE.onBright} />
           </span>
         )}
       </div>

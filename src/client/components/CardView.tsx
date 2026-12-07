@@ -1,19 +1,9 @@
 // One card in Balatro language: cream paper, fat ink outline, type-coloured
 // cap band, big power orb, chunky name. Playable cards lift and tilt.
 
-import type { CampId, Card, CardType } from '../../shared/game';
-import { CAMP_COLORS, PALETTE, TYPE_COLORS, TYPE_LABEL } from '../lib/view';
+import type { CampId, Card } from '../../shared/game';
+import { CAMP_COLORS, PALETTE, TYPE_COLORS, TYPE_ICON, TYPE_LABEL } from '../lib/view';
 import { KenneyIcon } from './KenneyIcon';
-import swordUrl from '../assets/kenney/icons/sword.png';
-import shieldUrl from '../assets/kenney/icons/shield.png';
-import questionUrl from '../assets/kenney/icons/question.png';
-
-/** Card-type sigils — Kenney white glyphs tinted through the mask. */
-const TYPE_ICON: Record<CardType, string> = {
-  STRIKE: swordUrl,
-  GUARD: shieldUrl,
-  TRICK: questionUrl,
-};
 
 type CardViewProps = {
   card: Card;

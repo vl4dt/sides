@@ -5,13 +5,23 @@
 // shadows, big bold type. No glows anywhere.
 
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { BattleView } from '../../shared/game';
-import { CAMP_HEX, PALETTE, TYPE_GLYPH, fmtRemaining } from '../lib/view';
+import { CAMP_HEX, PALETTE, TYPE_ICON, fmtRemaining } from '../lib/view';
 import { ArenaScene } from './scene/ArenaScene';
 import { AftermathScene } from './scene/AftermathScene';
 import { CardView } from './CardView';
+import { KenneyIcon } from './KenneyIcon';
 import { WarMeter } from './WarMeter';
 import { SoundToggles } from './SoundToggles';
+import fireUrl from '../assets/kenney/icons/fire.png';
+import awardUrl from '../assets/kenney/icons/award.png';
+import swordUrl from '../assets/kenney/icons/sword.png';
+import shieldUrl from '../assets/kenney/icons/shield.png';
+import skullUrl from '../assets/kenney/icons/skull.png';
+import characterUrl from '../assets/kenney/icons/character.png';
+import hourglassUrl from '../assets/kenney/icons/hourglass.png';
+import starUrl from '../assets/kenney/ui/star.png';
 import { useCardReaction } from '../lib/reaction';
 import { useBattleMusic, useDuelSfx, useSoundPrefs } from '../lib/sound';
 
@@ -27,14 +37,15 @@ const HpPips = ({ hp, block, tint }: { hp: number; block: number; tint: string }
     </span>
     {block > 0 && (
       <span
-        className="rounded-lg px-1.5 py-0.5 text-[11px] font-black"
+        className="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-black"
         style={{
           background: '#4DA3FF',
           color: '#FFFFFF',
           border: `2px solid ${PALETTE.outline}`,
         }}
       >
-        🛡 {String(block)}
+        <KenneyIcon src={shieldUrl} size={11} color="#FFFFFF" />
+        {String(block)}
       </span>
     )}
     <div
@@ -63,7 +74,7 @@ export const HudPanel = ({
   block,
   highlight,
 }: {
-  chip: string;
+  chip: ReactNode;
   chipBg: string;
   chipColor: string;
   name: string;
@@ -82,7 +93,7 @@ export const HudPanel = ({
   >
     <div className="flex items-center gap-1.5 min-w-0">
       <span
-        className="rounded-lg px-1.5 py-0.5 text-[10px] font-black tracking-widest shrink-0"
+        className="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[10px] font-black tracking-widest shrink-0"
         style={{
           background: chipBg,
           color: chipColor,
@@ -127,12 +138,17 @@ const LogTail = ({ view, compact }: { view: BattleView; compact?: boolean | unde
       >
         {recent.map((entry) => (
           <p key={entry.n} className="text-xs leading-snug font-medium" style={{ color: PALETTE.paper }}>
-            <span style={{ color: PALETTE.gold }} className="font-black">
+            <span style={{ color: PALETTE.gold }} className="inline-flex items-center gap-1 font-black">
               {entry.actor === 'sys'
                 ? '·'
                 : entry.cardName === undefined
                   ? '·'
-                  : `${TYPE_GLYPH[entry.cardType ?? 'STRIKE']} T${String(entry.n)}`}
+                  : (
+                    <>
+                      <KenneyIcon src={TYPE_ICON[entry.cardType ?? 'STRIKE']} size={12} color={PALETTE.gold} />
+                      T{String(entry.n)}
+                    </>
+                  )}
             </span>{' '}
             {entry.text}
           </p>
@@ -248,7 +264,12 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
           )}
           <div className="flex items-stretch gap-2">
             <HudPanel
-              chip="⭐ YOU"
+              chip={
+                <>
+                  <KenneyIcon src={starUrl} size={11} color={PALETTE.onBright} />
+                  YOU
+                </>
+              }
               chipBg={myTint}
               chipColor={PALETTE.onBright}
               name={view.myCamp === null ? 'Sidelined' : (view.myCamp === 'A' ? nameA : nameB)}
@@ -264,7 +285,19 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
               VS
             </span>
             <HudPanel
-              chip={view.enemyIsBot ? '🤖 WILDLING' : '👤 HUMAN'}
+              chip={
+                view.enemyIsBot ? (
+                  <>
+                    <KenneyIcon src={skullUrl} size={11} color={enemyTint} />
+                    WILDLING
+                  </>
+                ) : (
+                  <>
+                    <KenneyIcon src={characterUrl} size={11} color={enemyTint} />
+                    HUMAN
+                  </>
+                )
+              }
               chipBg={PALETTE.panel}
               chipColor={enemyTint}
               name={view.enemyName ?? 'A wild duellist'}
@@ -294,20 +327,23 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
             {yourTurn ? (
               <>
                 <span
-                  className="juice-bounce text-base font-black tracking-widest"
+                  className="juice-bounce inline-flex items-center gap-2 text-base font-black tracking-widest"
                   style={{ color: PALETTE.onBright }}
                 >
-                  ⚔ YOUR TURN ⚔
+                  <KenneyIcon src={swordUrl} size={15} color={PALETTE.onBright} />
+                  YOUR TURN
+                  <KenneyIcon src={swordUrl} size={15} color={PALETTE.onBright} />
                 </span>
                 {remaining !== null && (
                   <span
-                    className="rounded-lg px-2 py-0.5 text-xs font-black"
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-black"
                     style={{
                       background: PALETTE.onBright,
                       color: PALETTE.gold,
                     }}
                   >
-                    ⏱ {fmtRemaining(remaining)}
+                    <KenneyIcon src={hourglassUrl} size={11} color={PALETTE.gold} />
+                    {fmtRemaining(remaining)}
                   </span>
                 )}
               </>
@@ -350,8 +386,11 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
             <p className="font-black tracking-widest text-base" style={{ color: PALETTE.onBright }}>
               — THE DAY IS RESOLVED —
             </p>
-            <p className="text-sm mt-1 font-black" style={{ color: PALETTE.onBright }}>
-              🏆 {String(view.trophies)} trophies · 🔥 streak {String(view.streak)}
+            <p className="inline-flex items-center justify-center gap-1.5 text-sm mt-1 font-black" style={{ color: PALETTE.onBright }}>
+              <KenneyIcon src={awardUrl} size={14} color={PALETTE.onBright} />
+              {String(view.trophies)} trophies ·
+              <KenneyIcon src={fireUrl} size={14} color={PALETTE.onBright} />
+              streak {String(view.streak)}
             </p>
             {view.lastSeasonWinner !== null && (
               <p className="text-xs mt-1 font-bold" style={{ color: '#5A4A10' }}>
@@ -371,8 +410,9 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
                 TOP DUELLISTS
               </p>
               {view.leaderboard.slice(0, 5).map((row, i) => (
-                <p key={row.name} className="text-xs font-bold" style={{ color: PALETTE.paper }}>
-                  {String(i + 1)}. {row.name} — {String(row.trophies)} 🏆
+                <p key={row.name} className="flex items-center gap-1 text-xs font-bold" style={{ color: PALETTE.paper }}>
+                  {String(i + 1)}. {row.name} — {String(row.trophies)}
+                  <KenneyIcon src={awardUrl} size={12} color={PALETTE.gold} />
                 </p>
               ))}
             </div>

@@ -11,7 +11,7 @@ export const submitPlay = (setView: (v: BattleView) => void) => {
     if (res.ok) {
       setView(res.view);
       if (res.view.phase === 'RESOLVED') {
-        showToast('Duel resolved! ⚔');
+        showToast('Duel resolved!');
       }
     } else {
       showToast(res.message);

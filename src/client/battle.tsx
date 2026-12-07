@@ -6,6 +6,12 @@ import { createRoot } from 'react-dom/client';
 import type { BattlePostData, LogEntry } from '../shared/game';
 import { asBattlePostData } from '../shared/postdata';
 import { WarMeter } from './components/WarMeter';
+import { KenneyIcon } from './components/KenneyIcon';
+import fireUrl from './assets/kenney/icons/fire.png';
+import dropUrl from './assets/kenney/icons/drop.png';
+import awardUrl from './assets/kenney/icons/award.png';
+import swordUrl from './assets/kenney/icons/sword.png';
+import flagSquareUrl from './assets/kenney/icons/flag-square.png';
 import { ArenaScene } from './components/scene/ArenaScene';
 import { AftermathScene } from './components/scene/AftermathScene';
 import { fetchState } from './lib/api';
@@ -112,7 +118,10 @@ export const BattleInline = () => {
                 boxShadow: `2px 2px 0 ${PALETTE.outline}`,
               }}
             >
-              ⚔ YOUR MOVE
+              <span className="inline-flex items-center gap-1.5">
+                <KenneyIcon src={swordUrl} size={12} color={PALETTE.onBright} />
+                YOUR MOVE
+              </span>
             </span>
           )}
           {resolved && (
@@ -135,8 +144,11 @@ export const BattleInline = () => {
                 : undefined
             }
           >
-            🔥 {data.nameA}
-            {myCamp === 'A' ? ' (YOU)' : ''}
+            <span className="inline-flex items-center gap-1 align-middle">
+              <KenneyIcon src={fireUrl} size={14} color={CAMP_COLORS.A.bright} />
+              {data.nameA}
+              {myCamp === 'A' ? ' (YOU)' : ''}
+            </span>{' '}
           </span>{' '}
           <span className="font-black" style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}>
             VS
@@ -149,7 +161,10 @@ export const BattleInline = () => {
             }
           >
             {data.nameB}
-            {myCamp === 'B' ? ' (YOU)' : ''} 🌊
+            {myCamp === 'B' ? ' (YOU)' : ''}
+            <span className="inline-flex items-center align-middle ml-1">
+              <KenneyIcon src={dropUrl} size={14} color={CAMP_COLORS.B.bright} />
+            </span>{' '}
           </span>{' '}
           <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
             {String(data.sizeA)} v {String(data.sizeB)}
@@ -163,12 +178,21 @@ export const BattleInline = () => {
               color: data.majority === 'A' ? CAMP_COLORS.A.bright : CAMP_COLORS.B.bright,
             }}
           >
-            ⚑ majority won the vote — {data.majority === 'A' ? data.nameA : data.nameB} rallied +1
-            war &amp; drew boons
+            <span className="inline-flex items-center gap-1.5 justify-center">
+              <KenneyIcon
+                src={flagSquareUrl}
+                size={12}
+                color={data.majority === 'A' ? CAMP_COLORS.A.bright : CAMP_COLORS.B.bright}
+              />
+              majority won the vote — {data.majority === 'A' ? data.nameA : data.nameB} rallied +1
+              war &amp; drew boons
+            </span>
           </p>
         )}
-        <p className="text-center text-xs font-black tracking-wide" style={{ color: PALETTE.paperDim }}>
-          🏆 <span style={{ color: PALETTE.gold }}>{String(trophies)}</span> · 🔥 streak{' '}
+        <p className="flex items-center justify-center gap-1.5 text-center text-xs font-black tracking-wide" style={{ color: PALETTE.paperDim }}>
+          <KenneyIcon src={awardUrl} size={13} color={PALETTE.gold} />
+          <span style={{ color: PALETTE.gold }}>{String(trophies)}</span> ·
+          <KenneyIcon src={fireUrl} size={13} color={PALETTE.gold} /> streak{' '}
           <span style={{ color: PALETTE.gold }}>{String(streak)}</span> ·{' '}
           {resolved ? 'day settled' : 'duels 09:00–21:00 UTC'}
         </p>
@@ -187,8 +211,16 @@ export const BattleInline = () => {
           void requestExpandedMode(e.nativeEvent, 'battleExpanded');
         }}
       >
-        <span className="text-sm font-black tracking-widest">
-          {resolved ? 'SEE THE RESULTS ▲' : '⚔ TO THE DUEL ⚔'}
+        <span className="inline-flex items-center gap-2 text-sm font-black tracking-widest">
+          {resolved ? (
+            'SEE THE RESULTS ▲'
+          ) : (
+            <>
+              <KenneyIcon src={swordUrl} size={14} color={PALETTE.onBright} />
+              TO THE DUEL
+              <KenneyIcon src={swordUrl} size={14} color={PALETTE.onBright} />
+            </>
+          )}
         </span>
         {!resolved && (
           <span className="text-[10px] font-bold tracking-wide opacity-80">

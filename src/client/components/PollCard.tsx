@@ -118,7 +118,7 @@ export const PollCard = ({
       // what is actually stored (last write wins), not just what was clicked.
       justVotedAt.current = Date.now();
       setVote(res.view.myVote);
-      showToast(`You join ${camp === 'A' ? nameA : nameB}. ⚔`);
+      showToast(`You join ${camp === 'A' ? nameA : nameB}.`);
       onVoted?.();
     } else {
       showToast(res.message);
@@ -226,7 +226,7 @@ export const PollCard = ({
       ) : (
         <p className="text-center text-sm font-bold" style={{ color: PALETTE.muted }}>
           {vote !== null
-            ? '⚔ Vote locked. The Count strikes at 09:00 UTC.'
+            ? 'Vote locked. The Count strikes at 09:00 UTC.'
             : `Voting closes in ${fmtRemaining(remaining)} · tomorrow you duel`}
         </p>
       )}

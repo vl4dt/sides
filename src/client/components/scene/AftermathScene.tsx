@@ -11,11 +11,14 @@ import { CAMP_ROSTER, type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
+import fireUrl from '../../assets/kenney/icons/fire.png';
+import dropUrl from '../../assets/kenney/icons/drop.png';
 import bannerAUrl from '../../assets/kenney/props/banner.png';
 import bannerBUrl from '../../assets/kenney/props/banner-tide.png';
 import trophyUrl from '../../assets/kenney/props/trophy.png';
 import ruinsUrl from '../../assets/kenney/props/column-damaged.png';
 import bricksUrl from '../../assets/kenney/props/bricks.png';
+import backdropUrl from '../../assets/kenney/props/arena-backdrop.png';
 
 type AftermathSceneProps = {
   winnerCamp: CampId | null;
@@ -94,7 +97,12 @@ const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
       boxShadow: `2px 2px 0 ${PALETTE.outline}`,
     }}
   >
-    {side === 'left' ? '🔥' : '🌊'} {CAMP_LABEL[camp]}
+    {side === 'left' ? (
+      <KenneyIcon src={fireUrl} size={11} color={PALETTE.onBright} />
+    ) : (
+      <KenneyIcon src={dropUrl} size={11} color={PALETTE.onBright} />
+    )}
+    {CAMP_LABEL[camp]}
   </div>
 );
 
@@ -184,22 +192,29 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* backdrop — smoke haze instead of a clean sky */}
+      {/* night sky + the Kenney Mini Arena backdrop row, dimmed to a ruined
+          battlefield at night */}
+      <div
+        className="absolute inset-0"
+        style={{ background: 'linear-gradient(180deg, #33254F 0%, #1A142E 100%)' }}
+      />
+      <div className="absolute inset-x-0 flex justify-center" style={{ bottom: '30%', height: '58%' }}>
+        <img
+          src={backdropUrl}
+          alt=""
+          aria-hidden
+          style={{
+            height: '100%',
+            width: 'auto',
+            maxWidth: 'none',
+            display: 'block',
+            filter: 'brightness(0.55) saturate(0.7)',
+            opacity: 0.85,
+          }}
+        />
+      </div>
+      {/* scarred ground, split into two camp territories by the crack */}
       <svg viewBox="0 0 880 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <defs>
-          <linearGradient id="am-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#33254F" />
-            <stop offset="100%" stopColor="#1A142E" />
-          </linearGradient>
-        </defs>
-        <rect width="880" height="150" fill="url(#am-sky)" />
-        <ellipse cx="180" cy="30" rx="240" ry="42" fill="#4A3B6E" opacity="0.35">
-          <animate attributeName="cx" values="180;230;180" dur="9s" repeatCount="indefinite" />
-        </ellipse>
-        <ellipse cx="700" cy="42" rx="260" ry="46" fill="#4A3B6E" opacity="0.3">
-          <animate attributeName="cx" values="700;650;700" dur="11s" repeatCount="indefinite" />
-        </ellipse>
-        {/* scarred ground, split into two camp territories by the crack */}
         <rect x="0" y="94" width="880" height="56" fill="#241C40" />
         <rect x="0" y="94" width="440" height="56" fill={CAMP_COLORS.A.deep} opacity="0.20" />
         <rect x="440" y="94" width="440" height="56" fill={CAMP_COLORS.B.deep} opacity="0.20" />
@@ -212,7 +227,6 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
           strokeWidth="3"
           strokeLinejoin="round"
         />
-        <path d="M 300 108 L 340 116 M 560 106 L 600 114" stroke="#171034" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
       </svg>
 
       {/* banner of the winning camp still flies at its outer edge */}

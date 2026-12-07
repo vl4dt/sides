@@ -6,6 +6,8 @@ import { createRoot } from 'react-dom/client';
 import type { BattleView } from '../shared/game';
 import { BattleBoard } from './components/BattleBoard';
 import { ChallengeBoard } from './components/ChallengeBoard';
+import { KenneyIcon } from './components/KenneyIcon';
+import swordUrl from './assets/kenney/icons/sword.png';
 import { fetchState, sendChallenge, sendChallengePlay } from './lib/api';
 import { onStateChanged } from './lib/sync';
 import { submitPlay } from './lib/play';
@@ -108,7 +110,10 @@ export const BattleExpanded = () => {
               setPickerOpen(!pickerOpen);
             }}
           >
-            ⚔ CHALLENGE ANOTHER DUELLIST {pickerOpen ? '▲' : '▼'}
+            <span className="inline-flex items-center gap-2">
+              <KenneyIcon src={swordUrl} size={14} color="#FFFFFF" />
+              CHALLENGE ANOTHER DUELLIST {pickerOpen ? '▲' : '▼'}
+            </span>
           </button>
           {pickerOpen && (
             <div className="flex flex-col gap-2">
@@ -132,14 +137,17 @@ export const BattleExpanded = () => {
                       if (res.ok) {
                         setView(res.view);
                         setPickerOpen(false);
-                        showToast(`Challenge issued to ${target.name}! ⚔`);
+                        showToast(`Challenge issued to ${target.name}!`);
                       } else {
                         showToast(res.message);
                       }
                     })();
                   }}
                 >
-                  ⚔ {target.name}
+                  <span className="inline-flex items-center gap-2">
+                    <KenneyIcon src={swordUrl} size={14} color="#C06BFF" />
+                    {target.name}
+                  </span>
                 </button>
               ))}
             </div>
@@ -157,7 +165,7 @@ export const BattleExpanded = () => {
                 setView(res.view);
                 const winner = res.view.challenge?.winner;
                 if (winner === 'YOU') {
-                  showToast('Challenge won — your camp marches! 🏆');
+                  showToast('Challenge won — your camp marches!');
                 } else if (winner === 'ENEMY') {
                   showToast('Challenge lost…');
                 }
