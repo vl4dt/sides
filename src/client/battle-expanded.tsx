@@ -65,7 +65,7 @@ export const BattleExpanded = () => {
     >
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2">
-          <Wordmark height={18} />
+          <Wordmark height={21} />
           <span
             className="text-[11px] font-black tracking-[0.25em]"
             style={{ color: PALETTE.paperDim, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
