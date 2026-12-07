@@ -2,9 +2,10 @@
 // ground splits into two camp territories (ember-tinted left, tide-tinted
 // right) divided by an ink crack; the winner stands tall and celebrates while
 // the loser's banner lies broken. Camp chips label each half, and a gold YOU
-// marker sits over the viewer's own camp. A gold VICTORY / red DEFEAT sticker
-// — captioned "YOUR PERSONAL DUEL" — reflects only the viewer's duel result,
-// never the camp war the field depicts.
+// marker sits over the viewer's own camp. The gold VICTORY / red DEFEAT
+// sticker is a fight card: the viewer's champion and their actual opponent,
+// loser lying down — captioned "YOUR PERSONAL DUEL" so it can never be
+// misread as the camp war the field depicts.
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, CAMP_LABEL, PALETTE, campGradient } from '../../lib/view';
@@ -29,6 +30,8 @@ type AftermathSceneProps = {
   /** The camp the viewer belongs to — marks their half of the field with a
    *  YOU chip so the personal sticker can never be misread as the camp war. */
   myCamp?: CampId | null | undefined;
+  /** The viewer's enemy slot was held by the Wildling AI (bot), not a human. */
+  enemyIsBot?: boolean | undefined;
   height?: number | string;
 };
 
@@ -171,9 +174,25 @@ const Losers = ({ camp }: { camp: CampId }) => {
   );
 };
 
-const ResultSticker = ({ text, fill, icon }: { text: string; fill: string; icon?: 'medal' | 'heart' }) => (
+type Duelist = { char: SpriteChar; pose: SpritePose };
+
+const ResultSticker = ({
+  text,
+  fill,
+  icon,
+  me,
+  foe,
+}: {
+  text: string;
+  fill: string;
+  icon?: 'medal' | 'heart';
+  /** The two actual duelists — loser lies down, winner strikes a pose. This
+   *  is the visual answer to "where is MY guy beaten?": they're right here. */
+  me?: Duelist | undefined;
+  foe?: Duelist | undefined;
+}) => (
   <div
-    className="absolute left-1/2 top-[5%] flex -translate-x-1/2 -rotate-6 flex-col items-center rounded-xl px-4 py-1"
+    className="absolute left-1/2 top-[4%] flex -translate-x-1/2 -rotate-6 items-center gap-1.5 rounded-xl px-3 py-1"
     style={{
       background: fill,
       color: PALETTE.onBright,
@@ -181,26 +200,54 @@ const ResultSticker = ({ text, fill, icon }: { text: string; fill: string; icon?
       boxShadow: `4px 4px 0 ${PALETTE.outline}`,
     }}
   >
-    <span className="flex items-center gap-2 text-2xl font-black tracking-wider">
-      {icon === 'medal' && (
-        <img src={medalUrl} alt="" aria-hidden style={{ height: 26, width: 'auto' }} />
-      )}
-      {icon === 'heart' && (
-        <KenneyIcon src={heartBrokenUrl} size={22} color={PALETTE.outline} />
-      )}
-      {text}
-    </span>
-    {/* the caption is the disambiguator: this sticker is about the viewer's
-        own duel, never the camp's war result (the field below shows that) */}
-    <span className="-mt-0.5 text-[9px] font-black tracking-[0.2em]">
-      YOUR PERSONAL DUEL
-    </span>
+    {me !== undefined && (
+      <div className="h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+        <SpriteFigure char={me.char} pose={me.pose} facing={1} still />
+      </div>
+    )}
+    <div className="flex flex-col items-center">
+      <span className="flex items-center gap-2 text-2xl font-black tracking-wider">
+        {icon === 'medal' && (
+          <img src={medalUrl} alt="" aria-hidden style={{ height: 26, width: 'auto' }} />
+        )}
+        {icon === 'heart' && (
+          <KenneyIcon src={heartBrokenUrl} size={22} color={PALETTE.outline} />
+        )}
+        {text}
+      </span>
+      {/* the caption is the disambiguator: this sticker is about the viewer's
+          own duel, never the camp's war result (the field below shows that) */}
+      <span className="-mt-0.5 text-[9px] font-black tracking-[0.2em]">
+        YOUR PERSONAL DUEL
+      </span>
+    </div>
+    {foe !== undefined && (
+      <div className="h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+        <SpriteFigure char={foe.char} pose={foe.pose} facing={-1} still />
+      </div>
+    )}
   </div>
 );
 
-export const AftermathScene = ({ winnerCamp, personal, myCamp, height = 150 }: AftermathSceneProps) => {
+export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, height = 150 }: AftermathSceneProps) => {
   const aWon = winnerCamp === 'A';
   const bWon = winnerCamp === 'B';
+
+  // The personal-duel fight card: the viewer's camp champion vs whoever held
+  // the enemy slot (opposing champion, or the Wildling when it was a bot).
+  // Poses follow the personal result, never the camp war — the loser of the
+  // DUEL is the one lying down, even if their camp won the day.
+  const meChar: SpriteChar | null = myCamp === 'A' ? 'ember' : myCamp === 'B' ? 'tide' : null;
+  const foeChar: SpriteChar | null =
+    enemyIsBot === true ? 'wildling' : myCamp === 'A' ? 'tide' : myCamp === 'B' ? 'ember' : null;
+  const duelists =
+    personal === null || meChar === null || foeChar === null
+      ? { me: undefined, foe: undefined }
+      : personal === 'YOU'
+        ? { me: { char: meChar, pose: 'victory' as SpritePose }, foe: { char: foeChar, pose: 'defeat' as SpritePose } }
+        : personal === 'ENEMY'
+          ? { me: { char: meChar, pose: 'defeat' as SpritePose }, foe: { char: foeChar, pose: 'victory' as SpritePose } }
+          : { me: { char: meChar, pose: 'stagger' as SpritePose }, foe: { char: foeChar, pose: 'stagger' as SpritePose } };
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
@@ -307,21 +354,27 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, height = 150 }: A
         {bWon ? <Winners camp="B" /> : <Losers camp="B" />}
       </div>
 
-      {/* tie marker — floats above the fields so narrow inline cards never
-          collide with the territory chips down below */}
+      {/* tie marker — floats in the gap between the two fields, below the
+          result sticker, so narrow inline cards never collide */}
       {winnerCamp === null && (
         <div
-          className="absolute top-[38%] left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-widest"
+          className="absolute top-[52%] left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-widest"
           style={{ background: PALETTE.panel, color: PALETTE.muted, border: `2px solid ${PALETTE.outline}` }}
         >
           MUTUAL BLOODLETTING
         </div>
       )}
 
-      {/* personal result sticker */}
-      {personal === 'YOU' && <ResultSticker text="VICTORY!" fill={PALETTE.gold} icon="medal" />}
-      {personal === 'ENEMY' && <ResultSticker text="DEFEAT" fill="#FF5A5A" icon="heart" />}
-      {personal === 'DRAW' && <ResultSticker text="DRAW" fill={PALETTE.paper} />}
+      {/* personal result sticker — now a fight card showing both duelists */}
+      {personal === 'YOU' && (
+        <ResultSticker text="VICTORY!" fill={PALETTE.gold} icon="medal" me={duelists.me} foe={duelists.foe} />
+      )}
+      {personal === 'ENEMY' && (
+        <ResultSticker text="DEFEAT" fill="#FF5A5A" icon="heart" me={duelists.me} foe={duelists.foe} />
+      )}
+      {personal === 'DRAW' && (
+        <ResultSticker text="DRAW" fill={PALETTE.paper} me={duelists.me} foe={duelists.foe} />
+      )}
     </div>
   );
 };

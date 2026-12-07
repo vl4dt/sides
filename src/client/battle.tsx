@@ -86,7 +86,7 @@ export const BattleInline = () => {
       {/* hero: the battleground fills whatever vertical space the card has */}
       <div className="relative flex-1 min-h-[140px]">
         {resolved ? (
-          <AftermathScene winnerCamp={data.majority ?? null} personal={winner} myCamp={myCamp} height="100%" />
+          <AftermathScene winnerCamp={data.majority ?? null} personal={winner} myCamp={myCamp} enemyIsBot={enemyIsBot} height="100%" />
         ) : (
           <ArenaScene
             myCamp={myCamp}
