@@ -15,6 +15,7 @@ import { ArenaScene } from './components/scene/ArenaScene';
 import { AftermathScene } from './components/scene/AftermathScene';
 import { Wordmark } from './components/Wordmark';
 import { fetchState } from './lib/api';
+import { voteCountLine } from './lib/copy';
 import { useCardReaction } from './lib/reaction';
 import { onStateChanged } from './lib/sync';
 import { ARENA_BG, CAMP_COLORS, PALETTE, dateLabel } from './lib/view';
@@ -75,6 +76,16 @@ export const BattleInline = () => {
   }
   const data: BattlePostData = postData;
   const resolved = data.phase === 'RESOLVED' || settledLive;
+  // The day's actual vote count, shown as evidence under the war meter so
+  // the season war chips can never be mistaken for the tally.
+  const countLine = voteCountLine({
+    sizeA: data.sizeA,
+    sizeB: data.sizeB,
+    majority: data.majority ?? null,
+    myCamp,
+    nameA: data.nameA,
+    nameB: data.nameB,
+  });
 
   return (
     <div
@@ -146,7 +157,7 @@ export const BattleInline = () => {
             chips are icon+color only, and the majority line below speaks in
             ownership terms when the majority was the viewer's camp. */}
         <WarMeter warA={data.warA} warB={data.warB} nameA={data.nameA} nameB={data.nameB} myCamp={myCamp} />
-        {data.majority !== undefined && (
+        {countLine !== null && (
           <p
             className="text-center text-[11px] font-black tracking-wide"
             style={{
@@ -159,9 +170,7 @@ export const BattleInline = () => {
                 size={12}
                 color={data.majority === 'A' ? CAMP_COLORS.A.bright : CAMP_COLORS.B.bright}
               />
-              {myCamp !== null && myCamp === data.majority
-                ? 'your camp won the vote — +1 war & boons banked'
-                : `majority won the vote — ${data.majority === 'A' ? data.nameA : data.nameB} rallied +1 war & drew boons`}
+              {countLine}
             </span>
           </p>
         )}

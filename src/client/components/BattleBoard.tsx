@@ -7,7 +7,8 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { BattleView } from '../../shared/game';
-import { CAMP_HEX, PALETTE, TYPE_ICON, fmtRemaining } from '../lib/view';
+import { CAMP_HEX, CAMP_COLORS, PALETTE, TYPE_ICON, fmtRemaining } from '../lib/view';
+import { voteCountLine } from '../lib/copy';
 import { ArenaScene } from './scene/ArenaScene';
 import { AftermathScene } from './scene/AftermathScene';
 import { CardView } from './CardView';
@@ -185,6 +186,16 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
   const yourTurn = view.turn === 'YOU';
   const remaining = view.turnDueAt === null ? null : view.turnDueAt - now;
   const reaction = useCardReaction(view.log, view.mySide, view.myCamp);
+  // The day's actual vote count, shown as evidence under the aftermath scene
+  // so the season war chips can never be mistaken for the tally.
+  const countLine = voteCountLine({
+    sizeA: view.sizeA,
+    sizeB: view.sizeB,
+    majority: view.majority,
+    myCamp: view.myCamp,
+    nameA: view.nameA,
+    nameB: view.nameB,
+  });
   const prefs = useSoundPrefs();
   useDuelSfx(view);
   useBattleMusic(prefs.musicOn, view.phase);
@@ -381,6 +392,16 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
       {view.phase === 'RESOLVED' && (
         <div className="flex flex-col gap-2">
           <AftermathScene winnerCamp={view.majority} personal={view.winner} myCamp={view.myCamp} enemyIsBot={view.enemyIsBot} nameA={view.nameA} nameB={view.nameB} height={170} />
+          {countLine !== null && (
+            <p
+              className="text-center text-[11px] font-black tracking-wide"
+              style={{
+                color: view.majority === 'A' ? CAMP_COLORS.A.bright : CAMP_COLORS.B.bright,
+              }}
+            >
+              {countLine}
+            </p>
+          )}
           <div
             className="pop-in rounded-2xl px-3 py-3 text-center"
             style={{
