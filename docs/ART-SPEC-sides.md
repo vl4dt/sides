@@ -46,7 +46,7 @@ fighters, war meter, name rows, army fields. The viewer's side simply lights up.
 
 Placeholder SVG figures (knight/soldier/wildling) were fully replaced by posed 3D
 renders. Pipeline: **headless Blender → EEVEE → Freestyle ink outlines → transparent
-PNG**, 240×240, ~20KB each, 66 sprites total (1.4MB), committed under
+PNG**, 240×240, ~20KB each, 99 sprites total (2.1MB), committed under
 `src/client/assets/kenney/characters/`.
 
 ### 3.1 Source assets (both CC0 1.0, Kenney — credit in submission)
@@ -56,7 +56,7 @@ PNG**, 240×240, ~20KB each, 66 sprites total (1.4MB), committed under
   GLB, so survivor/zombie skins render directly on the protagonists mesh; the FBX
   importer in headless Blender 5.0 is broken and not needed)
 
-### 3.2 Cast map (7 characters, per-character pose sets)
+### 3.2 Cast map (13 characters, per-character pose sets)
 
 One base mesh for the whole cast — `character-large` — so head-to-body
 proportions stay consistent; characters are told apart by painted skins,
@@ -67,9 +67,15 @@ never by body type (mixed meshes made heads read as mismatched sizes).
 | `ember` | skater-masculine | Camp A champion (left, arena) |
 | `ember-b` | criminal-masculine (white suit) | Camp A rival (ranks, victory field) |
 | `ember-c` | survivorMaleB, pale-blue shirt hue-shifted to ember amber in-texture | Camp A sidekick (ranks, victory field) |
+| `ember-d` | survivorFemaleA, jeans blue→brown — dark-red jacket | Camp A crowd citizen (back row, ranks) |
+| `ember-e` | skater-feminine as-is — black/red jacket | Camp A crowd citizen |
+| `ember-f` | cyborg-feminine steel armor remapped to bronze + tint `(1.0, 0.55, 0.18)` | Camp A crowd citizen |
 | `tide` | adventurer (green shirt hue-shifted to teal `#12C2B0` in-texture, CC0-derived) | Camp B champion (right, arena) |
 | `tide-b` | skater-feminine | Camp B rival |
 | `tide-c` | zombieC (skull tee), multiply tint `(0.62, 0.45, 1.0)` — indigo monster | Camp B sidekick |
+| `tide-d` | cyborg-feminine as-is — steel-blue armor | Camp B crowd citizen |
+| `tide-e` | skater-masculine, red jacket hue-rotated to cyan blue | Camp B crowd citizen |
+| `tide-f` | survivorFemaleA, dark-red hair/jacket → navy | Camp B crowd citizen |
 | `wildling` | zombieA, HSV desat + green multiply tint | Neutral bot duellist — **no horns** (user call; plain zombie reads better) |
 
 Skins map cleanly onto the large mesh (Kenney reuses UV layouts across the
@@ -90,9 +96,9 @@ survivor sprites were deleted — no scene draws them.
 | `flee` | run | 8 (stride) | (reserved — escape juice) |
 | `stagger` | death | 8 (mid-fall) | aftermath losers, fallen variety |
 
-Pose sets per character keep the bundle lean (66 sprites, 1.4MB):
-champions + wildling get all 9; roster citizens get
-idle/victory/flex/trick/defeat/guard; losers get idle/defeat/stagger/flee/guard.
+Pose sets per character keep the bundle lean (99 sprites, 2.1MB):
+champions, wildling and crowd citizens (`*-e`/`*-f`) get all 9; roster
+citizens (`*-b`/`*-c`/`*-d`) get idle/victory/flex/trick/defeat/guard.
 
 ### 3.4 Scene usage
 
@@ -124,7 +130,9 @@ idle/victory/flex/trick/defeat/guard; losers get idle/defeat/stagger/flee/guard.
 - Freestyle lineset: silhouette + border, thickness 3.0 (absolute), color
   `(0.02, 0.015, 0.055)` ≈ `#171034`-family ink.
 - Ortho camera, 25° azimuth / 6° elevation ¾ view, flat sun (3.2, 15° softness) +
-  white world at 0.65 — flat cartoon shading, no shadow catcher.
+  white world at 0.65 — flat cartoon shading, no shadow catcher. Crowd citizens
+  render at **per-character azimuths** (18°/35°/30°/40°) so the back rows never
+  repeat the same viewpoint.
 - Sprites render facing **screen-left**; `SpriteFigure` mirrors with `scaleX(-1)`
   when `facing={1}` — left-side figures use `facing={1}`, right-side `-1`.
 - Aftermath fields size figures by **width-share** of the field box (equal scale,
@@ -135,7 +143,7 @@ idle/victory/flex/trick/defeat/guard; losers get idle/defeat/stagger/flee/guard.
 
 - `cast.ts` holds the `SpriteChar`/`SpritePose` unions and `CAMP_ROSTER` (kept out
   of the component file so react-refresh stays happy).
-- 66 explicit imports → `Record<SpriteChar, Partial<Record<SpritePose, string>>>`
+- 99 explicit imports → `Record<SpriteChar, Partial<Record<SpritePose, string>>>`
   (per-character pose sets; no casts).
 - Idle bob via `spriteBob` CSS keyframes, staggered with `bobDelay`.
 - Turn indicator via `spriteGlow` (gold rim-light pulse).
