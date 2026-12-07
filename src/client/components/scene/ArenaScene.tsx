@@ -8,7 +8,7 @@
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
-import { DuelistArt } from './DuelistFigure';
+import { SpriteFigure, type SpriteChar } from './SpriteFigure';
 
 type ArenaSceneProps = {
   myCamp: CampId | null;
@@ -123,15 +123,13 @@ const SparksArt = () => (
 /** A duelist placed at `leftPct`, standing on the ground line. */
 const Fighter = ({
   leftPct,
-  variant,
-  tint,
+  char,
   facing,
   glow,
   bobDelay,
 }: {
   leftPct: string;
-  variant: 'knight' | 'wildling';
-  tint: string;
+  char: SpriteChar;
   facing: 1 | -1;
   glow?: boolean | undefined;
   bobDelay?: string | undefined;
@@ -142,13 +140,11 @@ const Fighter = ({
       left: leftPct,
       bottom: '3.5%',
       height: '58%',
-      aspectRatio: '100 / 120',
+      aspectRatio: '1',
       transform: 'translateX(-50%)',
     }}
   >
-    <svg viewBox="0 0 100 120" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-      <DuelistArt variant={variant} tint={tint} facing={facing} glow={glow} bobDelay={bobDelay} />
-    </svg>
+    <SpriteFigure char={char} pose="idle" facing={facing} glow={glow} bobDelay={bobDelay} />
   </div>
 );
 
@@ -273,15 +269,13 @@ export const ArenaScene = ({ myCamp, enemyIsBot, yourTurn, height = 170 }: Arena
       {/* fighters — A-side left, B-side right; the bot plays the enemy side */}
       <Fighter
         leftPct={leftPct}
-        variant={enemyIsBot && enemyCamp === 'A' ? 'wildling' : 'knight'}
-        tint={CAMP_COLORS.A.base}
+        char={enemyIsBot && enemyCamp === 'A' ? 'wildling' : 'ember'}
         facing={1}
         glow={yourTurn && myCamp === 'A'}
       />
       <Fighter
         leftPct={rightPct}
-        variant={enemyIsBot && enemyCamp === 'B' ? 'wildling' : 'knight'}
-        tint={CAMP_COLORS.B.base}
+        char={enemyIsBot && enemyCamp === 'B' ? 'wildling' : 'tide'}
         facing={-1}
         bobDelay="1.2s"
         glow={yourTurn && myCamp === 'B'}

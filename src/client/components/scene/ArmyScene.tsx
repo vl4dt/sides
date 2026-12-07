@@ -8,7 +8,7 @@
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
-import { StandingSoldier } from './SoldierFigure';
+import { SpriteFigure } from './SpriteFigure';
 import rankUrl from '../../assets/kenney/rank/gold-007.png';
 
 type ArmySceneProps = {
@@ -69,13 +69,16 @@ const MysteryRank = ({ camp, tall }: { camp: CampId; tall: boolean }) => {
   );
 };
 
-/** One visible soldier, optionally flipped to face the enemy. */
-const Soldier = ({ camp, flipped, spearUp }: { camp: CampId; flipped: boolean; spearUp: boolean }) => (
-  <svg viewBox="0 0 60 100" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-    <g transform={flipped ? 'translate(60 0) scale(-1 1)' : undefined}>
-      <StandingSoldier tint={CAMP_COLORS[camp].base} deep={CAMP_COLORS[camp].deep} spearUp={spearUp} />
-    </g>
-  </svg>
+/** One visible soldier sprite — the camp's champion, flipped to face the enemy. */
+const Soldier = ({ camp }: { camp: CampId }) => (
+  <div className="h-full w-full">
+    <SpriteFigure
+      char={camp === 'A' ? 'ember' : 'tide'}
+      pose="idle"
+      facing={camp === 'B' ? -1 : 1}
+      still
+    />
+  </div>
 );
 
 /** A row of up-to-MAX sprites plus an "×N" sticker. */
@@ -95,7 +98,7 @@ const Ranks = ({ camp, count }: { camp: CampId; count: number }) => {
                 transform: i % 2 === 1 ? 'translateY(4%) scale(0.9)' : undefined,
               }}
             >
-              <Soldier camp={camp} flipped={camp === 'B'} spearUp={false} />
+              <Soldier camp={camp} />
             </div>
           ))}
         </div>
@@ -186,7 +189,7 @@ export const ArmyScene = ({ countA, countB, myCamp, height = 150 }: ArmyScenePro
                 className="absolute bottom-0 left-1/2 -translate-x-1/2"
                 style={{ height: '78%', aspectRatio: '60 / 100' }}
               >
-                <Soldier camp="A" flipped={false} spearUp />
+                <Soldier camp="A" />
               </div>
             )}
           </>
@@ -209,7 +212,7 @@ export const ArmyScene = ({ countA, countB, myCamp, height = 150 }: ArmyScenePro
                 className="absolute bottom-0 left-1/2 -translate-x-1/2"
                 style={{ height: '78%', aspectRatio: '60 / 100' }}
               >
-                <Soldier camp="B" flipped spearUp />
+                <Soldier camp="B" />
               </div>
             )}
           </>

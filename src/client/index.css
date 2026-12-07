@@ -86,6 +86,28 @@ body {
   animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Idle bob for arena sprites, staggered per figure via animation-delay. */
+@keyframes spriteBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4%);
+  }
+}
+
+/* Pulsing gold rim for the "your turn" fighter — a rim light, not a glow orb. */
+@keyframes spriteGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 201, 77, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255, 201, 77, 0.65));
+  }
+}
+
 /* Outer arena scroller: stays scrollable on small screens but never shows
    a scrollbar — the themed .log-scroll is the only visible scrollbar. */
 .arena-scroll {

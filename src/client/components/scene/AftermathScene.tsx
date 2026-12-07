@@ -8,7 +8,7 @@
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
-import { FallenSoldier, StandingSoldier } from './SoldierFigure';
+import { SpriteFigure, type SpriteChar } from './SpriteFigure';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
@@ -31,55 +31,51 @@ const Banner = ({ camp }: { camp: CampId }) => {
   );
 };
 
-/** Standing survivors, spears up — the winning camp. */
+/** Victory poses — the winning camp's champions, arms up. */
 const Winners = ({ camp, flipped }: { camp: CampId; flipped: boolean }) => (
   <div className="absolute inset-0 flex items-end justify-center gap-[3%]">
     {[0.82, 1, 0.82].map((h, i) => (
-      <div key={i} className="h-full" style={{ height: `${h * 100}%`, aspectRatio: '60 / 100' }}>
-        <svg viewBox="0 0 60 100" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-          <g transform={flipped ? 'translate(60 0) scale(-1 1)' : undefined}>
-            <StandingSoldier tint={CAMP_COLORS[camp].base} deep={CAMP_COLORS[camp].deep} spearUp />
-          </g>
-        </svg>
+      <div
+        key={i}
+        className="h-full"
+        style={{ height: `${h * 100}%`, aspectRatio: '1' }}
+      >
+        <SpriteFigure
+          char={camp === 'A' ? 'ember' : 'tide'}
+          pose="victory"
+          facing={flipped ? -1 : 1}
+          bobDelay={`${i * 0.4}s`}
+        />
       </div>
     ))}
   </div>
 );
 
-/** The lost camp: fallen soldiers and one kneeling survivor. */
-const Losers = ({ camp }: { camp: CampId }) => (
-  <div className="absolute inset-0">
-    {/* fallen rank, heads toward the center line */}
-    <div className="absolute bottom-0 left-0 w-full" style={{ height: '46%' }}>
-      <svg viewBox="0 0 110 44" className="h-full w-auto max-w-[70%]" aria-hidden>
-        <g transform="translate(4 0)">
-          <FallenSoldier tint={CAMP_COLORS[camp].base} deep={CAMP_COLORS[camp].deep} />
-        </g>
-      </svg>
+/** The lost camp: fallen survivors and one cowering survivor. */
+const Losers = ({ camp }: { camp: CampId }) => {
+  const char: SpriteChar = camp === 'A' ? 'loser-a' : 'loser-b';
+  return (
+    <div className="absolute inset-0">
+      {/* fallen rank, heads toward the center line */}
+      <div className="absolute bottom-0 left-0" style={{ height: '46%', aspectRatio: '1' }}>
+        <SpriteFigure char={char} pose="defeat" facing={camp === 'B' ? -1 : 1} still />
+      </div>
+      <div
+        className="absolute bottom-[8%] right-0"
+        style={{ height: '40%', aspectRatio: '1', marginLeft: 'auto' }}
+      >
+        <SpriteFigure char={char} pose="defeat" facing={camp === 'B' ? 1 : -1} still />
+      </div>
+      {/* one cowering survivor, hunched low */}
+      <div
+        className="absolute bottom-0 left-1/2 -translate-x-1/2"
+        style={{ height: '58%', aspectRatio: '1', opacity: 0.92 }}
+      >
+        <SpriteFigure char={char} pose="guard" facing={camp === 'B' ? -1 : 1} still />
+      </div>
     </div>
-    <div className="absolute bottom-[8%] right-0 w-full" style={{ height: '40%' }}>
-      <svg viewBox="0 0 110 44" className="h-full w-auto max-w-[58%]" style={{ marginLeft: 'auto' }} aria-hidden>
-        <g transform="translate(110 0) scale(-1 1) translate(-4 0)">
-          <FallenSoldier tint={CAMP_COLORS[camp].base} deep={CAMP_COLORS[camp].deep} />
-        </g>
-      </svg>
-    </div>
-    {/* one kneeling survivor, head bowed */}
-    <div className="absolute bottom-0 left-1/2 -translate-x-1/2" style={{ height: '62%', aspectRatio: '60 / 100' }}>
-      <svg viewBox="0 0 60 100" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-        <g transform={`translate(60 0) scale(-1 1)`} opacity="0.9">
-          <g transform="translate(6 34)">
-            <StandingSoldier
-              tint={CAMP_COLORS[camp].deep}
-              deep={CAMP_COLORS[camp].deep}
-              spearUp={false}
-            />
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-);
+  );
+};
 
 const ResultSticker = ({ text, fill, icon }: { text: string; fill: string; icon?: 'medal' | 'heart' }) => (
   <div
