@@ -7,6 +7,9 @@ Packs used (all CC0 1.0 Universal / Public Domain):
 - Board Game Icons (kenney.nl/assets/board-game-icons)
 - Medals (kenney.nl/assets/medals)
 - Monster Builder Pack (kenney.nl/assets/monster-builder-pack)
+- Mini Arena (kenney.nl/assets/mini-arena) — 3D scenery props
+  (camp banners, trophy, ruins), rendered through our own headless-Blender
+  Freestyle-ink pipeline so they match the cast's toy-arena look
 
 CC0 = free for personal, educational, and commercial projects.
 No permission required; crediting Kenney (kenney.nl) is appreciated
