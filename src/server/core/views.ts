@@ -173,6 +173,7 @@ const emptyBattleView = (
   lastSeasonWinner: string | null
 ): BattleView => ({
   kind: 'battle',
+  date: postData?.date ?? new Date().toISOString().slice(0, 10),
   phase: postData?.phase === 'RESOLVED' ? 'RESOLVED' : 'EMPTY',
   myCamp: null,
   mySide: null,
@@ -277,6 +278,7 @@ export const buildBattleView = async (
 
   return {
     kind: 'battle',
+    date,
     phase: active ? 'BATTLE' : 'RESOLVED',
     myCamp,
     mySide,

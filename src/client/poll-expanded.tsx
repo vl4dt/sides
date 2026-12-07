@@ -80,8 +80,11 @@ export const PollExpanded = () => {
       <div className="arena-scroll flex flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden p-4">
         <div className="flex items-start justify-between">
           <div className="flex flex-col items-start gap-1 self-center">
-            <Wordmark height={26} />
-            <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
+            <Wordmark height={22} />
+            <span
+              className="text-[11px] font-black tracking-[0.25em]"
+              style={{ color: PALETTE.paperDim, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
+            >
               daily poll · {dateLabel(data.date)}
             </span>
           </div>

@@ -172,6 +172,8 @@ export type LeaderboardRow = {
 
 export type BattleView = {
   kind: 'battle';
+  /** The battle day this view belongs to (YYYY-MM-DD). */
+  date: string;
   phase: 'BATTLE' | 'RESOLVED' | 'EMPTY';
   myCamp: CampId | null;
   /** Index of my side in the duel (0/1); null when spectating. */

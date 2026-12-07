@@ -103,12 +103,12 @@ export const BattleInline = () => {
           style={{ background: 'linear-gradient(180deg, rgba(10,7,22,0.75) 0%, rgba(10,7,22,0) 100%)' }}
         >
           <span className="flex items-center gap-2">
-            <Wordmark height={16} />
+            <Wordmark height={18} />
             <span
               className="text-[11px] font-black tracking-[0.25em]"
               style={{ color: PALETTE.paperDim, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
             >
-              · {dateLabel(data.date)}
+              {dateLabel(data.date)}
             </span>
           </span>
           {myTurn && !resolved && (

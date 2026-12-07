@@ -78,8 +78,11 @@ export const PollInline = () => {
       }}
     >
       <div className="flex items-center justify-between">
-        <Wordmark height={20} />
-        <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
+        <Wordmark height={18} />
+        <span
+          className="text-[11px] font-black tracking-[0.25em]"
+          style={{ color: PALETTE.paperDim, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
+        >
           {dateLabel(data.date)}
         </span>
       </div>

@@ -12,7 +12,7 @@ import swordUrl from './assets/kenney/icons/sword.png';
 import { fetchState, sendChallenge, sendChallengePlay } from './lib/api';
 import { onStateChanged } from './lib/sync';
 import { submitPlay } from './lib/play';
-import { ARENA_BG, PALETTE } from './lib/view';
+import { ARENA_BG, PALETTE, dateLabel } from './lib/view';
 
 /** Expanded battle: the full board — hand, timer, log, results, challenges. */
 export const BattleExpanded = () => {
@@ -64,7 +64,15 @@ export const BattleExpanded = () => {
       style={{ background: ARENA_BG }}
     >
       <div className="flex items-center justify-between">
-        <Wordmark height={18} />
+        <span className="flex items-center gap-2">
+          <Wordmark height={18} />
+          <span
+            className="text-[11px] font-black tracking-[0.25em]"
+            style={{ color: PALETTE.paperDim, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
+          >
+            {dateLabel(view.date)}
+          </span>
+        </span>
         <button
           type="button"
           className="rounded-2xl px-4 py-1.5 text-xs font-black tracking-widest cursor-pointer transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
