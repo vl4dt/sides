@@ -135,6 +135,9 @@ export const PollCard = ({
     fontSize: 11,
     fontWeight: 900,
     letterSpacing: '0.1em',
+    // phone-width guard: long camp names truncate instead of colliding
+    maxWidth: '46%',
+    overflow: 'hidden',
   });
 
   return (
@@ -158,7 +161,7 @@ export const PollCard = ({
               }}
             >
               <KenneyIcon src={flagUrl} size={11} color="#FFFFFF" />
-              {nameA}
+              <span className="truncate min-w-0">{nameA}</span>
             </span>
             <span
               style={{
@@ -169,7 +172,7 @@ export const PollCard = ({
               }}
             >
               <KenneyIcon src={flagUrl} size={11} color="#FFFFFF" />
-              {nameB}
+              <span className="truncate min-w-0">{nameB}</span>
             </span>
           </div>
         </div>
