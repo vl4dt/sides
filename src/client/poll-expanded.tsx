@@ -11,6 +11,7 @@ import { SoundToggles } from './components/SoundToggles';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
 import { useSoundPrefs, useTallySfx } from './lib/sound';
+import { loadCachedPollView, saveCachedPollView } from './lib/viewCache';
 import { ARENA_BG, PALETTE, dateLabel } from './lib/view';
 
 /** Expanded poll: full question, vote, and the "how tomorrow works" teaser. */
@@ -18,7 +19,11 @@ export const PollExpanded = () => {
   const [data] = useState<PollPostData | null>(
     asPollPostData(context.postData)
   );
-  const [view, setView] = useState<PollView | null>(null);
+  // Seed from the per-day cache so opening the full view shows your current
+  // state instantly instead of flashing the pre-fetch fallback.
+  const [view, setView] = useState<PollView | null>(() =>
+    data === null ? null : loadCachedPollView(data.date)
+  );
   const [vh, setVh] = useState(() => window.innerHeight);
 
   useEffect(() => {
@@ -33,6 +38,9 @@ export const PollExpanded = () => {
       const res = await fetchState();
       if (alive && res.ok && res.view.kind === 'poll') {
         setView(res.view);
+        if (data !== null) {
+          saveCachedPollView(data.date, res.view);
+        }
       }
     };
     void load();
@@ -47,7 +55,7 @@ export const PollExpanded = () => {
       unsub();
       window.clearInterval(t);
     };
-  }, []);
+  }, [data]);
 
   const prefs = useSoundPrefs();
   useTallySfx(view?.tallyA ?? null, view?.tallyB ?? null);
@@ -103,6 +111,10 @@ export const PollExpanded = () => {
           nameA={data.nameA}
           nameB={data.nameB}
           sceneHeight={vh < 640 ? 110 : 160}
+          onVoted={(v) => {
+            setView(v);
+            saveCachedPollView(data.date, v);
+          }}
         />
         <div
           className="rounded-2xl p-3 flex flex-col gap-2"

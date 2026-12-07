@@ -10,19 +10,29 @@ import { Wordmark } from './components/Wordmark';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
 import { useTallySfx } from './lib/sound';
+import { loadCachedPollView, saveCachedPollView } from './lib/viewCache';
 import { ARENA_BG, PALETTE, dateLabel } from './lib/view';
 
 /** Inline poll view: shared bits from post data + one light state fetch. */
 export const PollInline = () => {
   const postData = context.postData;
-  const [view, setView] = useState<PollView | null>(null);
+  // Seed from the per-day cache so a mount never flashes the un-voted state
+  // while the first fetch is in flight.
+  const [view, setView] = useState<PollView | null>(() => {
+    const d = asPollPostData(postData);
+    return d === null ? null : loadCachedPollView(d.date);
+  });
 
   useEffect(() => {
     let alive = true;
+    const d = asPollPostData(postData);
     const load = async () => {
       const res = await fetchState();
       if (alive && res.ok && res.view.kind === 'poll') {
         setView(res.view);
+        if (d !== null) {
+          saveCachedPollView(d.date, res.view);
+        }
       }
     };
     void load();
@@ -49,7 +59,7 @@ export const PollInline = () => {
       window.removeEventListener('focus', onVisible);
       window.clearInterval(t);
     };
-  }, []);
+  }, [postData]);
 
   const data = asPollPostData(postData);
   useTallySfx(view?.tallyA ?? null, view?.tallyB ?? null);
@@ -106,6 +116,10 @@ export const PollInline = () => {
           nameA={data.nameA}
           nameB={data.nameB}
           sceneHeight={128}
+          onVoted={(v) => {
+            setView(v);
+            saveCachedPollView(data.date, v);
+          }}
         />
       </div>
       <button

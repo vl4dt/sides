@@ -19,8 +19,9 @@ type PollCardProps = {
   nameB: string;
   /** When set, renders the draft-day scene above the buttons at this height. */
   sceneHeight?: number;
-  /** Called after a successful vote so parents can refresh post data. */
-  onVoted?: () => void;
+  /** Called after a successful vote with the server's fresh view, so parents
+   *  can sync immediately (and cache it for the next webview mount). */
+  onVoted?: (view: PollView) => void;
 };
 
 const OptionButton = ({
@@ -119,7 +120,7 @@ export const PollCard = ({
       justVotedAt.current = Date.now();
       setVote(res.view.myVote);
       showToast(`You join ${camp === 'A' ? nameA : nameB}.`);
-      onVoted?.();
+      onVoted?.(res.view);
     } else {
       showToast(res.message);
     }
