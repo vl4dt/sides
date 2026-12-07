@@ -167,7 +167,13 @@ export const ArenaScene = ({
         />
       </div>
 
-      {/* tiled arena floor */}
+      {/* tiled arena floor over a solid ground base — the strip PNG is
+          transparent between tiles, so the base keeps the sky from showing
+          through the gaps */}
+      <div
+        className="absolute inset-x-0 bottom-0"
+        style={{ height: '26%', background: 'linear-gradient(180deg, #2E2650 0%, #191331 100%)' }}
+      />
       <div className="absolute inset-x-0 bottom-0 flex justify-center">
         <img
           src={floorUrl}

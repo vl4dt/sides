@@ -268,10 +268,11 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
         {bWon ? <Winners camp="B" /> : <Losers camp="B" />}
       </div>
 
-      {/* tie marker — both fields smolder */}
+      {/* tie marker — floats above the fields so narrow inline cards never
+          collide with the territory chips down below */}
       {winnerCamp === null && (
         <div
-          className="absolute bottom-[3%] left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-widest"
+          className="absolute top-[38%] left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-black tracking-widest"
           style={{ background: PALETTE.panel, color: PALETTE.muted, border: `2px solid ${PALETTE.outline}` }}
         >
           MUTUAL BLOODLETTING
