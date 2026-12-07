@@ -13,7 +13,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE, campGradient } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
-import { type SpriteChar, type SpritePose } from './cast';
+import { CAMP_ROSTER, rosterAt, type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
@@ -351,7 +351,36 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
     const specs: FigureSpec[] = mine
       ? [championFigure, ...(youFigure === null ? [] : [youFigure]), rivalFigure]
       : [championFigure, sidekickFigure, rivalFigure];
-    const lineup: ReactNode[] = specs.map((spec) => (
+    // Back row: the camp's crowd citizens (roster slots 3–5), smaller and
+    // set higher up the slope so the field reads as a rallying camp, not a
+    // lonely trio. Losing crowds guard; winning crowds strike poses.
+    const crowd = CAMP_ROSTER[camp];
+    const crowdPoses: readonly SpritePose[] = won
+      ? ['flex', 'victory', 'trick']
+      : ['guard', 'defeat', 'guard'];
+    const crowdOffsets = ['34%', '58%', '82%'];
+    const crowdFigures: ReactNode[] = crowdPoses.map((pose, i) => (
+      <div
+        key={`crowd-${String(i)}`}
+        className="absolute"
+        style={{
+          [side === 'left' ? 'right' : 'left']: crowdOffsets[i],
+          bottom: '15%',
+          width: '19%',
+          zIndex: 1,
+        } as CSSProperties}
+      >
+        <Figure
+          width="100%"
+          char={rosterAt(crowd, 3 + i)}
+          pose={pose}
+          facing={facing}
+          bobDelay={`${0.3 + i * 0.8}s`}
+          z={1}
+        />
+      </div>
+    ));
+    const lineup: ReactNode[] = [...crowdFigures, ...specs.map((spec) => (
       <div
         key={spec.key}
         className="absolute bottom-0"
@@ -367,7 +396,7 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
           z={spec.z}
         />
       </div>
-    ));
+    ))];
     return (
       <div
         className="absolute bottom-[7%]"

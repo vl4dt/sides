@@ -5,9 +5,15 @@ export type SpriteChar =
   | 'ember'
   | 'ember-b'
   | 'ember-c'
+  | 'ember-d'
+  | 'ember-e'
+  | 'ember-f'
   | 'tide'
   | 'tide-b'
   | 'tide-c'
+  | 'tide-d'
+  | 'tide-e'
+  | 'tide-f'
   | 'wildling';
 export type SpritePose =
   | 'idle'
@@ -20,19 +26,21 @@ export type SpritePose =
   | 'flee'
   | 'stagger';
 
-/** Camp rosters: [champion, rival, sidekick] — cycle them for visual variety. */
-export const CAMP_ROSTER: Record<'A' | 'B', readonly [SpriteChar, SpriteChar, SpriteChar]> = {
-  A: ['ember', 'ember-b', 'ember-c'],
-  B: ['tide', 'tide-b', 'tide-c'],
+/** Camp rosters: [champion, rivals..., crowd citizens] — cycled for variety.
+ *  The first three fill the aftermath front line; the rest fill the back rows
+ *  and the army ranks. */
+export const CAMP_ROSTER: Record<'A' | 'B', readonly SpriteChar[]> = {
+  A: ['ember', 'ember-b', 'ember-c', 'ember-d', 'ember-e', 'ember-f'],
+  B: ['tide', 'tide-b', 'tide-c', 'tide-d', 'tide-e', 'tide-f'],
 };
 
-/** Tuple-safe cyclic roster index (plain indexing would yield `| undefined`). */
-export const rosterAt = (
-  roster: readonly [SpriteChar, SpriteChar, SpriteChar],
-  i: number
-): SpriteChar => {
-  const idx = ((i % 3) + 3) % 3;
-  if (idx === 0) return roster[0];
-  if (idx === 1) return roster[1];
-  return roster[2];
+/** Cyclic roster pick that stays tuple-safe under noUncheckedIndexedAccess. */
+export const rosterAt = (roster: readonly SpriteChar[], i: number): SpriteChar => {
+  let idx = ((i % roster.length) + roster.length) % roster.length;
+  for (const c of roster) {
+    if (idx === 0) return c;
+    idx -= 1;
+  }
+  // unreachable while the roster is non-empty, but keeps the return type total
+  return 'ember';
 };

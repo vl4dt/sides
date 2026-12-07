@@ -11,8 +11,9 @@
 // screen-right — use it for everyone standing on the left half of a scene.
 //
 // Pose sets differ per character to keep the bundle lean:
-//   champions + wildling: all 9 poses
-//   roster citizens:      idle, victory, flex, trick, defeat, guard
+//   champions + wildling + crowd citizens (e/f): all 9 poses
+//   roster citizens (b/c/d):                     idle, victory, flex, trick,
+//                                                defeat, guard
 
 import { type SpriteChar, type SpritePose } from './cast';
 
@@ -37,6 +38,55 @@ import emberCGuard from '../../assets/kenney/characters/ember-c-guard.png';
 import emberCIdle from '../../assets/kenney/characters/ember-c-idle.png';
 import emberCTrick from '../../assets/kenney/characters/ember-c-trick.png';
 import emberCVictory from '../../assets/kenney/characters/ember-c-victory.png';
+
+import emberDDefeat from '../../assets/kenney/characters/ember-d-defeat.png';
+import emberDFlex from '../../assets/kenney/characters/ember-d-flex.png';
+import emberDGuard from '../../assets/kenney/characters/ember-d-guard.png';
+import emberDIdle from '../../assets/kenney/characters/ember-d-idle.png';
+import emberDTrick from '../../assets/kenney/characters/ember-d-trick.png';
+import emberDVictory from '../../assets/kenney/characters/ember-d-victory.png';
+import emberEDefeat from '../../assets/kenney/characters/ember-e-defeat.png';
+import emberEFlee from '../../assets/kenney/characters/ember-e-flee.png';
+import emberEFlex from '../../assets/kenney/characters/ember-e-flex.png';
+import emberEGuard from '../../assets/kenney/characters/ember-e-guard.png';
+import emberEIdle from '../../assets/kenney/characters/ember-e-idle.png';
+import emberEStagger from '../../assets/kenney/characters/ember-e-stagger.png';
+import emberEStrike from '../../assets/kenney/characters/ember-e-strike.png';
+import emberETrick from '../../assets/kenney/characters/ember-e-trick.png';
+import emberEVictory from '../../assets/kenney/characters/ember-e-victory.png';
+import emberFDefeat from '../../assets/kenney/characters/ember-f-defeat.png';
+import emberFFlee from '../../assets/kenney/characters/ember-f-flee.png';
+import emberFFlex from '../../assets/kenney/characters/ember-f-flex.png';
+import emberFGuard from '../../assets/kenney/characters/ember-f-guard.png';
+import emberFIdle from '../../assets/kenney/characters/ember-f-idle.png';
+import emberFStagger from '../../assets/kenney/characters/ember-f-stagger.png';
+import emberFStrike from '../../assets/kenney/characters/ember-f-strike.png';
+import emberFTrick from '../../assets/kenney/characters/ember-f-trick.png';
+import emberFVictory from '../../assets/kenney/characters/ember-f-victory.png';
+import tideDDefeat from '../../assets/kenney/characters/tide-d-defeat.png';
+import tideDFlex from '../../assets/kenney/characters/tide-d-flex.png';
+import tideDGuard from '../../assets/kenney/characters/tide-d-guard.png';
+import tideDIdle from '../../assets/kenney/characters/tide-d-idle.png';
+import tideDTrick from '../../assets/kenney/characters/tide-d-trick.png';
+import tideDVictory from '../../assets/kenney/characters/tide-d-victory.png';
+import tideEDefeat from '../../assets/kenney/characters/tide-e-defeat.png';
+import tideEFlee from '../../assets/kenney/characters/tide-e-flee.png';
+import tideEFlex from '../../assets/kenney/characters/tide-e-flex.png';
+import tideEGuard from '../../assets/kenney/characters/tide-e-guard.png';
+import tideEIdle from '../../assets/kenney/characters/tide-e-idle.png';
+import tideEStagger from '../../assets/kenney/characters/tide-e-stagger.png';
+import tideEStrike from '../../assets/kenney/characters/tide-e-strike.png';
+import tideETrick from '../../assets/kenney/characters/tide-e-trick.png';
+import tideEVictory from '../../assets/kenney/characters/tide-e-victory.png';
+import tideFDefeat from '../../assets/kenney/characters/tide-f-defeat.png';
+import tideFFlee from '../../assets/kenney/characters/tide-f-flee.png';
+import tideFFlex from '../../assets/kenney/characters/tide-f-flex.png';
+import tideFGuard from '../../assets/kenney/characters/tide-f-guard.png';
+import tideFIdle from '../../assets/kenney/characters/tide-f-idle.png';
+import tideFStagger from '../../assets/kenney/characters/tide-f-stagger.png';
+import tideFStrike from '../../assets/kenney/characters/tide-f-strike.png';
+import tideFTrick from '../../assets/kenney/characters/tide-f-trick.png';
+import tideFVictory from '../../assets/kenney/characters/tide-f-victory.png';
 import tideDefeat from '../../assets/kenney/characters/tide-defeat.png';
 import tideFlex from '../../assets/kenney/characters/tide-flex.png';
 import tideFlee from '../../assets/kenney/characters/tide-flee.png';
@@ -96,6 +146,36 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     defeat: emberCDefeat,
     guard: emberCGuard,
   },
+  'ember-d': {
+    defeat: emberDDefeat,
+    flex: emberDFlex,
+    guard: emberDGuard,
+    idle: emberDIdle,
+    trick: emberDTrick,
+    victory: emberDVictory,
+  },
+  'ember-e': {
+    defeat: emberEDefeat,
+    flee: emberEFlee,
+    flex: emberEFlex,
+    guard: emberEGuard,
+    idle: emberEIdle,
+    stagger: emberEStagger,
+    strike: emberEStrike,
+    trick: emberETrick,
+    victory: emberEVictory,
+  },
+  'ember-f': {
+    defeat: emberFDefeat,
+    flee: emberFFlee,
+    flex: emberFFlex,
+    guard: emberFGuard,
+    idle: emberFIdle,
+    stagger: emberFStagger,
+    strike: emberFStrike,
+    trick: emberFTrick,
+    victory: emberFVictory,
+  },
   tide: {
     idle: tideIdle,
     strike: tideStrike,
@@ -122,6 +202,36 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     trick: tideCTrick,
     defeat: tideCDefeat,
     guard: tideCGuard,
+  },
+  'tide-d': {
+    defeat: tideDDefeat,
+    flex: tideDFlex,
+    guard: tideDGuard,
+    idle: tideDIdle,
+    trick: tideDTrick,
+    victory: tideDVictory,
+  },
+  'tide-e': {
+    defeat: tideEDefeat,
+    flee: tideEFlee,
+    flex: tideEFlex,
+    guard: tideEGuard,
+    idle: tideEIdle,
+    stagger: tideEStagger,
+    strike: tideEStrike,
+    trick: tideETrick,
+    victory: tideEVictory,
+  },
+  'tide-f': {
+    defeat: tideFDefeat,
+    flee: tideFFlee,
+    flex: tideFFlex,
+    guard: tideFGuard,
+    idle: tideFIdle,
+    stagger: tideFStagger,
+    strike: tideFStrike,
+    trick: tideFTrick,
+    victory: tideFVictory,
   },
   wildling: {
     idle: wildlingIdle,
