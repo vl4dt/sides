@@ -1,45 +1,83 @@
 // Rendered 3D character sprites for the Toy Arena cast, produced by a
 // headless Blender pipeline from the Kenney "Animated Characters" packs
 // (CC0): posed EEVEE renders with Freestyle ink outlines on transparency.
-// Ember = camp A champion, Tide = camp B champion, Wildling = the green
-// horned zombie bot, loser-a/loser-b = battled survivors for the aftermath.
+//
+// Camp champions: ember (A) / tide (B). Rosters: ember-b/c and tide-b/c are
+// the camp's supporting citizens (army ranks, victory fields). Wildling is
+// the green zombie bot; loser-a/b/c are battled survivors for the aftermath.
 // Sprites face screen-right; flip with `facing={-1}` for the right side.
+//
+// Pose sets differ per character to keep the bundle lean:
+//   champions + wildling: all 9 poses
+//   roster citizens:      idle, victory, flex, defeat, guard
+//   loser survivors:      idle, defeat, stagger, flee, guard
+
+import { type SpriteChar, type SpritePose } from './cast';
 
 import emberDefeat from '../../assets/kenney/characters/ember-defeat.png';
+import emberFlex from '../../assets/kenney/characters/ember-flex.png';
+import emberFlee from '../../assets/kenney/characters/ember-flee.png';
 import emberGuard from '../../assets/kenney/characters/ember-guard.png';
 import emberIdle from '../../assets/kenney/characters/ember-idle.png';
+import emberStagger from '../../assets/kenney/characters/ember-stagger.png';
 import emberStrike from '../../assets/kenney/characters/ember-strike.png';
 import emberTrick from '../../assets/kenney/characters/ember-trick.png';
 import emberVictory from '../../assets/kenney/characters/ember-victory.png';
-import loserADefeat from '../../assets/kenney/characters/loser-a-defeat.png';
-import loserAGuard from '../../assets/kenney/characters/loser-a-guard.png';
-import loserAIdle from '../../assets/kenney/characters/loser-a-idle.png';
-import loserAStrike from '../../assets/kenney/characters/loser-a-strike.png';
-import loserATrick from '../../assets/kenney/characters/loser-a-trick.png';
-import loserAVictory from '../../assets/kenney/characters/loser-a-victory.png';
-import loserBDefeat from '../../assets/kenney/characters/loser-b-defeat.png';
-import loserBGuard from '../../assets/kenney/characters/loser-b-guard.png';
-import loserBIdle from '../../assets/kenney/characters/loser-b-idle.png';
-import loserBStrike from '../../assets/kenney/characters/loser-b-strike.png';
-import loserBTrick from '../../assets/kenney/characters/loser-b-trick.png';
-import loserBVictory from '../../assets/kenney/characters/loser-b-victory.png';
+import emberBDefeat from '../../assets/kenney/characters/ember-b-defeat.png';
+import emberBFlex from '../../assets/kenney/characters/ember-b-flex.png';
+import emberBGuard from '../../assets/kenney/characters/ember-b-guard.png';
+import emberBIdle from '../../assets/kenney/characters/ember-b-idle.png';
+import emberBVictory from '../../assets/kenney/characters/ember-b-victory.png';
+import emberCDefeat from '../../assets/kenney/characters/ember-c-defeat.png';
+import emberCFlex from '../../assets/kenney/characters/ember-c-flex.png';
+import emberCGuard from '../../assets/kenney/characters/ember-c-guard.png';
+import emberCIdle from '../../assets/kenney/characters/ember-c-idle.png';
+import emberCVictory from '../../assets/kenney/characters/ember-c-victory.png';
 import tideDefeat from '../../assets/kenney/characters/tide-defeat.png';
+import tideFlex from '../../assets/kenney/characters/tide-flex.png';
+import tideFlee from '../../assets/kenney/characters/tide-flee.png';
 import tideGuard from '../../assets/kenney/characters/tide-guard.png';
 import tideIdle from '../../assets/kenney/characters/tide-idle.png';
+import tideStagger from '../../assets/kenney/characters/tide-stagger.png';
 import tideStrike from '../../assets/kenney/characters/tide-strike.png';
 import tideTrick from '../../assets/kenney/characters/tide-trick.png';
 import tideVictory from '../../assets/kenney/characters/tide-victory.png';
+import tideBDefeat from '../../assets/kenney/characters/tide-b-defeat.png';
+import tideBFlex from '../../assets/kenney/characters/tide-b-flex.png';
+import tideBGuard from '../../assets/kenney/characters/tide-b-guard.png';
+import tideBIdle from '../../assets/kenney/characters/tide-b-idle.png';
+import tideBVictory from '../../assets/kenney/characters/tide-b-victory.png';
+import tideCDefeat from '../../assets/kenney/characters/tide-c-defeat.png';
+import tideCFlex from '../../assets/kenney/characters/tide-c-flex.png';
+import tideCGuard from '../../assets/kenney/characters/tide-c-guard.png';
+import tideCIdle from '../../assets/kenney/characters/tide-c-idle.png';
+import tideCVictory from '../../assets/kenney/characters/tide-c-victory.png';
 import wildlingDefeat from '../../assets/kenney/characters/wildling-defeat.png';
+import wildlingFlex from '../../assets/kenney/characters/wildling-flex.png';
+import wildlingFlee from '../../assets/kenney/characters/wildling-flee.png';
 import wildlingGuard from '../../assets/kenney/characters/wildling-guard.png';
 import wildlingIdle from '../../assets/kenney/characters/wildling-idle.png';
+import wildlingStagger from '../../assets/kenney/characters/wildling-stagger.png';
 import wildlingStrike from '../../assets/kenney/characters/wildling-strike.png';
 import wildlingTrick from '../../assets/kenney/characters/wildling-trick.png';
 import wildlingVictory from '../../assets/kenney/characters/wildling-victory.png';
+import loserAIdle from '../../assets/kenney/characters/loser-a-idle.png';
+import loserADefeat from '../../assets/kenney/characters/loser-a-defeat.png';
+import loserAGuard from '../../assets/kenney/characters/loser-a-guard.png';
+import loserAFlee from '../../assets/kenney/characters/loser-a-flee.png';
+import loserAStagger from '../../assets/kenney/characters/loser-a-stagger.png';
+import loserBIdle from '../../assets/kenney/characters/loser-b-idle.png';
+import loserBDefeat from '../../assets/kenney/characters/loser-b-defeat.png';
+import loserBGuard from '../../assets/kenney/characters/loser-b-guard.png';
+import loserBFlee from '../../assets/kenney/characters/loser-b-flee.png';
+import loserBStagger from '../../assets/kenney/characters/loser-b-stagger.png';
+import loserCIdle from '../../assets/kenney/characters/loser-c-idle.png';
+import loserCDefeat from '../../assets/kenney/characters/loser-c-defeat.png';
+import loserCGuard from '../../assets/kenney/characters/loser-c-guard.png';
+import loserCFlee from '../../assets/kenney/characters/loser-c-flee.png';
+import loserCStagger from '../../assets/kenney/characters/loser-c-stagger.png';
 
-export type SpriteChar = 'ember' | 'tide' | 'wildling' | 'loser-a' | 'loser-b';
-export type SpritePose = 'idle' | 'strike' | 'guard' | 'trick' | 'victory' | 'defeat';
-
-const SPRITES: Record<SpriteChar, Record<SpritePose, string>> = {
+const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
   ember: {
     idle: emberIdle,
     strike: emberStrike,
@@ -47,6 +85,23 @@ const SPRITES: Record<SpriteChar, Record<SpritePose, string>> = {
     trick: emberTrick,
     victory: emberVictory,
     defeat: emberDefeat,
+    flex: emberFlex,
+    flee: emberFlee,
+    stagger: emberStagger,
+  },
+  'ember-b': {
+    idle: emberBIdle,
+    victory: emberBVictory,
+    flex: emberBFlex,
+    defeat: emberBDefeat,
+    guard: emberBGuard,
+  },
+  'ember-c': {
+    idle: emberCIdle,
+    victory: emberCVictory,
+    flex: emberCFlex,
+    defeat: emberCDefeat,
+    guard: emberCGuard,
   },
   tide: {
     idle: tideIdle,
@@ -55,6 +110,23 @@ const SPRITES: Record<SpriteChar, Record<SpritePose, string>> = {
     trick: tideTrick,
     victory: tideVictory,
     defeat: tideDefeat,
+    flex: tideFlex,
+    flee: tideFlee,
+    stagger: tideStagger,
+  },
+  'tide-b': {
+    idle: tideBIdle,
+    victory: tideBVictory,
+    flex: tideBFlex,
+    defeat: tideBDefeat,
+    guard: tideBGuard,
+  },
+  'tide-c': {
+    idle: tideCIdle,
+    victory: tideCVictory,
+    flex: tideCFlex,
+    defeat: tideCDefeat,
+    guard: tideCGuard,
   },
   wildling: {
     idle: wildlingIdle,
@@ -63,22 +135,30 @@ const SPRITES: Record<SpriteChar, Record<SpritePose, string>> = {
     trick: wildlingTrick,
     victory: wildlingVictory,
     defeat: wildlingDefeat,
+    flex: wildlingFlex,
+    flee: wildlingFlee,
+    stagger: wildlingStagger,
   },
   'loser-a': {
     idle: loserAIdle,
-    strike: loserAStrike,
-    guard: loserAGuard,
-    trick: loserATrick,
-    victory: loserAVictory,
     defeat: loserADefeat,
+    guard: loserAGuard,
+    flee: loserAFlee,
+    stagger: loserAStagger,
   },
   'loser-b': {
     idle: loserBIdle,
-    strike: loserBStrike,
-    guard: loserBGuard,
-    trick: loserBTrick,
-    victory: loserBVictory,
     defeat: loserBDefeat,
+    guard: loserBGuard,
+    flee: loserBFlee,
+    stagger: loserBStagger,
+  },
+  'loser-c': {
+    idle: loserCIdle,
+    defeat: loserCDefeat,
+    guard: loserCGuard,
+    flee: loserCFlee,
+    stagger: loserCStagger,
   },
 };
 
@@ -103,25 +183,29 @@ export const SpriteFigure = ({
   glow = false,
   bobDelay = '0s',
   still = false,
-}: SpriteFigureProps) => (
-  <div
-    className="h-full w-full"
-    style={
-      still
-        ? undefined
-        : { animation: 'spriteBob 2.6s ease-in-out infinite', animationDelay: bobDelay }
-    }
-  >
-    <img
-      src={SPRITES[char][pose]}
-      alt=""
-      aria-hidden
-      draggable={false}
-      className="h-full w-full object-contain"
-      style={{
-        transform: facing === -1 ? 'scaleX(-1)' : undefined,
-        animation: glow ? 'spriteGlow 1.8s ease-in-out infinite' : undefined,
-      }}
-    />
-  </div>
-);
+}: SpriteFigureProps) => {
+  const url = SPRITES[char][pose];
+  if (url === undefined) return null;
+  return (
+    <div
+      className="h-full w-full"
+      style={
+        still
+          ? undefined
+          : { animation: 'spriteBob 2.6s ease-in-out infinite', animationDelay: bobDelay }
+      }
+    >
+      <img
+        src={url}
+        alt=""
+        aria-hidden
+        draggable={false}
+        className="h-full w-full object-contain"
+        style={{
+          transform: facing === -1 ? 'scaleX(-1)' : undefined,
+          animation: glow ? 'spriteGlow 1.8s ease-in-out infinite' : undefined,
+        }}
+      />
+    </div>
+  );
+};

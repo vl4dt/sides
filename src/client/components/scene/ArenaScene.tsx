@@ -8,7 +8,8 @@
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
-import { SpriteFigure, type SpriteChar } from './SpriteFigure';
+import { SpriteFigure } from './SpriteFigure';
+import { type SpriteChar } from './cast';
 
 type ArenaSceneProps = {
   myCamp: CampId | null;

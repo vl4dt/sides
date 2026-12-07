@@ -8,7 +8,8 @@
 
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
-import { SpriteFigure, type SpriteChar } from './SpriteFigure';
+import { SpriteFigure } from './SpriteFigure';
+import { CAMP_ROSTER, type SpriteChar } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
@@ -31,47 +32,58 @@ const Banner = ({ camp }: { camp: CampId }) => {
   );
 };
 
-/** Victory poses — the winning camp's champions, arms up. */
-const Winners = ({ camp, flipped }: { camp: CampId; flipped: boolean }) => (
-  <div className="absolute inset-0 flex items-end justify-center gap-[3%]">
-    {[0.82, 1, 0.82].map((h, i) => (
-      <div
-        key={i}
-        className="h-full"
-        style={{ height: `${h * 100}%`, aspectRatio: '1' }}
-      >
-        <SpriteFigure
-          char={camp === 'A' ? 'ember' : 'tide'}
-          pose="victory"
-          facing={flipped ? -1 : 1}
-          bobDelay={`${i * 0.4}s`}
-        />
-      </div>
-    ))}
-  </div>
-);
+/** Victory field — the camp roster in mixed celebration poses, arms up. */
+const Winners = ({ camp, flipped }: { camp: CampId; flipped: boolean }) => {
+  const roster = CAMP_ROSTER[camp];
+  const lineup: Array<{ char: (typeof roster)[number]; pose: 'flex' | 'victory'; h: number }> = [
+    { char: roster[1], pose: 'flex', h: 0.82 },
+    { char: roster[0], pose: 'victory', h: 1 },
+    { char: roster[2], pose: 'flex', h: 0.82 },
+  ];
+  return (
+    <div className="absolute inset-0 flex items-end justify-center gap-[3%]">
+      {lineup.map((f, i) => (
+        <div
+          key={i}
+          className="h-full"
+          style={{ height: `${f.h * 100}%`, aspectRatio: '1' }}
+        >
+          <SpriteFigure
+            char={f.char}
+            pose={f.pose}
+            facing={flipped ? -1 : 1}
+            bobDelay={`${i * 0.4}s`}
+          />
+        </div>
+      ))}
+    </div>
+  );
+};
 
-/** The lost camp: fallen survivors and one cowering survivor. */
+/** The lost camp: a fallen survivor, their fallen champion, one cowering citizen. */
 const Losers = ({ camp }: { camp: CampId }) => {
-  const char: SpriteChar = camp === 'A' ? 'loser-a' : 'loser-b';
+  const roster = CAMP_ROSTER[camp];
+  const loser: SpriteChar = camp === 'A' ? 'loser-a' : 'loser-b';
+  const champ = roster[0];
   return (
     <div className="absolute inset-0">
       {/* fallen rank, heads toward the center line */}
       <div className="absolute bottom-0 left-0" style={{ height: '46%', aspectRatio: '1' }}>
-        <SpriteFigure char={char} pose="defeat" facing={camp === 'B' ? -1 : 1} still />
+        <SpriteFigure char={loser} pose="defeat" facing={camp === 'B' ? -1 : 1} still />
       </div>
       <div
         className="absolute bottom-[8%] right-0"
         style={{ height: '40%', aspectRatio: '1', marginLeft: 'auto' }}
       >
-        <SpriteFigure char={char} pose="defeat" facing={camp === 'B' ? 1 : -1} still />
+        {/* the camp's own champion, down for the count */}
+        <SpriteFigure char={champ} pose="defeat" facing={camp === 'B' ? 1 : -1} still />
       </div>
-      {/* one cowering survivor, hunched low */}
+      {/* one cowering citizen, hunched low */}
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2"
         style={{ height: '58%', aspectRatio: '1', opacity: 0.92 }}
       >
-        <SpriteFigure char={char} pose="guard" facing={camp === 'B' ? -1 : 1} still />
+        <SpriteFigure char={roster[1]} pose="guard" facing={camp === 'B' ? -1 : 1} still />
       </div>
     </div>
   );

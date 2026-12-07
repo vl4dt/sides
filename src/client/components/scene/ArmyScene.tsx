@@ -9,6 +9,7 @@
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
+import { CAMP_ROSTER, rosterAt } from './cast';
 import rankUrl from '../../assets/kenney/rank/gold-007.png';
 
 type ArmySceneProps = {
@@ -81,10 +82,11 @@ const Soldier = ({ camp }: { camp: CampId }) => (
   </div>
 );
 
-/** A row of up-to-MAX sprites plus an "×N" sticker. */
+/** A row of up-to-MAX sprites — the camp roster cycled for variety — plus an "×N" sticker. */
 const Ranks = ({ camp, count }: { camp: CampId; count: number }) => {
   const shown = count <= 0 ? 0 : Math.min(count, MAX_SPRITES);
   const c = CAMP_COLORS[camp];
+  const roster = CAMP_ROSTER[camp];
   return (
     <div className="absolute inset-0">
       {shown > 0 && (
@@ -98,7 +100,14 @@ const Ranks = ({ camp, count }: { camp: CampId; count: number }) => {
                 transform: i % 2 === 1 ? 'translateY(4%) scale(0.9)' : undefined,
               }}
             >
-              <Soldier camp={camp} />
+              <div className="h-full w-full">
+                <SpriteFigure
+                  char={rosterAt(roster, i)}
+                  pose="idle"
+                  facing={camp === 'B' ? -1 : 1}
+                  still
+                />
+              </div>
             </div>
           ))}
         </div>
