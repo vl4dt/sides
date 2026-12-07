@@ -108,6 +108,17 @@ body {
   }
 }
 
+/* Gentle sway for the standing 3D camp banners (replaces the SVG wave). */
+@keyframes bannerSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
 /* Outer arena scroller: stays scrollable on small screens but never shows
    a scrollbar — the themed .log-scroll is the only visible scrollbar. */
 .arena-scroll {

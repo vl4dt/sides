@@ -10,6 +10,8 @@ import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
 import { type SpriteChar, type SpritePose } from './cast';
+import bannerAUrl from '../../assets/kenney/props/banner.png';
+import bannerBUrl from '../../assets/kenney/props/banner-tide.png';
 
 type ArenaSceneProps = {
   myCamp: CampId | null;
@@ -50,23 +52,6 @@ const TorchArt = () => (
         />
       </path>
     </g>
-  </svg>
-);
-
-/** Camp banner on a pole, flag waving. viewBox 40x100. */
-const BannerArt = ({ tint }: { tint: string }) => (
-  <svg viewBox="0 0 40 100" className="h-full w-full" style={{ overflow: 'visible' }} aria-hidden>
-    <rect x="0" y="6" width="4" height="94" rx="2" fill="#3A3155" />
-    <circle cx="2" cy="4" r="3.5" fill="#FFC94D" />
-    <path d="M 4 10 L 38 15 L 33 30 L 38 45 L 4 40 Z" fill={tint}>
-      <animateTransform
-        attributeName="transform"
-        type="skewY"
-        values="0;2;0;-2;0"
-        dur="3s"
-        repeatCount="indefinite"
-      />
-    </path>
   </svg>
 );
 
@@ -232,21 +217,20 @@ export const ArenaScene = ({
         <CrowdArt />
       </div>
 
-      {/* banners behind the fighters — camp A left, camp B right */}
-      <div className="absolute" style={{ left: '13%', bottom: '10%', height: '64%', aspectRatio: '40 / 100', transform: 'translateX(-50%)' }}>
-        <BannerArt tint={CAMP_COLORS.A.base} />
+      {/* banners behind the fighters — the same Kenney Mini Arena sprites as
+          the aftermath, swaying gently; camp A left, camp B right */}
+      <div className="absolute" style={{ left: '13%', bottom: '10%', height: '52%', transform: 'translateX(-50%)' }}>
+        <div style={{ height: '100%', transformOrigin: '50% 95%', animation: 'bannerSway 3.4s ease-in-out infinite' }}>
+          <img src={bannerAUrl} alt="" aria-hidden style={{ height: '100%', width: 'auto', display: 'block' }} />
+        </div>
       </div>
       <div
         className="absolute"
-        style={{
-          right: '13%',
-          bottom: '10%',
-          height: '64%',
-          aspectRatio: '40 / 100',
-          transform: 'translateX(50%) scaleX(-1)',
-        }}
+        style={{ right: '13%', bottom: '10%', height: '52%', transform: 'translateX(50%) scaleX(-1)' }}
       >
-        <BannerArt tint={CAMP_COLORS.B.base} />
+        <div style={{ height: '100%', transformOrigin: '50% 95%', animation: 'bannerSway 3.8s ease-in-out infinite reverse' }}>
+          <img src={bannerBUrl} alt="" aria-hidden style={{ height: '100%', width: 'auto', display: 'block' }} />
+        </div>
       </div>
 
       {/* torches flanking the arena */}
