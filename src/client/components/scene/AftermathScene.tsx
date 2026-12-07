@@ -22,8 +22,7 @@ import dropUrl from '../../assets/kenney/icons/drop.png';
 import cactusTallUrl from '../../assets/kenney/desert/desert-cactus-tall.png';
 import cactusMidUrl from '../../assets/kenney/desert/desert-cactus-mid.png';
 import cactusBabyUrl from '../../assets/kenney/desert/desert-cactus-baby.png';
-import rockAUrl from '../../assets/kenney/desert/desert-rock-a.png';
-import rockBUrl from '../../assets/kenney/desert/desert-rock-b.png';
+import rockStackUrl from '../../assets/kenney/desert/desert-rock-stack.png';
 import bushUrl from '../../assets/kenney/desert/desert-bush.png';
 
 type AftermathSceneProps = {
@@ -78,15 +77,20 @@ const MesasArt = () => (
 );
 
 /** Desert scenery standing on the horizon behind the crowd — rendered in the
- *  same Freestyle-ink pipeline as the characters (pipeline/render/render-props.py). */
+ *  same Freestyle-ink pipeline as the characters (pipeline/render/render-props.py,
+ *  bottom-anchored so `bottom` grounds them). Placement avoids the champions'
+ *  head zones (roughly the inner 22–48% and 52–76% of the scene): props live
+ *  at the outer margins so nothing reads as part of a character. */
 const DesertProps = () => {
   const props: { src: string; side: 'left' | 'right'; pos: string; bottom: string; width: string }[] = [
-    { src: cactusTallUrl, side: 'left', pos: '2%', bottom: '33%', width: '14%' },
-    { src: cactusBabyUrl, side: 'left', pos: '20%', bottom: '34%', width: '6.5%' },
-    { src: rockAUrl, side: 'left', pos: '32%', bottom: '35%', width: '9.5%' },
-    { src: cactusMidUrl, side: 'right', pos: '3%', bottom: '33%', width: '11.5%' },
-    { src: rockBUrl, side: 'right', pos: '19%', bottom: '35%', width: '7.5%' },
-    { src: bushUrl, side: 'right', pos: '33%', bottom: '36%', width: '8%' },
+    // left margin: tall saguaro + stacked-rock formation
+    { src: cactusTallUrl, side: 'left', pos: '2%', bottom: '34%', width: '11%' },
+    { src: rockStackUrl, side: 'left', pos: '14.5%', bottom: '34.5%', width: '9%' },
+    // right margin: mid saguaro, baby cactus, dry brush — kept above/outside
+    // head height of the figures
+    { src: cactusMidUrl, side: 'right', pos: '2%', bottom: '34%', width: '10%' },
+    { src: cactusBabyUrl, side: 'right', pos: '13.5%', bottom: '35.5%', width: '6%' },
+    { src: bushUrl, side: 'right', pos: '24%', bottom: '35.5%', width: '6.5%' },
   ];
   return (
     <>

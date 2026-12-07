@@ -116,8 +116,8 @@ def cactus(mat, trunk_h, arms):
     return join(parts, mat)
 
 
-def rock(mat, seed, sx=1.0, sy=1.0, sz=0.62):
-    bpy.ops.mesh.primitive_ico_sphere_add(radius=1.0, subdivisions=2, location=(0, 0, 0))
+def rock(mat, seed, sx=1.0, sy=1.0, sz=0.62, loc=(0, 0, 0)):
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=1.0, subdivisions=2, location=loc)
     obj = bpy.context.active_object
     rng = random.Random(seed)
     for v in obj.data.vertices:
@@ -126,6 +126,14 @@ def rock(mat, seed, sx=1.0, sy=1.0, sz=0.62):
     obj.data.materials.clear()
     obj.data.materials.append(mat)
     return obj
+
+
+def rock_stack(mat):
+    """Desert formation: three boulders balanced on top of each other."""
+    base = rock(mat, seed=11, sx=1.15, sy=0.95, sz=0.62, loc=(0, 0, 0.55))
+    mid = rock(mat, seed=23, sx=0.72, sy=0.68, sz=0.58, loc=(0.14, 0.05, 1.5))
+    top = rock(mat, seed=37, sx=0.42, sy=0.40, sz=0.40, loc=(-0.08, -0.02, 2.3))
+    return join([base, mid, top], mat)
 
 
 def bush(mat):
@@ -152,14 +160,18 @@ def frame_and_render(objs, name):
             wc = o.matrix_world @ Vector(c)
             mins = Vector(map(min, mins, wc))
             maxs = Vector(map(max, maxs, wc))
-    center = (mins + maxs) / 2
     span = max(maxs.z - mins.z, maxs.x - mins.x, maxs.y - mins.y)
     cam_data.ortho_scale = span * 1.24
+    # bottom-anchor: the object's feet sit ~3% above the canvas bottom, so
+    # CSS `bottom` placement grounds it instead of leaving it floating in a
+    # centered transparent canvas
+    target = Vector(((mins.x + maxs.x) / 2, (mins.y + maxs.y) / 2,
+                     mins.z + (maxs.z - mins.z) / 2 + 0.03 * span * 1.24))
     dist = span * 3
     ang, elev = math.radians(25), math.radians(6)
-    cam.location = (center.x + dist * math.sin(ang), center.y - dist * math.cos(ang),
-                    center.z + dist * math.sin(elev))
-    cam.rotation_euler = (center - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
+    cam.location = (target.x + dist * math.sin(ang), target.y - dist * math.cos(ang),
+                    target.z + dist * math.sin(elev))
+    cam.rotation_euler = (target - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
     scene.render.filepath = os.path.join(OUT, f'{name}.png')
     bpy.ops.render.render(write_still=True)
     print('OK', name)
@@ -184,14 +196,10 @@ clear_objects()
 o = cactus(mat_green, 1.1, [])
 frame_and_render([o], 'desert-cactus-baby')
 
-# rock clusters / boulders
+# desert rock formation: three balanced boulders
 clear_objects()
-o = rock(mat_rock, seed=11, sx=1.15, sy=0.85, sz=0.6)
-frame_and_render([o], 'desert-rock-a')
-
-clear_objects()
-o = rock(mat_rock, seed=29, sx=0.8, sy=0.9, sz=0.75)
-frame_and_render([o], 'desert-rock-b')
+o = rock_stack(mat_rock)
+frame_and_render([o], 'desert-rock-stack')
 
 # dry brush
 clear_objects()

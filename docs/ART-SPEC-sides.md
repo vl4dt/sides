@@ -108,9 +108,10 @@ citizens (`*-b`/`*-c`/`*-d`) get idle/victory/flex/trick/defeat/guard.
 - `AftermathScene`: **night desert** — indigo sky with stars, moon and distant
   mesa silhouettes over a sand-colored ground plane that splits into two
   **camp territories** (ember-tinted left / tide-tinted right) divided by an
-  ink crack; Freestyle-inked **desert props** (saguaro cacti, boulders, dry
-  brush — `pipeline/render/render-props.py`, committed under
-  `assets/kenney/desert/`) stand on the horizon behind the crowd. Kenney
+  ink crack; Freestyle-inked **desert props** (saguaro cacti, a stacked-rock
+  desert formation, dry brush — `pipeline/render/render-props.py`, committed
+  under `assets/kenney/desert/`, bottom-anchored) stand on the horizon at the
+  scene's outer margins, clear of the champions' head zones. Kenney
   Mini Arena **scenery props** (see §3.8) stage the
   story: the winner's 3D banner stands at its outer edge, the trophy marks the
   winner's inner edge, the loser's banner lies **toppled** inside its field
