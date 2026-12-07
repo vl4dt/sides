@@ -13,6 +13,9 @@ type WarMeterProps = {
   warB: number;
   nameA?: string;
   nameB?: string;
+  /** The viewer's camp — its label chip wears a gold YOU sticker so the
+   *  legend doubles as the "where did I vote" marker. */
+  myCamp?: 'A' | 'B' | null | undefined;
   compact?: boolean;
 };
 
@@ -25,7 +28,21 @@ const chip = (bg: string): CSSProperties => ({
   boxShadow: `2px 2px 0 ${PALETTE.outline}`,
 });
 
-export const WarMeter = ({ warA, warB, nameA, nameB, compact }: WarMeterProps) => {
+/** Tiny paper sticker tagging the viewer's own camp chip. */
+const YOU_TAG = (
+  <span
+    className="rounded px-1 text-[8px] font-black leading-snug"
+    style={{
+      background: PALETTE.paper,
+      color: PALETTE.outline,
+      border: `1.5px solid ${PALETTE.outline}`,
+    }}
+  >
+    YOU
+  </span>
+);
+
+export const WarMeter = ({ warA, warB, nameA, nameB, myCamp, compact }: WarMeterProps) => {
   const total = warA + warB;
   const shareA = total === 0 ? 50 : Math.round((warA / total) * 100);
   const shareB = 100 - shareA;
@@ -36,10 +53,12 @@ export const WarMeter = ({ warA, warB, nameA, nameB, compact }: WarMeterProps) =
       {!compact && (
         <div className="flex justify-between text-sm font-black tracking-wide mb-1.5">
           <span style={chip(a.base)} className="inline-flex items-center gap-1.5">
+            {myCamp === 'A' && YOU_TAG}
             <KenneyIcon src={fireUrl} size={13} color={PALETTE.onBright} />
             {nameA ?? 'EMBER'} · {String(warA)}
           </span>
           <span style={chip(b.base)} className="inline-flex items-center gap-1.5">
+            {myCamp === 'B' && YOU_TAG}
             <KenneyIcon src={dropUrl} size={13} color={PALETTE.onBright} />
             {nameB ?? 'TIDE'} · {String(warB)}
           </span>

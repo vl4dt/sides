@@ -123,8 +123,20 @@ const Figure = ({
   </div>
 );
 
-/** Territory label chip — makes each half of the field instantly readable. */
-const CampChip = ({ camp, side, name }: { camp: CampId; side: 'left' | 'right'; name?: string | undefined }) => (
+/** Territory label chip — makes each half of the field instantly readable.
+ *  The viewer's own half wears a gold YOU sticker, so "which side am I on"
+ *  never depends on reading the name. */
+const CampChip = ({
+  camp,
+  side,
+  name,
+  mine,
+}: {
+  camp: CampId;
+  side: 'left' | 'right';
+  name?: string | undefined;
+  mine?: boolean | undefined;
+}) => (
   <div
     className="absolute bottom-[2.5%] flex items-center gap-1 rounded-md px-2 py-px text-[10px] font-black tracking-widest"
     style={{
@@ -135,6 +147,18 @@ const CampChip = ({ camp, side, name }: { camp: CampId; side: 'left' | 'right'; 
       boxShadow: `2px 2px 0 ${PALETTE.outline}`,
     }}
   >
+    {mine && (
+      <span
+        className="rounded px-1 text-[8px] font-black leading-snug tracking-normal"
+        style={{
+          background: PALETTE.paper,
+          color: PALETTE.outline,
+          border: `1.5px solid ${PALETTE.outline}`,
+        }}
+      >
+        YOU
+      </span>
+    )}
     {side === 'left' ? (
       <KenneyIcon src={fireUrl} size={11} color={PALETTE.onBright} />
     ) : (
@@ -399,9 +423,9 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
       {half('A', 'left')}
       {half('B', 'right')}
 
-      {/* territory labels — the day's camp names */}
-      <CampChip camp="A" side="left" name={nameA} />
-      <CampChip camp="B" side="right" name={nameB} />
+      {/* territory labels — the day's camp names, mine sticker-tagged */}
+      <CampChip camp="A" side="left" name={nameA} mine={myCamp === 'A'} />
+      <CampChip camp="B" side="right" name={nameB} mine={myCamp === 'B'} />
 
       {/* the result board: big word = the camp war (viewer's side),
           caption = the personal duel, fight card = the two duelists */}

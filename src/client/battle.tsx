@@ -8,11 +8,9 @@ import { asBattlePostData } from '../shared/postdata';
 import { WarMeter } from './components/WarMeter';
 import { KenneyIcon } from './components/KenneyIcon';
 import fireUrl from './assets/kenney/icons/fire.png';
-import dropUrl from './assets/kenney/icons/drop.png';
 import awardUrl from './assets/kenney/icons/award.png';
 import swordUrl from './assets/kenney/icons/sword.png';
 import flagSquareUrl from './assets/kenney/icons/flag-square.png';
-import handUrl from './assets/kenney/icons/hand.png';
 import { ArenaScene } from './components/scene/ArenaScene';
 import { AftermathScene } from './components/scene/AftermathScene';
 import { fetchState } from './lib/api';
@@ -137,48 +135,10 @@ export const BattleInline = () => {
       </div>
 
       <div className="flex flex-col gap-2 px-4 pt-2">
-        <p className="text-center text-base font-black" style={{ color: PALETTE.paper }}>
-          <span
-            style={
-              myCamp === 'A'
-                ? { color: CAMP_COLORS.A.bright, textShadow: `2px 2px 0 ${PALETTE.outline}` }
-                : undefined
-            }
-          >
-            <span className="inline-flex items-center gap-1 align-middle">
-              <KenneyIcon src={fireUrl} size={14} color={CAMP_COLORS.A.bright} />
-              {data.nameA}
-            </span>{' '}
-          </span>{' '}
-          <span className="font-black" style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}>
-            VS
-          </span>{' '}
-          <span
-            style={
-              myCamp === 'B'
-                ? { color: CAMP_COLORS.B.bright, textShadow: `2px 2px 0 ${PALETTE.outline}` }
-                : undefined
-            }
-          >
-            {data.nameB}
-            <span className="inline-flex items-center align-middle ml-1">
-              <KenneyIcon src={dropUrl} size={14} color={CAMP_COLORS.B.bright} />
-            </span>{' '}
-          </span>{' '}
-          <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
-            {String(data.sizeA)} v {String(data.sizeB)}
-          </span>
-        </p>
-        {myCamp !== null && (
-          <p
-            className="-mt-1 flex items-center justify-center gap-1.5 text-center text-[11px] font-black tracking-wide"
-            style={{ color: CAMP_COLORS[myCamp].bright }}
-          >
-            <KenneyIcon src={handUrl} size={12} color={CAMP_COLORS[myCamp].bright} />
-            you voted for {myCamp === 'A' ? data.nameA : data.nameB}
-          </p>
-        )}
-        <WarMeter warA={data.warA} warB={data.warB} nameA={data.nameA} nameB={data.nameB} />
+        {/* The matchup lives in exactly two places from here on: the scene's
+            territory chips and the war-meter legend (which tags the viewer's
+            own camp with a YOU sticker) — no repeated name rows. */}
+        <WarMeter warA={data.warA} warB={data.warB} nameA={data.nameA} nameB={data.nameB} myCamp={myCamp} />
         {data.majority !== undefined && (
           <p
             className="text-center text-[11px] font-black tracking-wide"

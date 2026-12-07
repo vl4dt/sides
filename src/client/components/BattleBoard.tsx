@@ -21,6 +21,7 @@ import shieldUrl from '../assets/kenney/icons/shield.png';
 import skullUrl from '../assets/kenney/icons/skull.png';
 import characterUrl from '../assets/kenney/icons/character.png';
 import hourglassUrl from '../assets/kenney/icons/hourglass.png';
+import handUrl from '../assets/kenney/icons/hand.png';
 import starUrl from '../assets/kenney/ui/star.png';
 import { useCardReaction } from '../lib/reaction';
 import { useBattleMusic, useDuelSfx, useSoundPrefs } from '../lib/sound';
@@ -225,9 +226,14 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
             boxShadow: `2px 2px 0 ${PALETTE.outline}`,
           }}
         >
-          {view.myCamp === null
-            ? 'SIDELINED'
-            : (view.myCamp === 'A' ? nameA : nameB)}
+          {view.myCamp === null ? (
+            'SIDELINED'
+          ) : (
+            <span className="inline-flex items-center gap-1.5">
+              <KenneyIcon src={handUrl} size={12} color={PALETTE.onBright} />
+              YOUR CAMP
+            </span>
+          )}
         </span>
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold" style={{ color: PALETTE.muted }}>
@@ -237,7 +243,7 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
         </div>
       </div>
 
-      <WarMeter warA={view.warA} warB={view.warB} nameA={nameA} nameB={nameB} />
+      <WarMeter warA={view.warA} warB={view.warB} nameA={nameA} nameB={nameB} myCamp={view.myCamp} />
 
       {view.phase === 'BATTLE' && (
         <>
