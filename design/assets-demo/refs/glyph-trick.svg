@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<title>glyph TRICK</title>
+  <rect x="22" y="26" width="84" height="66" rx="22" fill="#F2E8D5"/>
+  <ellipse cx="48" cy="54" rx="10" ry="7" fill="#241E1B"/>
+  <ellipse cx="80" cy="54" rx="10" ry="7" fill="#241E1B"/>
+  <path d="M46 72 q18 16 36 0" fill="none" stroke="#241E1B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M30 26 q6 -14 18 -12 M98 26 q-6 -14 -18 -12" fill="none" stroke="#C89B5A" stroke-width="7" stroke-linecap="round"/>
+</svg>

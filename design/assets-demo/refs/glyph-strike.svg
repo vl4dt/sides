@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<title>glyph STRIKE</title>
+  <polygon points="64,8 78,34 78,82 64,96 50,82 50,34" fill="#F2E8D5"/>
+  <rect x="34" y="82" width="60" height="12" rx="6" fill="#C89B5A"/>
+  <rect x="58" y="94" width="12" height="24" rx="6" fill="#C89B5A"/>
+</svg>

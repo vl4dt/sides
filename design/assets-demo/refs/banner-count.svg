@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 250" width="750" height="250">
+<title>THE COUNT banner</title>
+  <rect x="6" y="6" width="738" height="238" rx="20" fill="#171310" stroke="#C0293E" stroke-width="8"/>
+  <text x="375" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="64" letter-spacing="14" fill="#F2E8D5">THE COUNT</text>
+  <text x="375" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="22" letter-spacing="6" fill="#E4D6BC">SIDES · DAILY POLL · DAILY WAR</text>
+</svg>

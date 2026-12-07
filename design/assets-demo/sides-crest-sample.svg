@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>SIDES faction crest sample - The Mug Side</title>
+  <circle cx="256" cy="256" r="238" fill="#241E1B"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#C0293E" stroke-width="12"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#F2E8D5" stroke-width="3" stroke-dasharray="2 10"/>
+  <ellipse cx="323.0" cy="71.8" rx="21" ry="9" fill="#8E1F30" transform="rotate(290 323.0 71.8)"/>
+  <ellipse cx="354.0" cy="86.3" rx="21" ry="9" fill="#C0293E" transform="rotate(300 354.0 86.3)"/>
+  <ellipse cx="382.0" cy="105.9" rx="21" ry="9" fill="#8E1F30" transform="rotate(310 382.0 105.9)"/>
+  <ellipse cx="406.1" cy="130.0" rx="21" ry="9" fill="#C0293E" transform="rotate(320 406.1 130.0)"/>
+  <ellipse cx="425.7" cy="158.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(330 425.7 158.0)"/>
+  <ellipse cx="440.2" cy="189.0" rx="21" ry="9" fill="#C0293E" transform="rotate(340 440.2 189.0)"/>
+  <ellipse cx="449.0" cy="222.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(350 449.0 222.0)"/>
+  <ellipse cx="452.0" cy="256.0" rx="21" ry="9" fill="#C0293E" transform="rotate(360 452.0 256.0)"/>
+  <ellipse cx="449.0" cy="290.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(370 449.0 290.0)"/>
+  <ellipse cx="440.2" cy="323.0" rx="21" ry="9" fill="#C0293E" transform="rotate(380 440.2 323.0)"/>
+  <ellipse cx="425.7" cy="354.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(390 425.7 354.0)"/>
+  <ellipse cx="406.1" cy="382.0" rx="21" ry="9" fill="#C0293E" transform="rotate(400 406.1 382.0)"/>
+  <ellipse cx="382.0" cy="406.1" rx="21" ry="9" fill="#8E1F30" transform="rotate(410 382.0 406.1)"/>
+  <ellipse cx="354.0" cy="425.7" rx="21" ry="9" fill="#C0293E" transform="rotate(420 354.0 425.7)"/>
+  <ellipse cx="323.0" cy="440.2" rx="21" ry="9" fill="#8E1F30" transform="rotate(430 323.0 440.2)"/>
+  <ellipse cx="290.0" cy="449.0" rx="21" ry="9" fill="#C0293E" transform="rotate(440 290.0 449.0)"/>
+  <ellipse cx="256.0" cy="452.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(450 256.0 452.0)"/>
+  <ellipse cx="222.0" cy="449.0" rx="21" ry="9" fill="#C0293E" transform="rotate(460 222.0 449.0)"/>
+  <ellipse cx="189.0" cy="440.2" rx="21" ry="9" fill="#8E1F30" transform="rotate(470 189.0 440.2)"/>
+  <ellipse cx="158.0" cy="425.7" rx="21" ry="9" fill="#C0293E" transform="rotate(480 158.0 425.7)"/>
+  <ellipse cx="130.0" cy="406.1" rx="21" ry="9" fill="#8E1F30" transform="rotate(490 130.0 406.1)"/>
+  <ellipse cx="105.9" cy="382.0" rx="21" ry="9" fill="#C0293E" transform="rotate(500 105.9 382.0)"/>
+  <ellipse cx="86.3" cy="354.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(510 86.3 354.0)"/>
+  <ellipse cx="71.8" cy="323.0" rx="21" ry="9" fill="#C0293E" transform="rotate(520 71.8 323.0)"/>
+  <ellipse cx="63.0" cy="290.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(530 63.0 290.0)"/>
+  <ellipse cx="60.0" cy="256.0" rx="21" ry="9" fill="#C0293E" transform="rotate(540 60.0 256.0)"/>
+  <ellipse cx="63.0" cy="222.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(550 63.0 222.0)"/>
+  <ellipse cx="71.8" cy="189.0" rx="21" ry="9" fill="#C0293E" transform="rotate(560 71.8 189.0)"/>
+  <ellipse cx="86.3" cy="158.0" rx="21" ry="9" fill="#8E1F30" transform="rotate(570 86.3 158.0)"/>
+  <ellipse cx="105.9" cy="130.0" rx="21" ry="9" fill="#C0293E" transform="rotate(580 105.9 130.0)"/>
+  <ellipse cx="130.0" cy="105.9" rx="21" ry="9" fill="#8E1F30" transform="rotate(590 130.0 105.9)"/>
+  <ellipse cx="158.0" cy="86.3" rx="21" ry="9" fill="#C0293E" transform="rotate(600 158.0 86.3)"/>
+  <ellipse cx="189.0" cy="71.8" rx="21" ry="9" fill="#8E1F30" transform="rotate(610 189.0 71.8)"/>
+  <g transform="rotate(-38 256 300)">
+    <rect x="248" y="170" width="16" height="180" rx="8" fill="#C89B5A"/>
+    <ellipse cx="256" cy="366" rx="30" ry="40" fill="#C89B5A"/>
+  </g>
+  <rect x="196" y="238" width="118" height="140" rx="16" fill="#F2E8D5"/>
+  <path d="M314 268 h26 a34 34 0 0 1 0 68 h-26" fill="none" stroke="#F2E8D5" stroke-width="16"/>
+  <rect x="196" y="238" width="118" height="14" rx="7" fill="#E4D6BC"/>
+  <circle cx="216" cy="236" r="16" fill="#FFF8EE"/>
+  <circle cx="244" cy="228" r="20" fill="#FFF8EE"/>
+  <circle cx="276" cy="230" r="18" fill="#FFF8EE"/>
+  <circle cx="302" cy="238" r="14" fill="#FFF8EE"/>
+  <polyline points="238,250 252,284 240,310 262,340 252,372" fill="none" stroke="#C0293E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

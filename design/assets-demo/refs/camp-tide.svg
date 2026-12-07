@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>SIDES camp sigil - Tide</title>
+  <circle cx="256" cy="256" r="238" fill="#241E1B"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#1F8A99" stroke-width="12"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#F2E8D5" stroke-width="3" stroke-dasharray="2 10"/>
+  <ellipse cx="323.0" cy="71.8" rx="21" ry="9" fill="#155E6B" transform="rotate(290 323.0 71.8)"/>
+  <ellipse cx="354.0" cy="86.3" rx="21" ry="9" fill="#1F8A99" transform="rotate(300 354.0 86.3)"/>
+  <ellipse cx="382.0" cy="105.9" rx="21" ry="9" fill="#155E6B" transform="rotate(310 382.0 105.9)"/>
+  <ellipse cx="406.1" cy="130.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(320 406.1 130.0)"/>
+  <ellipse cx="425.7" cy="158.0" rx="21" ry="9" fill="#155E6B" transform="rotate(330 425.7 158.0)"/>
+  <ellipse cx="440.2" cy="189.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(340 440.2 189.0)"/>
+  <ellipse cx="449.0" cy="222.0" rx="21" ry="9" fill="#155E6B" transform="rotate(350 449.0 222.0)"/>
+  <ellipse cx="452.0" cy="256.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(360 452.0 256.0)"/>
+  <ellipse cx="449.0" cy="290.0" rx="21" ry="9" fill="#155E6B" transform="rotate(370 449.0 290.0)"/>
+  <ellipse cx="440.2" cy="323.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(380 440.2 323.0)"/>
+  <ellipse cx="425.7" cy="354.0" rx="21" ry="9" fill="#155E6B" transform="rotate(390 425.7 354.0)"/>
+  <ellipse cx="406.1" cy="382.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(400 406.1 382.0)"/>
+  <ellipse cx="382.0" cy="406.1" rx="21" ry="9" fill="#155E6B" transform="rotate(410 382.0 406.1)"/>
+  <ellipse cx="354.0" cy="425.7" rx="21" ry="9" fill="#1F8A99" transform="rotate(420 354.0 425.7)"/>
+  <ellipse cx="323.0" cy="440.2" rx="21" ry="9" fill="#155E6B" transform="rotate(430 323.0 440.2)"/>
+  <ellipse cx="290.0" cy="449.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(440 290.0 449.0)"/>
+  <ellipse cx="256.0" cy="452.0" rx="21" ry="9" fill="#155E6B" transform="rotate(450 256.0 452.0)"/>
+  <ellipse cx="222.0" cy="449.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(460 222.0 449.0)"/>
+  <ellipse cx="189.0" cy="440.2" rx="21" ry="9" fill="#155E6B" transform="rotate(470 189.0 440.2)"/>
+  <ellipse cx="158.0" cy="425.7" rx="21" ry="9" fill="#1F8A99" transform="rotate(480 158.0 425.7)"/>
+  <ellipse cx="130.0" cy="406.1" rx="21" ry="9" fill="#155E6B" transform="rotate(490 130.0 406.1)"/>
+  <ellipse cx="105.9" cy="382.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(500 105.9 382.0)"/>
+  <ellipse cx="86.3" cy="354.0" rx="21" ry="9" fill="#155E6B" transform="rotate(510 86.3 354.0)"/>
+  <ellipse cx="71.8" cy="323.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(520 71.8 323.0)"/>
+  <ellipse cx="63.0" cy="290.0" rx="21" ry="9" fill="#155E6B" transform="rotate(530 63.0 290.0)"/>
+  <ellipse cx="60.0" cy="256.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(540 60.0 256.0)"/>
+  <ellipse cx="63.0" cy="222.0" rx="21" ry="9" fill="#155E6B" transform="rotate(550 63.0 222.0)"/>
+  <ellipse cx="71.8" cy="189.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(560 71.8 189.0)"/>
+  <ellipse cx="86.3" cy="158.0" rx="21" ry="9" fill="#155E6B" transform="rotate(570 86.3 158.0)"/>
+  <ellipse cx="105.9" cy="130.0" rx="21" ry="9" fill="#1F8A99" transform="rotate(580 105.9 130.0)"/>
+  <ellipse cx="130.0" cy="105.9" rx="21" ry="9" fill="#155E6B" transform="rotate(590 130.0 105.9)"/>
+  <ellipse cx="158.0" cy="86.3" rx="21" ry="9" fill="#1F8A99" transform="rotate(600 158.0 86.3)"/>
+  <ellipse cx="189.0" cy="71.8" rx="21" ry="9" fill="#155E6B" transform="rotate(610 189.0 71.8)"/>
+  <path d="M140 336 q29 -20 58 0 t58 0 t58 0 t58 0" fill="none" stroke="#1F8A99" stroke-width="14" stroke-linecap="round"/>
+  <path d="M156 368 q29 -20 58 0 t58 0 t58 0 t42 0" fill="none" stroke="#155E6B" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="292,150 232,286 266,286 236,384 322,254 284,254 322,150" fill="#F2E8D5" stroke="#171310" stroke-width="6" stroke-linejoin="round"/>
+</svg>
