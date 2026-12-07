@@ -1,1 +1,111 @@
 @import 'tailwindcss';
+
+/* Devvit inline webviews can be sized taller than their content, so the
+   default white page would show through. Fill the viewport with the arena. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(110% 80% at 10% -10%, rgba(255, 107, 53, 0.28) 0%, rgba(255, 107, 53, 0) 55%),
+    radial-gradient(110% 80% at 90% -10%, rgba(18, 194, 176, 0.26) 0%, rgba(18, 194, 176, 0) 55%),
+    linear-gradient(180deg, #312368 0%, #241b4d 100%);
+  background-attachment: fixed;
+}
+
+/* --- Game juice (cartoon, never neon) --------------------------------- */
+
+/* Jelly bounce for "YOUR TURN" stickers — scale + wobble, no glow. */
+@keyframes juiceBounce {
+  0%,
+  100% {
+    transform: scale(1) rotate(-1deg);
+  }
+  50% {
+    transform: scale(1.07) rotate(1.5deg);
+  }
+}
+.juice-bounce {
+  animation: juiceBounce 1.1s ease-in-out infinite;
+}
+
+/* Soft floating bob for the playable hand. */
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.float-bob {
+  animation: floatBob 2.4s ease-in-out infinite;
+}
+
+/* Slow sheen sweeping across the war meter fill. */
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+  animation: sheen 3.2s ease-in-out infinite;
+}
+
+/* Springy pop-in for freshly revealed content (resolved banner, count). */
+@keyframes popIn {
+  0% {
+    transform: scale(0.7) rotate(-2deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06) rotate(0.5deg);
+  }
+  85% {
+    transform: scale(0.98) rotate(0deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+.pop-in {
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Outer arena scroller: stays scrollable on small screens but never shows
+   a scrollbar — the themed .log-scroll is the only visible scrollbar. */
+.arena-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.arena-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chunky, themed scrollbars for the battle log. */
+.log-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.log-scroll::-webkit-scrollbar-track {
+  background: #2a1f57;
+  border-radius: 4px;
+}
+.log-scroll::-webkit-scrollbar-thumb {
+  background: #6a5ab0;
+  border-radius: 4px;
+  border: 2px solid #2a1f57;
+}

@@ -1,15 +1,26 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "<% name %>",
+  "name": "sides-daily",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
       "default": {
-        "inline": true,
-        "entry": "splash.html"
+        "entry": "poll.html",
+        "height": "short"
       },
-      "game": {
-        "entry": "game.html"
+      "poll": {
+        "entry": "poll.html",
+        "height": "short"
+      },
+      "pollExpanded": {
+        "entry": "poll-expanded.html"
+      },
+      "battle": {
+        "entry": "battle.html",
+        "height": "short"
+      },
+      "battleExpanded": {
+        "entry": "battle-expanded.html"
       }
     }
   },
@@ -20,26 +31,58 @@
   "menu": {
     "items": [
       {
-        "label": "Create a new post",
-        "description": "<% name %>",
+        "label": "SIDES: Open tomorrow's poll",
+        "description": "Publish the poll post now (playtest tool)",
         "location": "subreddit",
         "forUserType": "moderator",
-        "endpoint": "/internal/menu/post-create"
+        "endpoint": "/internal/menu/open-poll"
       },
       {
-        "label": "Example form",
-        "description": "Show a simple form",
+        "label": "SIDES: Run The Count",
+        "description": "Tally votes and open today's duels now (playtest tool)",
         "location": "subreddit",
         "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
+        "endpoint": "/internal/menu/run-count"
+      },
+      {
+        "label": "SIDES: Count the open poll",
+        "description": "Count the most recent open, uncounted poll now (playtest tool)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/count-open"
+      },
+      {
+        "label": "SIDES: Resolve the open day",
+        "description": "Settle the most recent unfinished battle day now (playtest tool)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/resolve-open"
+      },
+      {
+        "label": "SIDES: Resolve & publish",
+        "description": "Resolve today's duels and open tomorrow's poll (playtest tool)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/run-resolve"
       }
     ]
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
+  "scheduler": {
+    "tasks": {
+      "count": {
+        "endpoint": "/internal/scheduler/count",
+        "cron": "0 9 * * *"
+      },
+      "resolveAndPublish": {
+        "endpoint": "/internal/scheduler/resolve-and-publish",
+        "cron": "0 21 * * *"
+      }
+    }
   },
   "triggers": {
-    "onAppInstall": "/internal/triggers/on-app-install"
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-catch-up",
+    "onCommentSubmit": "/internal/triggers/on-catch-up"
   },
   "scripts": {
     "dev": "vite build --watch",

@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "<% name %>",
+  "name": "sides-daily",
   "version": "0.0.0",
   "license": "BSD-3-Clause",
   "type": "module",
@@ -19,6 +19,7 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
+    "@devvit/shared-types": "0.15.4",
     "@devvit/start": "0.15.4",
     "@devvit/web": "0.15.4",
     "@hono/node-server": "2.1.6",
