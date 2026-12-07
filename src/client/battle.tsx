@@ -3,12 +3,13 @@ import './index.css';
 import { context, requestExpandedMode } from '@devvit/web/client';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { BattlePostData } from '../shared/game';
+import type { BattlePostData, LogEntry } from '../shared/game';
 import { asBattlePostData } from '../shared/postdata';
 import { WarMeter } from './components/WarMeter';
 import { ArenaScene } from './components/scene/ArenaScene';
 import { AftermathScene } from './components/scene/AftermathScene';
 import { fetchState } from './lib/api';
+import { useCardReaction } from './lib/reaction';
 import { onStateChanged } from './lib/sync';
 import { ARENA_BG, CAMP_COLORS, PALETTE, dateLabel } from './lib/view';
 
@@ -24,6 +25,8 @@ export const BattleInline = () => {
   /** The live view can be RESOLVED before the post's embedded data is
    *  refreshed (lazy settlement), so trust it once it says so. */
   const [settledLive, setSettledLive] = useState(false);
+  const [log, setLog] = useState<LogEntry[] | null>(null);
+  const reaction = useCardReaction(log);
 
   useEffect(() => {
     if (postData === null) {
@@ -39,6 +42,7 @@ export const BattleInline = () => {
         setTrophies(res.view.trophies);
         setStreak(res.view.streak);
         setWinner(res.view.winner);
+        setLog(res.view.log);
         if (res.view.phase === 'RESOLVED') {
           setSettledLive(true);
         }
@@ -83,6 +87,8 @@ export const BattleInline = () => {
             enemyIsBot={enemyIsBot}
             yourTurn={myTurn}
             height="100%"
+            leftPose={reaction.leftPose}
+            rightPose={reaction.rightPose}
           />
         )}
         {/* header strip over the scene */}

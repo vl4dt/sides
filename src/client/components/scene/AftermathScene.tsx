@@ -9,7 +9,7 @@
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
-import { CAMP_ROSTER, type SpriteChar } from './cast';
+import { CAMP_ROSTER, type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
 import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
@@ -32,27 +32,29 @@ const Banner = ({ camp }: { camp: CampId }) => {
   );
 };
 
-/** Victory field — the camp roster in mixed celebration poses, arms up. */
-const Winners = ({ camp, flipped }: { camp: CampId; flipped: boolean }) => {
+/**
+ * Victory field — the camp roster celebrating: three different characters in
+ * three different poses, all at the same scale, all facing the scene centre.
+ * Figures are sized by WIDTH (a share of the field box) so they can never
+ * overflow the field horizontally, whatever the scene's aspect ratio.
+ */
+const Winners = ({ camp }: { camp: CampId }) => {
   const roster = CAMP_ROSTER[camp];
-  const lineup: Array<{ char: (typeof roster)[number]; pose: 'flex' | 'victory'; h: number }> = [
-    { char: roster[1], pose: 'flex', h: 0.82 },
-    { char: roster[0], pose: 'victory', h: 1 },
-    { char: roster[2], pose: 'flex', h: 0.82 },
+  const lineup: Array<{ char: SpriteChar; pose: SpritePose }> = [
+    { char: roster[1], pose: 'flex' },
+    { char: roster[0], pose: 'victory' },
+    { char: roster[2], pose: 'trick' },
   ];
+  const facing = camp === 'A' ? 1 : -1;
   return (
-    <div className="absolute inset-0 flex items-end justify-center gap-[3%]">
+    <div className="absolute inset-0 flex items-end justify-center gap-[2%]">
       {lineup.map((f, i) => (
-        <div
-          key={i}
-          className="h-full"
-          style={{ height: `${f.h * 100}%`, aspectRatio: '1' }}
-        >
+        <div key={i} className="aspect-square" style={{ width: '31%' }}>
           <SpriteFigure
             char={f.char}
             pose={f.pose}
-            facing={flipped ? -1 : 1}
-            bobDelay={`${i * 0.4}s`}
+            facing={facing}
+            bobDelay={`${String(i * 0.4)}s`}
           />
         </div>
       ))}
@@ -60,30 +62,31 @@ const Winners = ({ camp, flipped }: { camp: CampId; flipped: boolean }) => {
   );
 };
 
-/** The lost camp: a fallen survivor, their fallen champion, one cowering citizen. */
+/**
+ * The lost camp: a fallen rank, a cowering citizen, and the camp's own
+ * champion caught mid-stagger — three different characters, three different
+ * poses, none repeated. Width-sized like the winners so nothing clips.
+ */
 const Losers = ({ camp }: { camp: CampId }) => {
   const roster = CAMP_ROSTER[camp];
   const loser: SpriteChar = camp === 'A' ? 'loser-a' : 'loser-b';
-  const champ = roster[0];
+  const facing = camp === 'A' ? 1 : -1;
   return (
     <div className="absolute inset-0">
-      {/* fallen rank, heads toward the center line */}
-      <div className="absolute bottom-0 left-0" style={{ height: '46%', aspectRatio: '1' }}>
-        <SpriteFigure char={loser} pose="defeat" facing={camp === 'B' ? -1 : 1} still />
+      {/* fallen rank, head toward the center line */}
+      <div className="absolute bottom-0 left-0 aspect-square" style={{ width: '34%' }}>
+        <SpriteFigure char={loser} pose="defeat" facing={facing} still />
       </div>
+      {/* one cowering citizen, hunched low in the middle */}
       <div
-        className="absolute bottom-[8%] right-0"
-        style={{ height: '40%', aspectRatio: '1', marginLeft: 'auto' }}
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 aspect-square"
+        style={{ width: '44%', opacity: 0.92 }}
       >
-        {/* the camp's own champion, down for the count */}
-        <SpriteFigure char={champ} pose="defeat" facing={camp === 'B' ? 1 : -1} still />
+        <SpriteFigure char={roster[1]} pose="guard" facing={facing} still />
       </div>
-      {/* one cowering citizen, hunched low */}
-      <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2"
-        style={{ height: '58%', aspectRatio: '1', opacity: 0.92 }}
-      >
-        <SpriteFigure char={roster[1]} pose="guard" facing={camp === 'B' ? -1 : 1} still />
+      {/* the camp's own champion, going down */}
+      <div className="absolute bottom-0 right-0 aspect-square" style={{ width: '32%' }}>
+        <SpriteFigure char={roster[0]} pose="stagger" facing={facing} still />
       </div>
     </div>
   );
@@ -153,10 +156,10 @@ export const AftermathScene = ({ winnerCamp, personal, height = 150 }: Aftermath
 
       {/* the field */}
       <div className="absolute" style={{ left: '13%', width: '31%', bottom: '8%', height: '64%' }}>
-        {aWon ? <Winners camp="A" flipped={false} /> : <Losers camp="A" />}
+        {aWon ? <Winners camp="A" /> : <Losers camp="A" />}
       </div>
       <div className="absolute" style={{ right: '13%', width: '31%', bottom: '8%', height: '64%' }}>
-        {bWon ? <Winners camp="B" flipped /> : <Losers camp="B" />}
+        {bWon ? <Winners camp="B" /> : <Losers camp="B" />}
       </div>
 
       {/* tie marker — both fields smolder */}

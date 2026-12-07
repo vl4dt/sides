@@ -9,7 +9,7 @@
 import type { CampId } from '../../../shared/game';
 import { CAMP_COLORS, PALETTE } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
-import { type SpriteChar } from './cast';
+import { type SpriteChar, type SpritePose } from './cast';
 
 type ArenaSceneProps = {
   myCamp: CampId | null;
@@ -17,6 +17,9 @@ type ArenaSceneProps = {
   yourTurn: boolean;
   /** Rendered height of the scene in px (or '100%' to fill the parent). */
   height?: number | string;
+  /** Transient card-play poses (see useCardReaction); default to idle. */
+  leftPose?: SpritePose | undefined;
+  rightPose?: SpritePose | undefined;
 };
 
 /** Standing torch: bowl, flickering two-layer flame, warm glow. viewBox 28x100. */
@@ -126,12 +129,14 @@ const Fighter = ({
   leftPct,
   char,
   facing,
+  pose,
   glow,
   bobDelay,
 }: {
   leftPct: string;
   char: SpriteChar;
   facing: 1 | -1;
+  pose: SpritePose;
   glow?: boolean | undefined;
   bobDelay?: string | undefined;
 }) => (
@@ -145,11 +150,25 @@ const Fighter = ({
       transform: 'translateX(-50%)',
     }}
   >
-    <SpriteFigure char={char} pose="idle" facing={facing} glow={glow} bobDelay={bobDelay} />
+    <SpriteFigure
+      char={char}
+      pose={pose}
+      facing={facing}
+      glow={glow}
+      bobDelay={bobDelay}
+      still={pose !== 'idle'}
+    />
   </div>
 );
 
-export const ArenaScene = ({ myCamp, enemyIsBot, yourTurn, height = 170 }: ArenaSceneProps) => {
+export const ArenaScene = ({
+  myCamp,
+  enemyIsBot,
+  yourTurn,
+  height = 170,
+  leftPose = 'idle',
+  rightPose = 'idle',
+}: ArenaSceneProps) => {
   // Canonical layout: camp A (Ember) ALWAYS stands left, camp B (Tide) right —
   // matching the war meter and name rows. "You" simply light up on your side,
   // and the Wildling bot holds whichever side the enemy camp occupies.
@@ -267,17 +286,21 @@ export const ArenaScene = ({ myCamp, enemyIsBot, yourTurn, height = 170 }: Arena
         <SparksArt />
       </div>
 
-      {/* fighters — A-side left, B-side right; the bot plays the enemy side */}
+      {/* fighters — A-side left, B-side right; the bot plays the enemy side.
+          facing: sprites render facing screen-left, so the left fighter is
+          mirrored (facing 1) to face the right one, and vice versa. */}
       <Fighter
         leftPct={leftPct}
         char={enemyIsBot && enemyCamp === 'A' ? 'wildling' : 'ember'}
         facing={1}
+        pose={leftPose}
         glow={yourTurn && myCamp === 'A'}
       />
       <Fighter
         leftPct={rightPct}
         char={enemyIsBot && enemyCamp === 'B' ? 'wildling' : 'tide'}
         facing={-1}
+        pose={rightPose}
         bobDelay="1.2s"
         glow={yourTurn && myCamp === 'B'}
       />

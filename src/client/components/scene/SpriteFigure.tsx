@@ -5,11 +5,12 @@
 // Camp champions: ember (A) / tide (B). Rosters: ember-b/c and tide-b/c are
 // the camp's supporting citizens (army ranks, victory fields). Wildling is
 // the green zombie bot; loser-a/b/c are battled survivors for the aftermath.
-// Sprites face screen-right; flip with `facing={-1}` for the right side.
+// Sprites render facing screen-left; `facing={1}` mirrors a figure to face
+// screen-right — use it for everyone standing on the left half of a scene.
 //
 // Pose sets differ per character to keep the bundle lean:
 //   champions + wildling: all 9 poses
-//   roster citizens:      idle, victory, flex, defeat, guard
+//   roster citizens:      idle, victory, flex, trick, defeat, guard
 //   loser survivors:      idle, defeat, stagger, flee, guard
 
 import { type SpriteChar, type SpritePose } from './cast';
@@ -27,11 +28,13 @@ import emberBDefeat from '../../assets/kenney/characters/ember-b-defeat.png';
 import emberBFlex from '../../assets/kenney/characters/ember-b-flex.png';
 import emberBGuard from '../../assets/kenney/characters/ember-b-guard.png';
 import emberBIdle from '../../assets/kenney/characters/ember-b-idle.png';
+import emberBTrick from '../../assets/kenney/characters/ember-b-trick.png';
 import emberBVictory from '../../assets/kenney/characters/ember-b-victory.png';
 import emberCDefeat from '../../assets/kenney/characters/ember-c-defeat.png';
 import emberCFlex from '../../assets/kenney/characters/ember-c-flex.png';
 import emberCGuard from '../../assets/kenney/characters/ember-c-guard.png';
 import emberCIdle from '../../assets/kenney/characters/ember-c-idle.png';
+import emberCTrick from '../../assets/kenney/characters/ember-c-trick.png';
 import emberCVictory from '../../assets/kenney/characters/ember-c-victory.png';
 import tideDefeat from '../../assets/kenney/characters/tide-defeat.png';
 import tideFlex from '../../assets/kenney/characters/tide-flex.png';
@@ -46,11 +49,13 @@ import tideBDefeat from '../../assets/kenney/characters/tide-b-defeat.png';
 import tideBFlex from '../../assets/kenney/characters/tide-b-flex.png';
 import tideBGuard from '../../assets/kenney/characters/tide-b-guard.png';
 import tideBIdle from '../../assets/kenney/characters/tide-b-idle.png';
+import tideBTrick from '../../assets/kenney/characters/tide-b-trick.png';
 import tideBVictory from '../../assets/kenney/characters/tide-b-victory.png';
 import tideCDefeat from '../../assets/kenney/characters/tide-c-defeat.png';
 import tideCFlex from '../../assets/kenney/characters/tide-c-flex.png';
 import tideCGuard from '../../assets/kenney/characters/tide-c-guard.png';
 import tideCIdle from '../../assets/kenney/characters/tide-c-idle.png';
+import tideCTrick from '../../assets/kenney/characters/tide-c-trick.png';
 import tideCVictory from '../../assets/kenney/characters/tide-c-victory.png';
 import wildlingDefeat from '../../assets/kenney/characters/wildling-defeat.png';
 import wildlingFlex from '../../assets/kenney/characters/wildling-flex.png';
@@ -93,6 +98,7 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     idle: emberBIdle,
     victory: emberBVictory,
     flex: emberBFlex,
+    trick: emberBTrick,
     defeat: emberBDefeat,
     guard: emberBGuard,
   },
@@ -100,6 +106,7 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     idle: emberCIdle,
     victory: emberCVictory,
     flex: emberCFlex,
+    trick: emberCTrick,
     defeat: emberCDefeat,
     guard: emberCGuard,
   },
@@ -118,6 +125,7 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     idle: tideBIdle,
     victory: tideBVictory,
     flex: tideBFlex,
+    trick: tideBTrick,
     defeat: tideBDefeat,
     guard: tideBGuard,
   },
@@ -125,6 +133,7 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
     idle: tideCIdle,
     victory: tideCVictory,
     flex: tideCFlex,
+    trick: tideCTrick,
     defeat: tideCDefeat,
     guard: tideCGuard,
   },
@@ -165,7 +174,8 @@ const SPRITES: Record<SpriteChar, Partial<Record<SpritePose, string>>> = {
 type SpriteFigureProps = {
   char: SpriteChar;
   pose: SpritePose;
-  /** 1 = faces right (default), -1 = mirrored to face left. */
+  /** 1 = faces screen-right (the sprite is mirrored), -1 = faces screen-left
+   *  (the sprite's natural render direction). Left-side figures use 1. */
   facing?: 1 | -1 | undefined;
   /** Pulsing gold rim — "it's your turn" indicator. */
   glow?: boolean | undefined;
@@ -202,7 +212,8 @@ export const SpriteFigure = ({
         draggable={false}
         className="h-full w-full object-contain"
         style={{
-          transform: facing === -1 ? 'scaleX(-1)' : undefined,
+          // sprites render facing screen-left; mirror them to face right
+          transform: facing === 1 ? 'scaleX(-1)' : undefined,
           animation: glow ? 'spriteGlow 1.8s ease-in-out infinite' : undefined,
         }}
       />

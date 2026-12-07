@@ -11,6 +11,7 @@ import { ArenaScene } from './scene/ArenaScene';
 import { AftermathScene } from './scene/AftermathScene';
 import { CardView } from './CardView';
 import { WarMeter } from './WarMeter';
+import { useCardReaction } from '../lib/reaction';
 
 const PIP_MAX = 20;
 
@@ -164,6 +165,7 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
       : CAMP_HEX[view.myCamp === 'A' ? 'B' : 'A'];
   const yourTurn = view.turn === 'YOU';
   const remaining = view.turnDueAt === null ? null : view.turnDueAt - now;
+  const reaction = useCardReaction(view.log);
 
   const play = (index: number) => {
     if (onPlay === undefined) {
@@ -222,6 +224,8 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
                 enemyIsBot={view.enemyIsBot}
                 yourTurn={yourTurn}
                 height="100%"
+                leftPose={reaction.leftPose}
+                rightPose={reaction.rightPose}
               />
             </div>
           ) : (
@@ -230,6 +234,8 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
               enemyIsBot={view.enemyIsBot}
               yourTurn={yourTurn}
               height={210}
+              leftPose={reaction.leftPose}
+              rightPose={reaction.rightPose}
             />
           )}
           <div className="flex items-stretch gap-2">
