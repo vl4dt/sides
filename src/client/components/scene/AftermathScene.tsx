@@ -11,7 +11,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import type { CampId } from '../../../shared/game';
-import { CAMP_COLORS, CAMP_LABEL, PALETTE, campGradient } from '../../lib/view';
+import { CAMP_COLORS, PALETTE, campGradient } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
 import { type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
@@ -123,33 +123,31 @@ const Figure = ({
   </div>
 );
 
-/** Territory label chip — makes each half of the field instantly readable.
- *  The viewer's own half wears a gold YOU sticker, so "which side am I on"
- *  never depends on reading the name. */
+/** Territory label chip — colors + camp icon only (the war-meter legend is
+ *  the single place camp names appear; the chip icon matches the legend
+ *  pill's icon). The viewer's own half wears a gold YOU sticker, so
+ *  "which side am I on" never depends on reading anything. */
 const CampChip = ({
   camp,
   side,
-  name,
   mine,
 }: {
   camp: CampId;
   side: 'left' | 'right';
-  name?: string | undefined;
   mine?: boolean | undefined;
 }) => (
   <div
-    className="absolute bottom-[2.5%] flex items-center gap-1 rounded-md px-2 py-px text-[10px] font-black tracking-widest"
+    className="absolute bottom-[2.5%] flex items-center gap-1 rounded-md px-2 py-px"
     style={{
       ...(side === 'left' ? { left: '4%' } : { right: '4%' }),
       background: campGradient(camp),
-      color: PALETTE.onBright,
       border: `2px solid ${PALETTE.outline}`,
       boxShadow: `2px 2px 0 ${PALETTE.outline}`,
     }}
   >
     {mine && (
       <span
-        className="rounded px-1 text-[8px] font-black leading-snug tracking-normal"
+        className="rounded px-1 text-[8px] font-black leading-snug tracking-widest"
         style={{
           background: PALETTE.paper,
           color: PALETTE.outline,
@@ -160,11 +158,10 @@ const CampChip = ({
       </span>
     )}
     {side === 'left' ? (
-      <KenneyIcon src={fireUrl} size={11} color={PALETTE.onBright} />
+      <KenneyIcon src={fireUrl} size={13} color={PALETTE.onBright} />
     ) : (
-      <KenneyIcon src={dropUrl} size={11} color={PALETTE.onBright} />
+      <KenneyIcon src={dropUrl} size={13} color={PALETTE.onBright} />
     )}
-    {(name ?? CAMP_LABEL[camp]).toUpperCase()}
   </div>
 );
 
@@ -287,6 +284,8 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
             : { text: (nameB ?? 'TIDE').toUpperCase(), fill: campGradient('B'), color: PALETTE.onBright, small: true, icon: 'medal' };
 
   // The personal duel lives in the caption line + the badged field figure.
+  // No camp at all (never voted / voted after the count)? Say so — the
+  // viewer then owns no figure, chip, or result on the field.
   const caption =
     personal === 'YOU'
       ? 'YOUR DUEL: YOU WON'
@@ -294,7 +293,9 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         ? 'YOUR DUEL: YOU LOST'
         : personal === 'DRAW'
           ? 'YOUR DUEL: DRAW'
-          : undefined;
+          : myCamp === null
+            ? 'YOU DIDN’T VOTE — SPECTATING'
+            : undefined;
 
   const half = (camp: CampId, side: 'left' | 'right') => {
     const won = camp === 'A' ? aWon : bWon;
@@ -423,9 +424,10 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
       {half('A', 'left')}
       {half('B', 'right')}
 
-      {/* territory labels — the day's camp names, mine sticker-tagged */}
-      <CampChip camp="A" side="left" name={nameA} mine={myCamp === 'A'} />
-      <CampChip camp="B" side="right" name={nameB} mine={myCamp === 'B'} />
+      {/* territory labels — camp icon + color (names live in the legend),
+          the viewer's half sticker-tagged */}
+      <CampChip camp="A" side="left" mine={myCamp === 'A'} />
+      <CampChip camp="B" side="right" mine={myCamp === 'B'} />
 
       {/* the result board: big word = the camp war (viewer's side),
           caption = the personal duel, fight card = the two duelists */}

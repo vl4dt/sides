@@ -135,9 +135,10 @@ export const BattleInline = () => {
       </div>
 
       <div className="flex flex-col gap-2 px-4 pt-2">
-        {/* The matchup lives in exactly two places from here on: the scene's
-            territory chips and the war-meter legend (which tags the viewer's
-            own camp with a YOU sticker) — no repeated name rows. */}
+        {/* Camp names live in exactly one place here: the war-meter legend
+            (which tags the viewer's own camp with a YOU sticker). The scene
+            chips are icon+color only, and the majority line below speaks in
+            ownership terms when the majority was the viewer's camp. */}
         <WarMeter warA={data.warA} warB={data.warB} nameA={data.nameA} nameB={data.nameB} myCamp={myCamp} />
         {data.majority !== undefined && (
           <p
@@ -152,8 +153,9 @@ export const BattleInline = () => {
                 size={12}
                 color={data.majority === 'A' ? CAMP_COLORS.A.bright : CAMP_COLORS.B.bright}
               />
-              majority won the vote — {data.majority === 'A' ? data.nameA : data.nameB} rallied +1
-              war &amp; drew boons
+              {myCamp !== null && myCamp === data.majority
+                ? 'your camp won the vote — +1 war & boons banked'
+                : `majority won the vote — ${data.majority === 'A' ? data.nameA : data.nameB} rallied +1 war & drew boons`}
             </span>
           </p>
         )}
