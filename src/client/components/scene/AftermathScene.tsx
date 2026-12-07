@@ -98,13 +98,14 @@ const Figure = ({
       <span
         className="absolute left-1/2 -translate-x-1/2 rounded-md px-1.5 text-[9px] font-black tracking-widest whitespace-nowrap"
         style={{
-          // hugging the figure: right above the head when standing, and
-          // dropped low over the body when the pose is a collapse or crouch
+          // hugging the figure: above the head when standing, but collapsed
+          // and crouching poses sit low in the sprite canvas, so the badge
+          // drops down onto the body instead of floating in the sky
           top:
             pose === 'defeat' || pose === 'stagger'
-              ? '14%'
+              ? '46%'
               : pose === 'guard'
-                ? '-2%'
+                ? '22%'
                 : '-20%',
           background: PALETTE.gold,
           color: PALETTE.onBright,
