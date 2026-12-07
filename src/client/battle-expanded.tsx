@@ -7,6 +7,7 @@ import type { BattleView } from '../shared/game';
 import { BattleBoard } from './components/BattleBoard';
 import { ChallengeBoard } from './components/ChallengeBoard';
 import { KenneyIcon } from './components/KenneyIcon';
+import { Wordmark } from './components/Wordmark';
 import swordUrl from './assets/kenney/icons/sword.png';
 import { fetchState, sendChallenge, sendChallengePlay } from './lib/api';
 import { onStateChanged } from './lib/sync';
@@ -63,12 +64,7 @@ export const BattleExpanded = () => {
       style={{ background: ARENA_BG }}
     >
       <div className="flex items-center justify-between">
-        <span
-          className="text-xs font-black tracking-[0.3em]"
-          style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
-        >
-          S I D E S
-        </span>
+        <Wordmark height={18} />
         <button
           type="button"
           className="rounded-2xl px-4 py-1.5 text-xs font-black tracking-widest cursor-pointer transition-transform hover:-translate-y-0.5 active:translate-y-0.5"

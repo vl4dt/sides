@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import type { PollPostData, PollView } from '../shared/game';
 import { asPollPostData } from '../shared/postdata';
 import { PollCard } from './components/PollCard';
+import { Wordmark } from './components/Wordmark';
 import { SoundToggles } from './components/SoundToggles';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
@@ -78,13 +79,8 @@ export const PollExpanded = () => {
     >
       <div className="arena-scroll flex flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden p-4">
         <div className="flex items-start justify-between">
-          <div className="flex flex-col items-center gap-1 self-center">
-            <span
-              className="text-sm font-black tracking-[0.35em]"
-              style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
-            >
-              S I D E S
-            </span>
+          <div className="flex flex-col items-start gap-1 self-center">
+            <Wordmark height={26} />
             <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
               daily poll · {dateLabel(data.date)}
             </span>

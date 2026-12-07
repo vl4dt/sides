@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import type { PollView } from '../shared/game';
 import { asPollPostData } from '../shared/postdata';
 import { PollCard } from './components/PollCard';
+import { Wordmark } from './components/Wordmark';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
 import { useTallySfx } from './lib/sound';
@@ -77,12 +78,7 @@ export const PollInline = () => {
       }}
     >
       <div className="flex items-center justify-between">
-        <span
-          className="text-[11px] font-black tracking-[0.25em]"
-          style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
-        >
-          S I D E S
-        </span>
+        <Wordmark height={20} />
         <span className="text-[11px] font-bold" style={{ color: PALETTE.muted }}>
           {dateLabel(data.date)}
         </span>

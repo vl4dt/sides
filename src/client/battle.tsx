@@ -13,6 +13,7 @@ import swordUrl from './assets/kenney/icons/sword.png';
 import flagSquareUrl from './assets/kenney/icons/flag-square.png';
 import { ArenaScene } from './components/scene/ArenaScene';
 import { AftermathScene } from './components/scene/AftermathScene';
+import { Wordmark } from './components/Wordmark';
 import { fetchState } from './lib/api';
 import { useCardReaction } from './lib/reaction';
 import { onStateChanged } from './lib/sync';
@@ -101,11 +102,14 @@ export const BattleInline = () => {
           className="absolute inset-x-0 top-0 flex items-center justify-between px-3 py-1.5"
           style={{ background: 'linear-gradient(180deg, rgba(10,7,22,0.75) 0%, rgba(10,7,22,0) 100%)' }}
         >
-          <span
-            className="text-[11px] font-black tracking-[0.25em]"
-            style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
-          >
-            S I D E S · {dateLabel(data.date)}
+          <span className="flex items-center gap-2">
+            <Wordmark height={16} />
+            <span
+              className="text-[11px] font-black tracking-[0.25em]"
+              style={{ color: PALETTE.paperDim, textShadow: `2px 2px 0 ${PALETTE.outline}` }}
+            >
+              · {dateLabel(data.date)}
+            </span>
           </span>
           {myTurn && !resolved && (
             <span
