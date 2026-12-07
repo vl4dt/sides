@@ -104,7 +104,11 @@ citizens (`*-b`/`*-c`/`*-d`) get idle/victory/flex/trick/defeat/guard.
 
 - `ArenaScene`: champions (or Wildling bot) idle + bob + turn-glow, with
   transient **card-play reaction poses** (see §3.7).
-- `ArmyScene`: ranks cycle `CAMP_ROSTER` (`rosterAt`) for model variety.
+- `ArmyScene`: the **night desert** in miniature (same sky/mesas/sand as the
+  aftermath, tiny cactus + rock-formation margins): while the poll is secret,
+  hidden ranks are **hooded sentinels** (planted staff, pulsing beacon tip,
+  "?" badge); once the Count reveals, ranks cycle `CAMP_ROSTER` (`rosterAt`)
+  for model variety with "×N" count stickers.
 - `AftermathScene`: **night desert** — indigo sky with stars, moon and distant
   mesa silhouettes over a sand-colored ground plane that splits into two
   **camp territories** (ember-tinted left / tide-tinted right) divided by an
