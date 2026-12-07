@@ -1,5 +1,5 @@
 // The war meter: a chunky camp-share sticker bar with a fat ink outline,
-// camp label chips, a VS badge at the middle, and a slow sheen sweep.
+// camp label chips, a WAR sword badge at the middle, and a slow sheen sweep.
 
 import type { CSSProperties } from 'react';
 import { CAMP_COLORS, PALETTE } from '../lib/view';
@@ -45,39 +45,44 @@ export const WarMeter = ({ warA, warB, nameA, nameB, compact }: WarMeterProps) =
           </span>
         </div>
       )}
-      <div
-        className="relative w-full overflow-hidden flex"
-        style={{
-          height: compact ? 10 : 18,
-          background: PALETTE.panelDeep,
-          border: `3px solid ${PALETTE.outline}`,
-          borderRadius: compact ? 8 : 11,
-        }}
-        role="img"
-        aria-label={`War meter: Ember ${String(warA)}, Tide ${String(warB)}`}
-      >
+      <div className="relative w-full">
         <div
-          className="sheen relative h-full transition-all duration-500 overflow-hidden"
-          style={{ width: `${String(shareA)}%`, background: a.base }}
-        />
-        <div
-          className="h-full transition-all duration-500"
-          style={{ width: `${String(shareB)}%`, background: b.base }}
-        />
-        {/* centre VS badge — a tiny gold sticker */}
+          className="w-full overflow-hidden flex"
+          style={{
+            height: compact ? 10 : 18,
+            background: PALETTE.panelDeep,
+            border: `3px solid ${PALETTE.outline}`,
+            borderRadius: compact ? 8 : 11,
+          }}
+          role="img"
+          aria-label={`War meter: ${nameA ?? 'Ember'} ${String(warA)}, ${nameB ?? 'Tide'} ${String(warB)}`}
+        >
+          <div
+            className="sheen relative h-full transition-all duration-500 overflow-hidden"
+            style={{ width: `${String(shareA)}%`, background: a.base }}
+          />
+          <div
+            className="h-full transition-all duration-500"
+            style={{ width: `${String(shareB)}%`, background: b.base }}
+          />
+        </div>
+        {/* centre WAR badge — a gold sticker straddling the bar: the sword
+            is the war score both camps fight over, spelled out in words so
+            the icon never has to be guessed at */}
         {!compact && (
           <span
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-[9px] font-black"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full text-[9px] font-black tracking-wider"
             style={{
-              width: 20,
-              height: 20,
-              borderRadius: 999,
+              padding: '2px 9px',
               background: PALETTE.gold,
               color: PALETTE.onBright,
               border: `2px solid ${PALETTE.outline}`,
+              boxShadow: `2px 2px 0 ${PALETTE.outline}`,
             }}
+            title="War score — votes and duels add points to your camp"
           >
-            <KenneyIcon src={swordUrl} size={12} color={PALETTE.onBright} />
+            <KenneyIcon src={swordUrl} size={14} color={PALETTE.onBright} />
+            WAR
           </span>
         )}
       </div>

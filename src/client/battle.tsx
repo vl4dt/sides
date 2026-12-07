@@ -12,6 +12,7 @@ import dropUrl from './assets/kenney/icons/drop.png';
 import awardUrl from './assets/kenney/icons/award.png';
 import swordUrl from './assets/kenney/icons/sword.png';
 import flagSquareUrl from './assets/kenney/icons/flag-square.png';
+import handUrl from './assets/kenney/icons/hand.png';
 import { ArenaScene } from './components/scene/ArenaScene';
 import { AftermathScene } from './components/scene/AftermathScene';
 import { fetchState } from './lib/api';
@@ -86,7 +87,7 @@ export const BattleInline = () => {
       {/* hero: the battleground fills whatever vertical space the card has */}
       <div className="relative flex-1 min-h-[140px]">
         {resolved ? (
-          <AftermathScene winnerCamp={data.majority ?? null} personal={winner} myCamp={myCamp} enemyIsBot={enemyIsBot} height="100%" />
+          <AftermathScene winnerCamp={data.majority ?? null} personal={winner} myCamp={myCamp} enemyIsBot={enemyIsBot} nameA={data.nameA} nameB={data.nameB} height="100%" />
         ) : (
           <ArenaScene
             myCamp={myCamp}
@@ -147,7 +148,6 @@ export const BattleInline = () => {
             <span className="inline-flex items-center gap-1 align-middle">
               <KenneyIcon src={fireUrl} size={14} color={CAMP_COLORS.A.bright} />
               {data.nameA}
-              {myCamp === 'A' ? ' (YOU)' : ''}
             </span>{' '}
           </span>{' '}
           <span className="font-black" style={{ color: PALETTE.gold, textShadow: `2px 2px 0 ${PALETTE.outline}` }}>
@@ -161,7 +161,6 @@ export const BattleInline = () => {
             }
           >
             {data.nameB}
-            {myCamp === 'B' ? ' (YOU)' : ''}
             <span className="inline-flex items-center align-middle ml-1">
               <KenneyIcon src={dropUrl} size={14} color={CAMP_COLORS.B.bright} />
             </span>{' '}
@@ -170,6 +169,15 @@ export const BattleInline = () => {
             {String(data.sizeA)} v {String(data.sizeB)}
           </span>
         </p>
+        {myCamp !== null && (
+          <p
+            className="-mt-1 flex items-center justify-center gap-1.5 text-center text-[11px] font-black tracking-wide"
+            style={{ color: CAMP_COLORS[myCamp].bright }}
+          >
+            <KenneyIcon src={handUrl} size={12} color={CAMP_COLORS[myCamp].bright} />
+            you voted for {myCamp === 'A' ? data.nameA : data.nameB}
+          </p>
+        )}
         <WarMeter warA={data.warA} warB={data.warB} nameA={data.nameA} nameB={data.nameB} />
         {data.majority !== undefined && (
           <p

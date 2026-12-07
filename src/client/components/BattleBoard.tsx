@@ -374,7 +374,7 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
 
       {view.phase === 'RESOLVED' && (
         <div className="flex flex-col gap-2">
-          <AftermathScene winnerCamp={view.majority} personal={view.winner} myCamp={view.myCamp} enemyIsBot={view.enemyIsBot} height={170} />
+          <AftermathScene winnerCamp={view.majority} personal={view.winner} myCamp={view.myCamp} enemyIsBot={view.enemyIsBot} nameA={view.nameA} nameB={view.nameB} height={170} />
           <div
             className="pop-in rounded-2xl px-3 py-3 text-center"
             style={{

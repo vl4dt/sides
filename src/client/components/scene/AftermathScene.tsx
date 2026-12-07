@@ -29,6 +29,9 @@ type AftermathSceneProps = {
   myCamp?: CampId | null | undefined;
   /** The viewer's enemy slot was held by the Wildling AI (bot), not a human. */
   enemyIsBot?: boolean | undefined;
+  /** The day's camp names — the field labels use these, not EMBER/TIDE. */
+  nameA?: string | undefined;
+  nameB?: string | undefined;
   height?: number | string;
 };
 
@@ -121,7 +124,7 @@ const Figure = ({
 );
 
 /** Territory label chip — makes each half of the field instantly readable. */
-const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
+const CampChip = ({ camp, side, name }: { camp: CampId; side: 'left' | 'right'; name?: string | undefined }) => (
   <div
     className="absolute bottom-[2.5%] flex items-center gap-1 rounded-md px-2 py-px text-[10px] font-black tracking-widest"
     style={{
@@ -137,7 +140,7 @@ const CampChip = ({ camp, side }: { camp: CampId; side: 'left' | 'right' }) => (
     ) : (
       <KenneyIcon src={dropUrl} size={11} color={PALETTE.onBright} />
     )}
-    {CAMP_LABEL[camp]}
+    {(name ?? CAMP_LABEL[camp]).toUpperCase()}
   </div>
 );
 
@@ -224,7 +227,7 @@ const personalPose = (
   return null;
 };
 
-export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, height = 150 }: AftermathSceneProps) => {
+export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA, nameB, height = 150 }: AftermathSceneProps) => {
   const aWon = winnerCamp === 'A';
   const bWon = winnerCamp === 'B';
   const tie = winnerCamp === null;
@@ -246,7 +249,8 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, heigh
     won ? ['flex', 'trick'] : ['defeat', 'guard'];
 
   // The big banner is the CAMP WAR result from the viewer's point of view.
-  // With a known camp: VICTORY!/DEFEAT. Without one (spectator): who won.
+  // With a known camp: VICTORY!/DEFEAT. Without one (spectator): the day's
+  // winning camp by name, medal icon doing the "won" talking.
   const banner: { text: string; fill: string; color: string; small?: boolean; icon?: 'medal' | 'heart' } =
     tie
       ? { text: 'MUTUAL BLOODLETTING', fill: PALETTE.paper, color: PALETTE.outline, small: true }
@@ -255,8 +259,8 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, heigh
         : myCamp != null
           ? { text: 'DEFEAT', fill: '#8A1A3A', color: PALETTE.paper, icon: 'heart' }
           : aWon
-            ? { text: 'EMBER WINS!', fill: campGradient('A'), color: PALETTE.onBright, icon: 'medal' }
-            : { text: 'TIDE WINS!', fill: campGradient('B'), color: PALETTE.onBright, icon: 'medal' };
+            ? { text: (nameA ?? 'EMBER').toUpperCase(), fill: campGradient('A'), color: PALETTE.onBright, small: true, icon: 'medal' }
+            : { text: (nameB ?? 'TIDE').toUpperCase(), fill: campGradient('B'), color: PALETTE.onBright, small: true, icon: 'medal' };
 
   // The personal duel lives in the caption line + the badged field figure.
   const caption =
@@ -395,9 +399,9 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, heigh
       {half('A', 'left')}
       {half('B', 'right')}
 
-      {/* territory labels */}
-      <CampChip camp="A" side="left" />
-      <CampChip camp="B" side="right" />
+      {/* territory labels — the day's camp names */}
+      <CampChip camp="A" side="left" name={nameA} />
+      <CampChip camp="B" side="right" name={nameB} />
 
       {/* the result board: big word = the camp war (viewer's side),
           caption = the personal duel, fight card = the two duelists */}
