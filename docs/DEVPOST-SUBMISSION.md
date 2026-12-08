@@ -38,11 +38,11 @@ browsing: play a card, go about your day, come back to watch your HP trade.
 
 **Everything is visible.** The war meter is a live, shared bar that lurches
 with every duel result — the whole subreddit watches Ember and Tide pull
-ahead. Battle posts show both fighters in a Toy Arena scene with card
-reactions, battle logs, streak flames, and a turn-timer rim light. When the
-day settles, a **night-desert aftermath** shows the battlefield: two camp
-territories divided by an ink crack, the winning camp celebrating in rows,
-the loser's field frozen mid-stagger — and your personal duel result,
+ahead. Battle posts show both fighters dueling in a sun-lit desert arena —
+the same stage the day settles in — with card reactions, battle logs, streak
+flames, and a turn-timer rim light. When the day settles, the **aftermath**
+shows the battlefield: the winning camp celebrating in rows on the arena
+floor, the loser's field frozen mid-stagger — and your personal duel result,
 explicitly captioned ("YOUR DUEL: YOU WON") so your loss never reads as your
 camp's defeat.
 
@@ -100,9 +100,9 @@ painted, and re-rendered through our own headless-Blender Freestyle-ink
 pipeline; the night-desert scenery is primitive-built in the same rig.
 License texts ship in the repo. Logo typeface: **Luckiest Guy** by
 Astigmatic — Apache 2.0, bundled in-app with its license text. The only
-non-procedural asset is the aftermath arena backdrop: we designed the stage
+non-procedural asset is the arena backdrop: we designed the stage
 in Blender, rendered it, then ran that render through an img2img polish pass
-(ComfyUI) — source render, polished image, and the deterministic night-grade
+(ComfyUI) — source render, polished image, and the deterministic daylight-grade
 recipe all ship in `pipeline/arena-studio/` so the chain is verifiable.
 Everything else is rendered from our own scene files or Kenney CC0.
 
@@ -133,7 +133,7 @@ Everything else is rendered from our own scene files or Kenney CC0.
 | 2 | `shot2-poll.mp3` | 5.1s | **8s** | **The poll.** Open the open poll post inline. Click a camp option → chip flips to JOINED, coin blip. Open FULL VIEW → the hooded sentinels on the night desert, "SIZES SECRET UNTIL THE COUNT". | "Tomorrow, The Count mints you into a camp — and your ballot becomes a soldier." |
 | 3 | `shot3-count.mp3` | 3.0s | **6s** | **The Count.** (Mod menu → Run The Count, or `!sides advance`.) The sentinel ranks resolve into ×N soldier ranks with count stickers. | "When the votes land, the ranks reveal." |
 | 4 | `shot4-duel.mp3` | 10.9s | **17s** | **The duel.** Open the battle post expanded. YOUR TURN rim light. Play STRIKE → HP drains, strike blip, battle-log line. Opponent replies. Play GUARD → guard blip. | "Then you fight — card by card — against a real player from the other side. Async turns: play a card, go about your day, come back to watch the HP trade." |
-| 5 | `shot5-aftermath.mp3` | 5.1s | **10s** | **The aftermath.** Resolve the duel (`!sides advance`): victory sting, then the night-desert aftermath — winner celebrating, loser frozen mid-stagger, the personal-duel caption, the war meter lurching. | "When the dust settles, your camp's war meter moves — for everyone to see." |
+| 5 | `shot5-aftermath.mp3` | 5.1s | **10s** | **The aftermath.** Resolve the duel (`!sides advance`): victory sting, then the sun-lit arena aftermath — winner celebrating, loser frozen mid-stagger, the personal-duel caption, the war meter lurching. | "When the dust settles, your camp's war meter moves — for everyone to see." |
 | 6 | `shot6-endcard.mp3` | 5.0s | **8s** | **End card.** Tomorrow's poll post appearing under the settled battle (the loop closing), hold on the SIDES wordmark. | "Polling is the draft. The war is the game. This is SIDES." |
 
 **Total cut ≈ 56s** — narration is 34s of it; the rest is SFX and breathing
