@@ -82,7 +82,9 @@ war.
   Poll, count, battle and aftermath all share one desert night, so the
   day's four posts read as one continuous world. The whole pipeline lives
   in the repo (`pipeline/`) — anyone can re-render every sprite from source.
-  No AI-generated art.
+  No AI-generated art, with one disclosed exception: the aftermath arena
+  backdrop is a Blender stage render finished with an img2img polish pass —
+  full provenance in `pipeline/arena-studio/PROVENANCE.md`.
 - **Sound is procedural** — an Atari-2600-flavored Web Audio synth (pulse
   blips, triangle bass, noise channel) with **zero audio assets**. Card
   blips, turn ticks, victory/defeat stings, tally coin-ups, and an opt-in
@@ -97,8 +99,12 @@ Medals, Ranks, UI Pack, Monster Builder (parts). The models are posed,
 painted, and re-rendered through our own headless-Blender Freestyle-ink
 pipeline; the night-desert scenery is primitive-built in the same rig.
 License texts ship in the repo. Logo typeface: **Luckiest Guy** by
-Astigmatic — Apache 2.0, bundled in-app with its license text. No
-AI-generated art anywhere.
+Astigmatic — Apache 2.0, bundled in-app with its license text. The only
+non-procedural asset is the aftermath arena backdrop: we designed the stage
+in Blender, rendered it, then ran that render through an img2img polish pass
+(ComfyUI) — source render, polished image, and the deterministic night-grade
+recipe all ship in `pipeline/arena-studio/` so the chain is verifiable.
+Everything else is rendered from our own scene files or Kenney CC0.
 
 ---
 

@@ -273,7 +273,9 @@ through the same pipeline) stage the arena and the aftermath. Kenney 2D CC0 pack
 stickers, mask-tinted through `KenneyIcon`. Sound is fully procedural: a tiny
 Atari-2600 TIA Web Audio synth (`lib/audio.ts`) — square/triangle/noise SFX plus
 an opt-in chiptune loop, no audio assets. Camp layout is law: Ember left, Tide
-right. No AI-generated art anywhere (hackathon anti-pattern avoidance). Kenney
+right. No AI-generated art, except the aftermath arena backdrop (Blender
+stage render + one disclosed img2img polish pass; chain in
+`pipeline/arena-studio/PROVENANCE.md`). Kenney
 credited in the submission write-up; `LICENSE.txt` ships with the assets.
 
 ---

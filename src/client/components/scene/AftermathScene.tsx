@@ -1,5 +1,6 @@
 // The battlefield-aftermath scene, shown once the day's battle resolves.
-// One clean night field, two camp halves divided by an ink crack. Each half
+// The fight settles in the night-lit desert arena (a Blender stage, graded to
+// night — see pipeline/arena-studio), two camp halves divided by an ink crack. Each half
 // tells TWO stories at once:
 //   - the camp war: the BIG banner up top is YOUR camp's war result
 //     (VICTORY!/DEFEAT), mirrored by the champion's pose below;
@@ -19,11 +20,7 @@ import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
 import fireUrl from '../../assets/kenney/icons/fire.png';
 import dropUrl from '../../assets/kenney/icons/drop.png';
-import cactusTallUrl from '../../assets/kenney/desert/desert-cactus-tall.png';
-import cactusMidUrl from '../../assets/kenney/desert/desert-cactus-mid.png';
-import cactusBabyUrl from '../../assets/kenney/desert/desert-cactus-baby.png';
-import rockStackUrl from '../../assets/kenney/desert/desert-rock-stack.png';
-import bushUrl from '../../assets/kenney/desert/desert-bush.png';
+import arenaUrl from '../../assets/arena/aftermath-night.webp';
 
 type AftermathSceneProps = {
   winnerCamp: CampId | null;
@@ -38,79 +35,6 @@ type AftermathSceneProps = {
   nameA?: string | undefined;
   nameB?: string | undefined;
   height?: number | string;
-};
-
-/** Fixed star field for the night sky (deterministic, no randomness). */
-const StarsArt = () => (
-  <svg
-    viewBox="0 0 400 160"
-    preserveAspectRatio="none"
-    className="absolute inset-x-0 top-0"
-    style={{ height: '52%' }}
-    aria-hidden
-  >
-    {[
-      [18, 22, 1.4], [52, 60, 1], [86, 14, 1.1], [120, 88, 0.9], [150, 38, 1.3],
-      [188, 70, 0.9], [216, 18, 1.2], [250, 52, 1], [286, 96, 0.9], [312, 30, 1.3],
-      [344, 64, 1], [376, 20, 1.2], [66, 110, 0.8], [232, 120, 0.8], [358, 108, 0.8],
-    ].map(([x, y, r], i) => (
-      <circle key={i} cx={x} cy={y} r={r} fill="#F5EFD8" opacity={0.35 + (i % 3) * 0.18} />
-    ))}
-  </svg>
-);
-
-/** Distant mesa silhouettes on the horizon — the night desert's skyline. */
-const MesasArt = () => (
-  <svg
-    viewBox="0 0 400 40"
-    preserveAspectRatio="none"
-    className="absolute inset-x-0"
-    style={{ bottom: '38%', height: '11%' }}
-    aria-hidden
-  >
-    <path
-      d="M 0 40 L 0 30 L 14 30 L 22 14 L 54 14 L 60 30 L 96 30 L 104 22 L 128 22 L 134 34 L 176 34 L 182 40 Z M 400 40 L 400 28 L 388 28 L 380 10 L 342 10 L 336 26 L 300 26 L 292 34 L 262 34 L 256 40 Z"
-      fill="#262052"
-      opacity="0.85"
-    />
-  </svg>
-);
-
-/** Desert scenery standing on the horizon behind the crowd — rendered in the
- *  same Freestyle-ink pipeline as the characters (pipeline/render/render-props.py,
- *  bottom-anchored so `bottom` grounds them). Placement avoids the champions'
- *  head zones (roughly the inner 22–48% and 52–76% of the scene): props live
- *  at the outer margins so nothing reads as part of a character. */
-const DesertProps = () => {
-  const props: { src: string; side: 'left' | 'right'; pos: string; bottom: string; width: string }[] = [
-    // left margin: tall saguaro + stacked-rock formation
-    { src: cactusTallUrl, side: 'left', pos: '2%', bottom: '34%', width: '11%' },
-    { src: rockStackUrl, side: 'left', pos: '14.5%', bottom: '34.5%', width: '9%' },
-    // right margin: mid saguaro, baby cactus, dry brush — kept above/outside
-    // head height of the figures
-    { src: cactusMidUrl, side: 'right', pos: '2%', bottom: '34%', width: '10%' },
-    { src: cactusBabyUrl, side: 'right', pos: '13.5%', bottom: '35.5%', width: '6%' },
-    { src: bushUrl, side: 'right', pos: '24%', bottom: '35.5%', width: '6.5%' },
-  ];
-  return (
-    <>
-      {props.map((p, i) => (
-        <div
-          key={i}
-          className="absolute"
-          style={{
-            [p.side]: p.pos,
-            bottom: p.bottom,
-            width: p.width,
-            aspectRatio: '1',
-            zIndex: 0,
-          } as CSSProperties}
-        >
-          <img src={p.src} alt="" aria-hidden draggable={false} className="h-full w-full object-contain" />
-        </div>
-      ))}
-    </>
-  );
 };
 
 /** Soft ink shadow pooling under a figure on the ground plane. */
@@ -475,33 +399,20 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* night sky: deep indigo gradient, fixed stars, a high moon */}
-      <div
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #2C2160 0%, #1E1745 48%, #171132 100%)' }}
-      />
-      <StarsArt />
-      <MesasArt />
-      <div
-        className="absolute rounded-full"
-        style={{
-          right: '7%',
-          top: '8%',
-          height: '16%',
-          aspectRatio: '1',
-          background: 'radial-gradient(circle at 42% 38%, #FFFDF4 0%, #F7F2E7 55%, #E3DCCB 100%)',
-          boxShadow: '0 0 40px 14px rgba(247, 242, 231, 0.16)',
-        }}
+      {/* the arena itself: our Blender stage (pipeline/arena-studio), graded
+          to night — indigo sky, the setting sun reading as a pale moon. The
+          cover crop is anchored a little below centre so the gate and the
+          octagonal floor stay in frame at every aspect ratio. */}
+      <img
+        src={arenaUrl}
+        alt=""
+        aria-hidden
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: '50% 62%' }}
       />
 
-      {/* the ground: night-desert sand, camp-tinted on each half */}
-      <div
-        className="absolute inset-x-0 bottom-0"
-        style={{
-          height: '38%',
-          background: 'linear-gradient(180deg, #63506B 0%, #443860 40%, #1E1740 100%)',
-        }}
-      />
+      {/* camp tints wash the two halves of the arena floor */}
       <div
         className="absolute inset-x-0 bottom-0"
         style={{
@@ -510,12 +421,6 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
           opacity: 0.35,
         }}
       />
-      {/* horizon ink line */}
-      <div
-        className="absolute inset-x-0"
-        style={{ bottom: '38%', height: '2px', background: PALETTE.outline, opacity: 0.55 }}
-      />
-      <DesertProps />
 
       {/* the crack: the camp line, drawn in ink down the middle of the ground */}
       <svg
