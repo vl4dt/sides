@@ -1,6 +1,6 @@
 // The battlefield-aftermath scene, shown once the day's battle resolves.
 // The fight settles in the night-lit desert arena (a Blender stage, graded to
-// night — see pipeline/arena-studio), two camp halves divided by an ink crack. Each half
+// night — see pipeline/arena-studio), two camp halves. Each half
 // tells TWO stories at once:
 //   - the camp war: the BIG banner up top is YOUR camp's war result
 //     (VICTORY!/DEFEAT), mirrored by the champion's pose below;
@@ -412,34 +412,16 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         style={{ objectPosition: '50% 62%' }}
       />
 
-      {/* camp presence: a soft wash bleeding in from the left/right screen
-          edges — full height so there's no horizontal seam over the arena
-          art, only the edges take on each camp's color */}
+      {/* camp presence: a barely-there wash bleeding in from the left/right
+          screen edges — the arena art, figures and UI carry camp identity;
+          this just keeps the two sides from feeling identical */}
       <div
         className="absolute inset-0"
         style={{
           background: `linear-gradient(90deg, ${CAMP_COLORS.A.deep} 0%, transparent 30%, transparent 70%, ${CAMP_COLORS.B.deep} 100%)`,
-          opacity: 0.22,
+          opacity: 0.1,
         }}
       />
-
-      {/* the crack: the camp line, drawn in ink down the middle of the ground */}
-      <svg
-        viewBox="0 0 40 100"
-        preserveAspectRatio="none"
-        className="absolute bottom-0"
-        style={{ left: '50%', height: '38%', width: '22px', transform: 'translateX(-50%)' }}
-        aria-hidden
-      >
-        <path
-          d="M 20 0 L 14 24 L 26 48 L 16 74 L 24 100"
-          fill="none"
-          stroke={PALETTE.outline}
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
 
       {/* the two halves of the field */}
       {half('A', 'left')}
