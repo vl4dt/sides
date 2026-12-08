@@ -335,20 +335,22 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
       ? [championFigure, ...(youFigure === null ? [] : [youFigure]), rivalFigure]
       : [championFigure, sidekickFigure, rivalFigure];
     // Back row: the camp's crowd citizens (roster slots 3–5), smaller and
-    // set higher up the slope so the field reads as a rallying camp, not a
-    // lonely trio. Losing crowds guard; winning crowds strike poses.
+    // clustered just behind the front line. They share the front row's ground
+    // line — the arena's visible floor is a thin band at the front, so any
+    // height offset reads as levitating over the wall behind.
     const crowd = CAMP_ROSTER[camp];
     const crowdPoses: readonly SpritePose[] = won
       ? ['flex', 'victory', 'trick']
       : ['guard', 'defeat', 'guard'];
-    const crowdOffsets = ['34%', '58%', '82%'];
+    const crowdOffsets = ['30%', '55%', '82%'];
+    const crowdBottoms = ['2%', '0.5%', '3%'];
     const crowdFigures: ReactNode[] = crowdPoses.map((pose, i) => (
       <div
         key={`crowd-${String(i)}`}
         className="absolute"
         style={{
           [side === 'left' ? 'right' : 'left']: crowdOffsets[i],
-          bottom: '15%',
+          bottom: crowdBottoms[i],
           width: '19%',
           zIndex: 1,
         } as CSSProperties}
