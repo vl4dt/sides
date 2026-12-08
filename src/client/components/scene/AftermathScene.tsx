@@ -412,13 +412,14 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         style={{ objectPosition: '50% 62%' }}
       />
 
-      {/* camp tints wash the two halves of the arena floor */}
+      {/* camp presence: a soft wash bleeding in from the left/right screen
+          edges — full height so there's no horizontal seam over the arena
+          art, only the edges take on each camp's color */}
       <div
-        className="absolute inset-x-0 bottom-0"
+        className="absolute inset-0"
         style={{
-          height: '38%',
-          background: `linear-gradient(90deg, ${CAMP_COLORS.A.deep} 0%, transparent 44%, transparent 56%, ${CAMP_COLORS.B.deep} 100%)`,
-          opacity: 0.35,
+          background: `linear-gradient(90deg, ${CAMP_COLORS.A.deep} 0%, transparent 30%, transparent 70%, ${CAMP_COLORS.B.deep} 100%)`,
+          opacity: 0.22,
         }}
       />
 
