@@ -255,8 +255,8 @@ noise, fast exponential envelopes, short pitch slides — no reverb/detune).
 - Sound is fully procedural (no samples, no audio assets) — nothing to license.
 - Credit Kenney (kenney.nl) in the Devpost submission write-up and demo video
   description.
-- No AI-generated art (one disclosed exception: the aftermath arena backdrop
-  — Blender stage render + img2img polish pass, provenance in
+- No AI-generated art (one disclosed exception: the arena backdrop —
+  AI-generated from our Blender stage design, provenance in
   `pipeline/arena-studio/`), no scraped assets, no code from other hackathon
   entries.
 

@@ -100,10 +100,13 @@ painted, and re-rendered through our own headless-Blender Freestyle-ink
 pipeline; the night-desert scenery is primitive-built in the same rig.
 License texts ship in the repo. Logo typeface: **Luckiest Guy** by
 Astigmatic — Apache 2.0, bundled in-app with its license text. The only
-non-procedural asset is the arena backdrop: we designed the stage
-in Blender, rendered it, then ran that render through an img2img polish pass
-(ComfyUI) — source render, polished image, and the deterministic daylight-grade
-recipe all ship in `pipeline/arena-studio/` so the chain is verifiable.
+non-procedural asset is the arena backdrop: our coding agent designed and
+built the stage in Blender and rendered it
+(`pipeline/arena-studio/source-blender-render.png`), MiniMax H3 generated
+the shipped backdrop from that design (text-to-image, seed 707707), and a
+deterministic daylight-grade recipe finished it — source image, origin
+render, and recipe all ship in `pipeline/arena-studio/` so the chain is
+verifiable.
 Everything else is rendered from our own scene files or Kenney CC0.
 
 ---
