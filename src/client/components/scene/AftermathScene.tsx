@@ -1,6 +1,6 @@
 // The battlefield-aftermath scene, shown once the day's battle resolves.
-// The fight settles in the night-lit desert arena (a Blender stage, graded to
-// night — see pipeline/arena-studio), two camp halves. Each half
+// The fight settles in the sun-lit desert arena (a Blender stage —
+// pipeline/arena-studio), two camp halves. Each half
 // tells TWO stories at once:
 //   - the camp war: the BIG banner up top is YOUR camp's war result
 //     (VICTORY!/DEFEAT), mirrored by the champion's pose below;
@@ -12,7 +12,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import type { CampId } from '../../../shared/game';
-import { CAMP_COLORS, PALETTE, campGradient } from '../../lib/view';
+import { PALETTE, campGradient } from '../../lib/view';
 import { SpriteFigure } from './SpriteFigure';
 import { CAMP_ROSTER, rosterAt, type SpriteChar, type SpritePose } from './cast';
 import { KenneyIcon } from '../KenneyIcon';
@@ -20,7 +20,7 @@ import medalUrl from '../../assets/kenney/medals/gold-1.png';
 import heartBrokenUrl from '../../assets/kenney/icons/heart-broken.png';
 import fireUrl from '../../assets/kenney/icons/fire.png';
 import dropUrl from '../../assets/kenney/icons/drop.png';
-import arenaUrl from '../../assets/arena/aftermath-night.webp';
+import arenaUrl from '../../assets/arena/arena-daylight.webp';
 
 type AftermathSceneProps = {
   winnerCamp: CampId | null;
@@ -401,10 +401,9 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* the arena itself: our Blender stage (pipeline/arena-studio), graded
-          to night — indigo sky, the setting sun reading as a pale moon. The
-          cover crop is anchored a little below centre so the gate and the
-          octagonal floor stay in frame at every aspect ratio. */}
+      {/* the arena itself: our Blender stage (pipeline/arena-studio) in full
+          daylight — the cover crop is anchored a little below centre so the
+          gate and the octagonal floor stay in frame at every aspect ratio. */}
       <img
         src={arenaUrl}
         alt=""
@@ -412,17 +411,6 @@ export const AftermathScene = ({ winnerCamp, personal, myCamp, enemyIsBot, nameA
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: '50% 62%' }}
-      />
-
-      {/* camp presence: a barely-there wash bleeding in from the left/right
-          screen edges — the arena art, figures and UI carry camp identity;
-          this just keeps the two sides from feeling identical */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(90deg, ${CAMP_COLORS.A.deep} 0%, transparent 30%, transparent 70%, ${CAMP_COLORS.B.deep} 100%)`,
-          opacity: 0.1,
-        }}
       />
 
       {/* the two halves of the field */}

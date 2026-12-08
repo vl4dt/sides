@@ -1,11 +1,11 @@
-// The battleground: the night-lit desert arena (same Blender stage as the
-// aftermath — pipeline/arena-studio), graded to night, with the two duellists
+// The battleground: the sun-lit desert arena (same Blender stage as the
+// aftermath — pipeline/arena-studio), with the two duellists
 // standing on the fight floor. Everything is absolutely positioned and sized
 // in container-%, so the composition never crops, whatever the card's aspect
 // ratio.
 
 import type { CampId } from '../../../shared/game';
-import arenaUrl from '../../assets/arena/aftermath-night.webp';
+import arenaUrl from '../../assets/arena/arena-daylight.webp';
 import { SpriteFigure } from './SpriteFigure';
 import { type SpriteChar, type SpritePose } from './cast';
 
