@@ -76,15 +76,16 @@ export const ArenaScene = ({
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl" style={{ height }} aria-hidden>
-      {/* the arena itself — cover-cropped with the anchor low enough that the
-          gate, braziers and fight floor stay in frame even on short cards */}
+      {/* the arena itself — on wide, short cards the cover crop is anchored
+          low (50% 90%) so the octagonal fight floor fills the lower frame and
+          the duellists' feet land ON it, not on the back wall */}
       <img
         src={arenaUrl}
         alt=""
         aria-hidden
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: '50% 70%' }}
+        style={{ objectPosition: '50% 90%' }}
       />
 
       {/* fighters — A-side left, B-side right; the bot plays the enemy side.
