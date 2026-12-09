@@ -36,7 +36,7 @@ const Toggle = ({
 
 type SoundTogglesProps = {
   prefs: SoundPrefs;
-  /** The music toggle only makes sense where a battle loop can play. */
+  /** The music toggle shows wherever the loop can play: poll, count, battle. */
   showMusic?: boolean | undefined;
 };
 

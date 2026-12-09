@@ -65,6 +65,9 @@ type DuelSfxState = {
   winner: 'YOU' | 'ENEMY' | 'DRAW' | null;
 };
 
+/** Every screen phase that can carry the music bed (poll, count, duel). */
+type MusicPhase = 'POLL_OPEN' | 'COUNT' | 'BATTLE' | 'RESOLVED' | 'EMPTY' | 'ACTIVE';
+
 /**
  * Fires the duel soundscape: a blip per card as the log grows (the newest
  * entry only — rapid Wildling chains collapse, mirroring useCardReaction),
@@ -98,11 +101,11 @@ export const useDuelSfx = (state: DuelSfxState): void => {
   }, [state]);
 };
 
-/** Runs the music loop while music is switched on and the board has content
- *  (battle, aftermath — anywhere the MUS toggle is shown). Music defaults
- *  OFF — a synth loop should be opt-in — but once opted in, pressing MUS
- *  always answers with sound. */
-export const useBattleMusic = (musicOn: boolean, phase: DuelSfxState['phase']): void => {
+/** Runs the music loop while music is switched on and the screen has content
+ *  (the poll and count screens, battle, aftermath — every phase but EMPTY).
+ *  Music defaults OFF — a synth loop should be opt-in — but once opted in,
+ *  pressing MUS always answers with sound. */
+export const useGameMusic = (musicOn: boolean, phase: MusicPhase): void => {
   useEffect(() => {
     if (musicOn === true && phase !== 'EMPTY') {
       startMusic();

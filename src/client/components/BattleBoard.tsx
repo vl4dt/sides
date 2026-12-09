@@ -25,7 +25,7 @@ import hourglassUrl from '../assets/kenney/icons/hourglass.png';
 import handUrl from '../assets/kenney/icons/hand.png';
 import starUrl from '../assets/kenney/ui/star.png';
 import { useCardReaction } from '../lib/reaction';
-import { useBattleMusic, useDuelSfx, useSoundPrefs } from '../lib/sound';
+import { useGameMusic, useDuelSfx, useSoundPrefs } from '../lib/sound';
 
 const PIP_MAX = 20;
 
@@ -198,7 +198,7 @@ export const BattleBoard = ({ view, nameA, nameB, onPlay, fill }: BattleBoardPro
   });
   const prefs = useSoundPrefs();
   useDuelSfx(view);
-  useBattleMusic(prefs.musicOn, view.phase);
+  useGameMusic(prefs.musicOn, view.phase);
 
   const play = (index: number) => {
     if (onPlay === undefined) {

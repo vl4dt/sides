@@ -10,7 +10,7 @@ import { Wordmark } from './components/Wordmark';
 import { SoundToggles } from './components/SoundToggles';
 import { fetchState } from './lib/api';
 import { onStateChanged } from './lib/sync';
-import { useSoundPrefs, useTallySfx } from './lib/sound';
+import { useGameMusic, useSoundPrefs, useTallySfx } from './lib/sound';
 import { loadCachedPollView, saveCachedPollView } from './lib/viewCache';
 import { ARENA_BG, PALETTE, dateLabel } from './lib/view';
 
@@ -58,6 +58,7 @@ export const PollExpanded = () => {
   }, [data]);
 
   const prefs = useSoundPrefs();
+  useGameMusic(prefs.musicOn, view?.phase ?? data?.phase ?? 'EMPTY');
   useTallySfx(view?.tallyA ?? null, view?.tallyB ?? null);
 
   if (data === null) {
@@ -96,7 +97,7 @@ export const PollExpanded = () => {
               daily poll · {dateLabel(data.date)}
             </span>
           </div>
-          <SoundToggles prefs={prefs} />
+          <SoundToggles prefs={prefs} showMusic />
         </div>
         <h1
           className="text-2xl font-black text-center leading-snug"
