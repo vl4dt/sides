@@ -132,7 +132,7 @@ Everything else is rendered from our own scene files or Kenney CC0.
 
 | # | File | VO len | Shot length | What to do | Narration line |
 |---|------|--------|-------------|------------|----------------|
-| 1 | `shot1-feed.mp3` | 5.3s | **7s** | **Feed wide shot.** r/SIDESTest feed: tonight's aftermath post at feed size — night desert, two camp halves, VICTORY banner. Scroll slowly. | "Every day, this subreddit votes on one question. Every vote picks your side." |
+| 1 | `shot1-feed.mp3` | 5.3s | **7s** | **Feed wide shot.** r/SIDESTest feed: tonight's aftermath post at feed size — sun-lit arena, camp chips, VICTORY banner. Slow scroll, keep the post in frame. | "Every day, this subreddit votes on one question. Every vote picks your side." |
 | 2 | `shot2-poll.mp3` | 5.1s | **8s** | **The poll.** Open the open poll post inline. Click a camp option → chip flips to JOINED, coin blip. Open FULL VIEW → the hooded sentinels on the night desert, "SIZES SECRET UNTIL THE COUNT". | "Tomorrow, The Count mints you into a camp — and your ballot becomes a soldier." |
 | 3 | `shot3-count.mp3` | 3.0s | **6s** | **The Count.** (Mod menu → Run The Count, or `!sides advance`.) The sentinel ranks resolve into ×N soldier ranks with count stickers. | "When the votes land, the ranks reveal." |
 | 4 | `shot4-duel.mp3` | 10.9s | **17s** | **The duel.** Open the battle post expanded. YOUR TURN rim light. Play STRIKE → HP drains, strike blip, battle-log line. Opponent replies. Play GUARD → guard blip. | "Then you fight — card by card — against a real player from the other side. Async turns: play a card, go about your day, come back to watch the HP trade." |
