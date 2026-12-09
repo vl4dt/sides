@@ -110,3 +110,7 @@ models rendered and posed in Blender. Full per-pack license text:
 `src/client/assets/kenney/LICENSE.txt`. No AI-generated art anywhere.
 Art direction and asset contracts: `ART-SPEC-sides.md` (repo root, companion
 to `SPEC-sides-v1.md`).
+
+---
+
+**Devpost:** https://devpost.com/software/sides-715co2 · **Demo video:** https://youtu.be/iwuIPoJ-Tqg · **Playtest:** https://www.reddit.com/r/SIDESTest/ · **App:** https://developers.reddit.com/apps/sides-daily
