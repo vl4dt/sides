@@ -85,12 +85,12 @@ export const WarMeter = ({ warA, warB, nameA, nameB, myCamp, compact }: WarMeter
             style={{ width: `${String(shareB)}%`, background: b.base }}
           />
         </div>
-        {/* centre WAR badge — a gold sticker straddling the bar: the sword
-            is the war score both camps fight over, spelled out in words so
-            the icon never has to be guessed at */}
+        {/* centre badge — a gold sticker straddling the bar: "SEASON WAR"
+            spells out both what the score is and that it's cumulative, so
+            today's 1–0 vote never looks like it contradicts the meter */}
         {!compact && (
           <span
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full text-[9px] font-black tracking-wider"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full text-[9px] font-black tracking-wider whitespace-nowrap"
             style={{
               padding: '2px 9px',
               background: PALETTE.gold,
@@ -98,10 +98,10 @@ export const WarMeter = ({ warA, warB, nameA, nameB, myCamp, compact }: WarMeter
               border: `2px solid ${PALETTE.outline}`,
               boxShadow: `2px 2px 0 ${PALETTE.outline}`,
             }}
-            title="War score — votes and duels add points to your camp"
+            title="Season war score — every day's vote and duels add points to your camp"
           >
             <KenneyIcon src={swordUrl} size={14} color={PALETTE.onBright} />
-            WAR
+            SEASON WAR
           </span>
         )}
       </div>
