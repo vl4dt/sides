@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react';
 import { showToast } from '@devvit/web/client';
 import type { CampId, PollView } from '../../shared/game';
 import { sendVote } from '../lib/api';
+import { playSfx } from '../lib/audio';
 import { CAMP_COLORS, PALETTE, fmtRemaining } from '../lib/view';
 import { ArmyScene } from './scene/ArmyScene';
 import { KenneyIcon } from './KenneyIcon';
@@ -45,6 +46,14 @@ const OptionButton = ({
       type="button"
       disabled={disabled}
       onClick={onPick}
+      onMouseEnter={() => {
+        // desktop-only hover blip: a quiet tap as the pointer lands on a
+        // selectable camp, so scanning the ballot feels alive. Never fires
+        // on a locked ballot, and touch taps skip straight to the vote boop.
+        if (!disabled && !selected) {
+          playSfx('tap');
+        }
+      }}
       className={[
         'flex-1 rounded-2xl px-4 py-5 text-left transition-transform duration-100',
         disabled && !selected ? 'opacity-50 saturate-50 cursor-default' : 'cursor-pointer',
@@ -119,6 +128,7 @@ export const PollCard = ({
       // what is actually stored (last write wins), not just what was clicked.
       justVotedAt.current = Date.now();
       setVote(res.view.myVote);
+      playSfx('vote');
       showToast(`You join ${camp === 'A' ? nameA : nameB}.`);
       onVoted?.(res.view);
     } else {
