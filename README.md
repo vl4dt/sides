@@ -8,6 +8,8 @@ matched into a turn-based card duel — against a survivor of the opposing camp
 if one's around, otherwise the Wildling AI. Wins move the subreddit's **war
 meter**. Streaks burn bright. Lose too many days and your streak goes to zero.
 
+The why: a daily poll is a throwaway interaction. I wanted the subreddit's daily binary vote to carry personal, ongoing stakes — camps you keep, duels you play, a war meter that remembers — so tomorrow's question is answered by people who showed up today.
+
 Built for the Reddit "Game of the Day" Hackathon (deadline Dec 8 2026).
 
 ## How a day works (all times UTC)
